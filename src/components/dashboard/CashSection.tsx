@@ -216,190 +216,82 @@ export function CashSection({ baseCurrency = 'INR', onRefresh }: CashSectionProp
   const recentCashTxs = cashData?.transactions || [];
 
   return (
-    <div className="bg-white rounded-3xl p-6 border border-vault-border shadow-soft relative overflow-hidden">
-      {/* Background Accent Pill */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-emerald-50/80 to-transparent rounded-full -mr-20 -mt-20 pointer-events-none" />
-
+    <div className="bg-white rounded-3xl p-4 sm:p-5 border border-vault-border shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-4">
       {/* Toast Alert */}
       {toast && (
-        <div className="mb-4 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center gap-2 animate-fade-in">
+        <div className="w-full p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{toast}</span>
         </div>
       )}
 
-      {/* Top Header Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 relative z-10">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md">
-            <Wallet className="w-6 h-6 stroke-[2.2]" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold text-vault-brown">Physical Cash In Hand</h2>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 uppercase tracking-wider border border-emerald-200">
-                Wallet & Pocket
-              </span>
-            </div>
-            <p className="text-xs text-vault-muted mt-0.5">
-              Physical paper currency & coins for auto rickshaw, canteen chai, xerox, and emergency cash
-            </p>
-          </div>
+      {/* Left: Compact Icon & Title */}
+      <div className="flex items-center gap-3">
+        <div className="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <Wallet className="w-5 h-5 stroke-[2.2]" />
         </div>
-
-        {/* 3 Quick Action Buttons */}
-        <div className="flex items-center flex-wrap gap-2">
-          <button
-            onClick={() => {
-              setDirectAmount(currentCash.toString());
-              setCountModalOpen(true);
-            }}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-all active:scale-95"
-            title="Count notes & update current wallet cash"
-          >
-            <Banknote className="w-3.5 h-3.5 text-emerald-700" />
-            <span>Count / Set Cash</span>
-          </button>
-
-          <button
-            onClick={() => setAtmModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-vault-cream hover:bg-vault-cream/80 text-vault-brown border border-vault-border text-xs font-bold transition-all active:scale-95"
-            title="Transfer from Bank to Cash In Hand"
-          >
-            <ArrowDownLeft className="w-3.5 h-3.5 text-vault-green" />
-            <span>ATM Withdrawal</span>
-          </button>
-
-          <button
-            onClick={() => setSpendModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-vault-brown hover:bg-vault-brown-600 text-white text-xs font-bold shadow-soft transition-all active:scale-95"
-            title="Log cash payment"
-          >
-            <Minus className="w-3.5 h-3.5" />
-            <span>Spend Cash</span>
-          </button>
+        <div>
+          <div className="flex items-center gap-2">
+            <h3 className="text-sm font-bold text-vault-brown">Physical Cash In Hand</h3>
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 uppercase tracking-wider border border-emerald-200">
+              Wallet
+            </span>
+          </div>
+          <p className="text-xs text-vault-muted mt-0.5">
+            Physical notes & coins in pocket or hostel room
+          </p>
         </div>
       </div>
 
-      {/* Main Cash Balance + Quick Notes Breakdown */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 relative z-10">
-        {/* Left: Giant Cash Balance Card */}
-        <div className="p-5 rounded-2xl bg-gradient-to-br from-emerald-50/90 to-emerald-100/50 border border-emerald-200/80 flex flex-col justify-between">
-          <div>
-            <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block mb-1">
-              Current Cash in Wallet
-            </span>
-            <div className="text-3xl sm:text-4xl font-extrabold font-mono text-emerald-950 tracking-tight">
-              {formatCurrency(currentCash, baseCurrency)}
-            </div>
-            <p className="text-[11px] text-emerald-700 mt-1 font-medium">
-              Immediately available in paper notes & coins
-            </p>
-          </div>
+      {/* Center: Big Balance */}
+      <div className="flex items-baseline gap-2 md:px-6 md:border-x md:border-vault-border/60">
+        <span className="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-900 tracking-tight">
+          {formatCurrency(currentCash, baseCurrency)}
+        </span>
+        <span className="text-[11px] text-vault-subtle font-medium hidden sm:inline">
+          in wallet
+        </span>
+      </div>
 
-          <div className="mt-4 pt-3 border-t border-emerald-200/80 flex items-center justify-between text-xs text-emerald-800">
-            <span className="flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Full Ledger Audited</span>
-            </span>
-            <Link
-              href="/accounts/acc-cash"
-              className="font-bold underline hover:text-emerald-950 flex items-center gap-0.5"
-            >
-              <span>Cash Statement</span>
-              <ChevronRight className="w-3 h-3" />
-            </Link>
-          </div>
-        </div>
+      {/* Right: Quick Actions */}
+      <div className="flex items-center flex-wrap gap-2">
+        <button
+          onClick={() => {
+            setDirectAmount(currentCash.toString());
+            setCountModalOpen(true);
+          }}
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-all active:scale-95"
+          title="Count notes & update current wallet cash"
+        >
+          <Banknote className="w-3.5 h-3.5 text-emerald-700" />
+          <span>Count / Set</span>
+        </button>
 
-        {/* Center: Student Cash Quick Presets / Hints */}
-        <div className="p-5 rounded-2xl bg-vault-cream/40 border border-vault-border/80 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold text-vault-brown uppercase tracking-wider">
-                Common Student Cash Needs
-              </span>
-              <Coins className="w-4 h-4 text-amber-600" />
-            </div>
+        <button
+          onClick={() => setAtmModalOpen(true)}
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-vault-cream hover:bg-vault-cream/80 text-vault-brown border border-vault-border text-xs font-bold transition-all active:scale-95"
+          title="Transfer from Bank to Cash In Hand"
+        >
+          <ArrowDownLeft className="w-3.5 h-3.5 text-vault-green" />
+          <span>ATM Withdraw</span>
+        </button>
 
-            <div className="space-y-2 mt-2">
-              <div className="flex items-center justify-between text-xs p-2 rounded-xl bg-white border border-vault-border/60">
-                <span className="text-vault-brown font-medium">Canteen Chai & Samosa</span>
-                <span className="font-mono font-bold text-vault-orange">~₹30 - ₹50</span>
-              </div>
-              <div className="flex items-center justify-between text-xs p-2 rounded-xl bg-white border border-vault-border/60">
-                <span className="text-vault-brown font-medium">Auto Rickshaw to Campus</span>
-                <span className="font-mono font-bold text-vault-orange">~₹40 - ₹80</span>
-              </div>
-              <div className="flex items-center justify-between text-xs p-2 rounded-xl bg-white border border-vault-border/60">
-                <span className="text-vault-brown font-medium">College Assignment Xerox</span>
-                <span className="font-mono font-bold text-vault-orange">~₹10 - ₹30</span>
-              </div>
-            </div>
-          </div>
+        <button
+          onClick={() => setSpendModalOpen(true)}
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-vault-brown hover:bg-vault-brown-600 text-white text-xs font-bold shadow-soft transition-all active:scale-95"
+          title="Log cash payment"
+        >
+          <Minus className="w-3.5 h-3.5" />
+          <span>Spend Cash</span>
+        </button>
 
-          <p className="text-[10px] text-vault-subtle mt-3 pt-2 border-t border-vault-border/50">
-            Keep at least ₹500 in pocket cash for places where UPI servers are down or offline.
-          </p>
-        </div>
-
-        {/* Right: Recent Cash In/Out Activity */}
-        <div className="p-5 rounded-2xl bg-white border border-vault-border/80 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold text-vault-brown uppercase tracking-wider">
-                Recent Cash Movements
-              </span>
-              <Link
-                href="/accounts/acc-cash"
-                className="text-[11px] font-bold text-vault-brown hover:text-vault-green"
-              >
-                All Cash
-              </Link>
-            </div>
-
-            {recentCashTxs.length === 0 ? (
-              <div className="py-6 text-center text-xs text-vault-subtle">
-                No cash transactions recorded yet. Click "ATM Withdrawal" or "Count / Set Cash" to begin.
-              </div>
-            ) : (
-              <div className="space-y-2 mt-1">
-                {recentCashTxs.slice(0, 3).map((tx: any) => {
-                  const isAdd = tx.toAccountId === 'acc-cash';
-                  return (
-                    <div
-                      key={tx.id}
-                      className="flex items-center justify-between text-xs py-1.5 border-b border-vault-border/40 last:border-0"
-                    >
-                      <div className="flex items-center gap-2 truncate max-w-[160px]">
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                            isAdd ? 'bg-emerald-500' : 'bg-vault-orange'
-                          }`}
-                        />
-                        <span className="truncate font-medium text-vault-brown">{tx.title}</span>
-                      </div>
-                      <span
-                        className={`font-mono font-bold shrink-0 ${
-                          isAdd ? 'text-emerald-700' : 'text-vault-orange'
-                        }`}
-                      >
-                        {isAdd ? '+' : '-'}{formatCurrency(tx.amount, baseCurrency)}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          <button
-            onClick={() => setCountModalOpen(true)}
-            className="w-full mt-3 py-1.5 rounded-xl border border-dashed border-emerald-300 hover:bg-emerald-50 text-emerald-800 text-[11px] font-bold transition-colors text-center"
-          >
-            Count Wallet Notes (Denominations)
-          </button>
-        </div>
+        <Link
+          href="/accounts/acc-cash"
+          className="p-2 rounded-xl text-vault-subtle hover:text-vault-brown hover:bg-vault-cream border border-vault-border/60 transition-colors"
+          title="View full cash ledger statement"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </Link>
       </div>
 
       {/* MODAL 1: COUNT / SET CASH (Interactive Denomination Counter) */}
