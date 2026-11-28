@@ -1,17 +1,18 @@
 import { NextResponse } from 'next/server';
-import { readDatabase, recordRepayment } from '@/lib/db';
+import { recordRepayment } from '@/lib/db';
+import { getScopedUserData } from '@/lib/auth';
 import { round2 } from '@/lib/ledger';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const db = readDatabase();
+    const { scoped } = getScopedUserData(request);
 
-    const populatedObligations = db.repaymentObligations.map(obl => {
-      const sourceAccount = db.accounts.find(a => a.id === obl.sourceAccountId);
-      const destAccount = db.accounts.find(a => a.id === obl.destinationAccountId);
-      const linkedRepayments = db.repaymentRecords.filter(r => r.obligationId === obl.id);
+    const populatedObligations = scoped.repaymentObligations.map(obl => {
+      const sourceAccount = scoped.accounts.find(a => a.id === obl.sourceAccountId);
+      const destAccount = scoped.accounts.find(a => a.id === obl.destinationAccountId);
+      const linkedRepayments = scoped.repaymentRecords.filter(r => r.obligationId === obl.id);
 
       return {
         ...obl,
@@ -25,17 +26,17 @@ export async function GET() {
       };
     });
 
-    const totalBorrowed = round2(db.repaymentObligations.reduce((sum, o) => sum + o.originalAmount, 0));
-    const totalRepaid = round2(db.repaymentObligations.reduce((sum, o) => sum + o.totalRepaid, 0));
-    const totalOutstanding = round2(db.repaymentObligations.reduce((sum, o) => sum + o.remainingAmount, 0));
-    const activeCount = db.repaymentObligations.filter(o => o.status !== 'fully_repaid').length;
-    const fullyRepaidCount = db.repaymentObligations.filter(o => o.status === 'fully_repaid').length;
+    const totalBorrowed = round2(scoped.repaymentObligations.reduce((sum, o) => sum + o.originalAmount, 0));
+    const totalRepaid = round2(scoped.repaymentObligations.reduce((sum, o) => sum + o.totalRepaid, 0));
+    const totalOutstanding = round2(scoped.repaymentObligations.reduce((sum, o) => sum + o.remainingAmount, 0));
+    const activeCount = scoped.repaymentObligations.filter(o => o.status !== 'fully_repaid').length;
+    const fullyRepaidCount = scoped.repaymentObligations.filter(o => o.status === 'fully_repaid').length;
 
     return NextResponse.json({
       success: true,
       data: {
         obligations: populatedObligations,
-        records: db.repaymentRecords,
+        records: scoped.repaymentRecords,
         summary: {
           totalBorrowed,
           totalRepaid,
@@ -52,6 +53,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const { user } = getScopedUserData(request);
     const body = await request.json();
     const { obligationId, sourceAccountId, destinationAccountId, amount, date, time, notes } = body;
 
@@ -63,6 +65,7 @@ export async function POST(request: Request) {
     }
 
     const result = recordRepayment({
+      userId: user.id,
       obligationId,
       sourceAccountId,
       destinationAccountId,

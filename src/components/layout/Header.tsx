@@ -16,9 +16,15 @@ import {
   HandCoins,
   Receipt,
   ArrowRight,
+  User as UserIcon,
+  LogOut,
+  Settings as SettingsIcon,
+  ChevronDown,
+  Wallet
 } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
 import { Notification } from '@/lib/types';
+import { useAuth } from '@/context/AuthContext';
 
 interface HeaderProps {
   onOpenQuickActions: (defaultTab?: 'income' | 'expense' | 'transfer' | 'advance' | 'repayment' | 'account') => void;
@@ -28,9 +34,11 @@ interface HeaderProps {
 
 export function Header({ onOpenQuickActions, onToggleMobileMenu, onLockApp }: HeaderProps) {
   const router = useRouter();
+  const { user, logout } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showUserMenu, setShowUserMenu] = useState(false);
   const [baseCurrency, setBaseCurrency] = useState('INR');
   const [cadRate, setCadRate] = useState(61.5);
 
@@ -215,6 +223,75 @@ export function Header({ onOpenQuickActions, onToggleMobileMenu, onLockApp }: He
             >
               <Lock className="w-4 h-4" />
             </button>
+          )}
+
+          {/* User Profile & Logout Dropdown */}
+          {user ? (
+            <div className="relative">
+              <button
+                onClick={() => setShowUserMenu(!showUserMenu)}
+                className="flex items-center gap-2 p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl bg-vault-cream hover:bg-vault-cream/80 border border-vault-border transition-all group"
+                aria-label="User Account Menu"
+              >
+                <div className="w-6 h-6 rounded-lg bg-vault-brown text-white flex items-center justify-center text-xs font-bold shrink-0">
+                  {user.fullName ? user.fullName[0].toUpperCase() : 'U'}
+                </div>
+                <span className="hidden sm:inline text-xs font-semibold text-vault-brown max-w-[90px] truncate">
+                  {user.fullName || user.username}
+                </span>
+                <ChevronDown className="w-3.5 h-3.5 text-vault-subtle group-hover:text-vault-brown transition-transform" />
+              </button>
+
+              {showUserMenu && (
+                <div className="absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-dropdown border border-vault-border py-2 z-50 animate-fade-in">
+                  <div className="px-4 py-2.5 border-b border-vault-border/80">
+                    <p className="text-[11px] text-vault-subtle font-medium">Signed in as</p>
+                    <p className="text-xs font-bold text-vault-brown truncate mt-0.5">{user.fullName}</p>
+                    <p className="text-[11px] font-mono text-vault-muted truncate">{user.email}</p>
+                  </div>
+
+                  <div className="py-1">
+                    <Link
+                      href="/accounts"
+                      onClick={() => setShowUserMenu(false)}
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-vault-muted hover:text-vault-brown hover:bg-vault-cream transition-colors"
+                    >
+                      <Wallet className="w-3.5 h-3.5 text-vault-subtle" />
+                      <span>My Accounts & Cash</span>
+                    </Link>
+                    <Link
+                      href="/settings"
+                      onClick={() => setShowUserMenu(false)}
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-vault-muted hover:text-vault-brown hover:bg-vault-cream transition-colors"
+                    >
+                      <SettingsIcon className="w-3.5 h-3.5 text-vault-subtle" />
+                      <span>Wallet Settings</span>
+                    </Link>
+                  </div>
+
+                  <div className="pt-1 border-t border-vault-border/80">
+                    <button
+                      onClick={() => {
+                        setShowUserMenu(false);
+                        logout();
+                      }}
+                      className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors text-left"
+                    >
+                      <LogOut className="w-3.5 h-3.5 text-red-500" />
+                      <span>Sign Out</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-vault-cream hover:bg-vault-brown hover:text-white border border-vault-border text-xs font-semibold text-vault-brown transition-all"
+            >
+              <UserIcon className="w-3.5 h-3.5" />
+              <span>Sign In</span>
+            </Link>
           )}
         </div>
       </div>

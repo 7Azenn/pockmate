@@ -1,14 +1,15 @@
 import { NextResponse } from 'next/server';
-import { readDatabase, executeTransaction } from '@/lib/db';
+import { executeTransaction } from '@/lib/db';
+import { getScopedUserData } from '@/lib/auth';
 import { round2 } from '@/lib/ledger';
 import { RecurringTransaction } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const db = readDatabase();
-    return NextResponse.json({ success: true, data: db.recurringTransactions });
+    const { scoped } = getScopedUserData(request);
+    return NextResponse.json({ success: true, data: scoped.recurringTransactions });
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
   }
@@ -16,6 +17,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const { user } = getScopedUserData(request);
     const body = await request.json();
     const { title, amount, type, fromAccountId, toAccountId, categoryId, categoryName, frequency, startDate, autoConfirm, notes } = body;
 
@@ -27,6 +29,7 @@ export async function POST(request: Request) {
       const now = new Date().toISOString();
       const rec: RecurringTransaction = {
         id: `rec-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        userId: user.id,
         title: title.trim(),
         amount: round2(Number(amount)),
         type: type || 'expense',

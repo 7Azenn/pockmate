@@ -11,9 +11,11 @@ import {
   Menu,
   X,
   Plus,
+  LogOut,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { NAV_ITEMS } from './Sidebar';
+import { useAuth } from '@/context/AuthContext';
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -23,6 +25,7 @@ interface MobileNavProps {
 
 export function MobileNav({ isOpen, onClose, onOpenQuickActions }: MobileNavProps) {
   const pathname = usePathname();
+  const { user, logout } = useAuth();
 
   return (
     <>
@@ -87,6 +90,41 @@ export function MobileNav({ isOpen, onClose, onOpenQuickActions }: MobileNavProp
             );
           })}
         </nav>
+
+        {/* User Card & Logout in Drawer */}
+        <div className="p-3 border-t border-vault-border bg-vault-cream/40">
+          {user ? (
+            <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-white border border-vault-border">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-7 h-7 rounded-lg bg-vault-green/20 text-vault-green-700 font-bold flex items-center justify-center text-xs shrink-0">
+                  {user.fullName ? user.fullName[0].toUpperCase() : 'U'}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-bold text-vault-brown truncate leading-tight">{user.fullName}</p>
+                  <p className="text-[10px] text-vault-subtle font-mono truncate leading-tight">@{user.username}</p>
+                </div>
+              </div>
+              <button
+                onClick={() => {
+                  onClose();
+                  logout();
+                }}
+                className="p-1.5 rounded-lg text-vault-subtle hover:text-red-600 hover:bg-red-50 transition-colors"
+                title="Sign Out"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              onClick={onClose}
+              className="block w-full text-center py-2 px-3 rounded-xl bg-vault-brown text-white text-xs font-semibold"
+            >
+              Sign In
+            </Link>
+          )}
+        </div>
       </div>
 
       {/* Mobile Bottom Quick Bar */}

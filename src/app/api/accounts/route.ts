@@ -1,17 +1,18 @@
 import { NextResponse } from 'next/server';
-import { readDatabase, executeTransaction } from '@/lib/db';
+import { executeTransaction } from '@/lib/db';
+import { getScopedUserData } from '@/lib/auth';
 import { calculateAccountLedger, round2 } from '@/lib/ledger';
 import { Account } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const db = readDatabase();
-    const baseCurrency = db.settings?.baseCurrency || 'INR';
+    const { scoped } = getScopedUserData(request);
+    const baseCurrency = scoped.settings?.baseCurrency || 'INR';
 
-    const accountSummaries = db.accounts.map(acc => 
-      calculateAccountLedger(acc, db.transactions, db.repaymentObligations, baseCurrency, db.exchangeRates)
+    const accountSummaries = scoped.accounts.map(acc => 
+      calculateAccountLedger(acc, scoped.transactions, scoped.repaymentObligations, baseCurrency, scoped.exchangeRates)
     );
 
     return NextResponse.json({
@@ -25,6 +26,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const { user } = getScopedUserData(request);
     const body = await request.json();
     const { name, bankName, nickname, accountNumber, type, currency, openingBalance, color, icon, notes } = body;
 
@@ -39,6 +41,7 @@ export async function POST(request: Request) {
 
       const acc: Account = {
         id,
+        userId: user.id,
         name: name.trim(),
         bankName: bankName.trim(),
         nickname: nickname?.trim() || name.trim(),

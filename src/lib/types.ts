@@ -1,5 +1,25 @@
 export type Currency = 'INR' | 'CAD' | 'USD' | 'EUR' | 'GBP';
 
+export interface User {
+  id: string;
+  email: string;
+  username: string;
+  fullName: string;
+  passwordHash: string;
+  salt: string;
+  avatar?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Session {
+  id: string;
+  userId: string;
+  token: string;
+  expiresAt: string;
+  createdAt: string;
+}
+
 export type AccountType = 
   | 'savings' 
   | 'checking' 
@@ -13,6 +33,7 @@ export type AccountStatus = 'active' | 'archived';
 
 export interface Account {
   id: string;
+  userId?: string;
   name: string;
   bankName: string;
   nickname: string;
@@ -45,6 +66,7 @@ export type PaymentMethod =
 
 export interface Transaction {
   id: string;
+  userId?: string;
   title: string;
   amount: number;
   type: TransactionType;
@@ -70,6 +92,7 @@ export type ObligationStatus = 'pending' | 'partially_repaid' | 'fully_repaid';
 
 export interface RepaymentObligation {
   id: string;
+  userId?: string;
   advanceTransactionId: string;
   sourceAccountId: string; // Account that lent money (owed to this account)
   destinationAccountId: string; // Account that borrowed money (owes money)
@@ -86,6 +109,7 @@ export interface RepaymentObligation {
 
 export interface RepaymentRecord {
   id: string;
+  userId?: string;
   obligationId: string;
   repaymentTransactionId: string;
   sourceAccountId: string; // Account repaying
@@ -108,6 +132,7 @@ export interface Category {
 
 export interface Budget {
   id: string;
+  userId?: string;
   month: string; // YYYY-MM
   categoryId: string;
   accountId?: string | null;
@@ -120,6 +145,7 @@ export interface Budget {
 
 export interface RecurringTransaction {
   id: string;
+  userId?: string;
   title: string;
   amount: number;
   type: TransactionType;
@@ -159,6 +185,7 @@ export type NotificationType =
 
 export interface Notification {
   id: string;
+  userId?: string;
   title: string;
   message: string;
   type: NotificationType;
@@ -177,6 +204,7 @@ export interface NotificationPreferences {
 
 export interface Settings {
   id: string;
+  userId?: string;
   baseCurrency: Currency;
   pinProtection: boolean;
   pinHash?: string;

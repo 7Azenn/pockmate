@@ -1,12 +1,13 @@
 import { NextResponse } from 'next/server';
-import { recordTransfer, readDatabase } from '@/lib/db';
+import { recordTransfer } from '@/lib/db';
+import { getScopedUserData } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const db = readDatabase();
-    const transfers = db.transactions.filter(t => t.type === 'transfer' || t.type === 'advance');
+    const { scoped } = getScopedUserData(request);
+    const transfers = scoped.transactions.filter(t => t.type === 'transfer' || t.type === 'advance');
     return NextResponse.json({ success: true, data: transfers });
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
@@ -15,6 +16,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const { user } = getScopedUserData(request);
     const body = await request.json();
     const { title, amount, fromAccountId, toAccountId, date, time, paymentMethod, notes, isRepayable } = body;
 
@@ -33,6 +35,7 @@ export async function POST(request: Request) {
     }
 
     const result = recordTransfer({
+      userId: user.id,
       title,
       amount: Number(amount),
       fromAccountId,

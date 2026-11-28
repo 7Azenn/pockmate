@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { readDatabase } from '@/lib/db';
+import { getScopedUserData } from '@/lib/auth';
 import { calculateAccountLedger, convertCurrency, round2 } from '@/lib/ledger';
 
 export const dynamic = 'force-dynamic';
@@ -9,9 +9,9 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const range = searchParams.get('range') || 'last6m'; // 'thisMonth', 'lastMonth', 'last3m', 'last6m', 'thisYear', 'all'
 
-    const db = readDatabase();
-    const baseCurrency = db.settings?.baseCurrency || 'INR';
-    const rates = db.exchangeRates;
+    const { scoped } = getScopedUserData(request);
+    const baseCurrency = scoped.settings?.baseCurrency || 'INR';
+    const rates = scoped.exchangeRates;
 
     // Determine date cutoff
     const now = new Date();
@@ -32,7 +32,7 @@ export async function GET(request: Request) {
       startDate = `${now.getFullYear()}-01-01`;
     }
 
-    const filteredTransactions = db.transactions.filter(t => {
+    const filteredTransactions = scoped.transactions.filter(t => {
       if (t.status === 'pending') return false;
       if (startDate && t.date < startDate) return false;
       return true;
@@ -46,7 +46,7 @@ export async function GET(request: Request) {
         monthlyDataMap[m] = { month: m, income: 0, expenses: 0, transfers: 0, savings: 0 };
       }
 
-      const acc = db.accounts.find(a => a.id === (t.fromAccountId || t.toAccountId));
+      const acc = scoped.accounts.find(a => a.id === (t.fromAccountId || t.toAccountId));
       const curr = acc?.currency || baseCurrency;
       const { converted } = convertCurrency(t.amount, curr, baseCurrency, rates);
 
@@ -72,12 +72,12 @@ export async function GET(request: Request) {
     for (const t of filteredTransactions) {
       if (t.type !== 'expense') continue;
 
-      const acc = db.accounts.find(a => a.id === t.fromAccountId);
+      const acc = scoped.accounts.find(a => a.id === t.fromAccountId);
       const curr = acc?.currency || baseCurrency;
       const { converted } = convertCurrency(t.amount, curr, baseCurrency, rates);
 
       const catName = t.categoryName || 'Other';
-      const cat = db.categories.find(c => c.id === t.categoryId);
+      const cat = scoped.categories.find(c => c.id === t.categoryId);
       const color = cat?.color || '#D5851F';
 
       if (!categorySpendingMap[catName]) {
@@ -94,12 +94,12 @@ export async function GET(request: Request) {
     for (const t of filteredTransactions) {
       if (t.type !== 'income') continue;
 
-      const acc = db.accounts.find(a => a.id === t.toAccountId);
+      const acc = scoped.accounts.find(a => a.id === t.toAccountId);
       const curr = acc?.currency || baseCurrency;
       const { converted } = convertCurrency(t.amount, curr, baseCurrency, rates);
 
       const catName = t.categoryName || 'Other';
-      const cat = db.categories.find(c => c.id === t.categoryId);
+      const cat = scoped.categories.find(c => c.id === t.categoryId);
       const color = cat?.color || '#87A96B';
 
       if (!categoryIncomeMap[catName]) {
@@ -112,8 +112,8 @@ export async function GET(request: Request) {
     const incomeByCategory = Object.values(categoryIncomeMap).sort((a, b) => b.amount - a.amount);
 
     // 4. Account balance distribution
-    const accountDistribution = db.accounts.map(acc => {
-      const ledger = calculateAccountLedger(acc, db.transactions, db.repaymentObligations, baseCurrency, rates);
+    const accountDistribution = scoped.accounts.map(acc => {
+      const ledger = calculateAccountLedger(acc, scoped.transactions, scoped.repaymentObligations, baseCurrency, rates);
       return {
         id: acc.id,
         name: acc.name,
@@ -131,8 +131,8 @@ export async function GET(request: Request) {
 
     for (const t of filteredTransactions) {
       if (!['transfer', 'advance', 'repayment'].includes(t.type) || !t.fromAccountId || !t.toAccountId) continue;
-      const fromAcc = db.accounts.find(a => a.id === t.fromAccountId)?.name || 'Unknown';
-      const toAcc = db.accounts.find(a => a.id === t.toAccountId)?.name || 'Unknown';
+      const fromAcc = scoped.accounts.find(a => a.id === t.fromAccountId)?.name || 'Unknown';
+      const toAcc = scoped.accounts.find(a => a.id === t.toAccountId)?.name || 'Unknown';
       const key = `${fromAcc}->${toAcc}`;
 
       const { converted } = convertCurrency(t.amount, 'INR', baseCurrency, rates);
@@ -145,10 +145,10 @@ export async function GET(request: Request) {
 
     // 6. Financial Health Metrics
     const totalAssets = accountDistribution.reduce((sum, a) => sum + Math.max(0, a.convertedBalance), 0);
-    const totalLiabilities = db.repaymentObligations
+    const totalLiabilities = scoped.repaymentObligations
       .filter(o => o.status !== 'fully_repaid')
       .reduce((sum, o) => {
-        const acc = db.accounts.find(a => a.id === o.sourceAccountId);
+        const acc = scoped.accounts.find(a => a.id === o.sourceAccountId);
         const { converted } = convertCurrency(o.remainingAmount, acc?.currency || baseCurrency, baseCurrency, rates);
         return sum + converted;
       }, 0);

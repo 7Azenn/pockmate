@@ -1,19 +1,22 @@
 import { NextResponse } from 'next/server';
-import { readDatabase, executeTransaction } from '@/lib/db';
+import { executeTransaction } from '@/lib/db';
+import { getScopedUserData, DEFAULT_USER_ID } from '@/lib/auth';
 import { calculateAccountLedger, round2 } from '@/lib/ledger';
 import { Transaction, Account } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const db = readDatabase();
-    const baseCurrency = db.settings?.baseCurrency || 'INR';
+    const { user, scoped } = getScopedUserData(request);
+    const baseCurrency = scoped.settings?.baseCurrency || 'INR';
 
-    let cashAcc = db.accounts.find(a => a.id === 'acc-cash' || a.type === 'cash');
+    let cashAcc = scoped.accounts.find(a => a.type === 'cash');
     if (!cashAcc) {
+      const now = new Date().toISOString();
       cashAcc = {
-        id: 'acc-cash',
+        id: `acc-cash-${user.id}`,
+        userId: user.id,
         name: 'Cash In Hand',
         bankName: 'Physical Wallet',
         nickname: 'Cash In Hand',
@@ -27,25 +30,25 @@ export async function GET() {
         color: '#16A34A',
         icon: 'Wallet',
         notes: 'Physical cash notes and coins in pocket / hostel room',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
+        createdAt: now,
+        updatedAt: now,
       };
     }
 
     const ledger = calculateAccountLedger(
       cashAcc,
-      db.transactions,
-      db.repaymentObligations,
+      scoped.transactions,
+      scoped.repaymentObligations,
       baseCurrency,
-      db.exchangeRates
+      scoped.exchangeRates
     );
 
-    const cashTransactions = db.transactions
+    const cashTransactions = scoped.transactions
       .filter(t => t.fromAccountId === cashAcc!.id || t.toAccountId === cashAcc!.id)
       .slice(0, 15);
 
     // Filter active bank accounts for ATM withdrawals
-    const bankAccounts = db.accounts
+    const bankAccounts = scoped.accounts
       .filter(a => a.id !== cashAcc!.id && a.status === 'active')
       .map(acc => ({
         id: acc.id,
@@ -72,17 +75,20 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const { user } = getScopedUserData(request);
     const body = await request.json();
     const { action, targetBalance, amount, title, fromAccountId, categoryId, notes, denominations } = body;
 
     const result = executeTransaction(db => {
-      let cashAcc = db.accounts.find(a => a.id === 'acc-cash' || a.type === 'cash');
+      const isUserAcc = (a: any) => a.userId === user.id || (!a.userId && user.id === DEFAULT_USER_ID);
+      let cashAcc = db.accounts.find(a => isUserAcc(a) && a.type === 'cash');
       const now = new Date().toISOString();
       const today = now.slice(0, 10);
 
       if (!cashAcc) {
         cashAcc = {
-          id: 'acc-cash',
+          id: `acc-cash-${user.id}`,
+          userId: user.id,
           name: 'Cash In Hand',
           bankName: 'Physical Wallet',
           nickname: 'Cash In Hand',
@@ -102,10 +108,13 @@ export async function POST(request: Request) {
         db.accounts.push(cashAcc);
       }
 
+      const userTxs = db.transactions.filter(t => t.userId === user.id || (!t.userId && user.id === DEFAULT_USER_ID));
+      const userObligations = db.repaymentObligations.filter(o => o.userId === user.id || (!o.userId && user.id === DEFAULT_USER_ID));
+
       const ledger = calculateAccountLedger(
         cashAcc,
-        db.transactions,
-        db.repaymentObligations,
+        userTxs,
+        userObligations,
         'INR',
         db.exchangeRates
       );
@@ -135,6 +144,7 @@ export async function POST(request: Request) {
         if (diff !== 0) {
           const tx: Transaction = {
             id: `tx-cash-adj-${Date.now()}`,
+            userId: user.id,
             title: diff > 0 ? 'Cash In Hand Count (Surplus Adjustment)' : 'Cash In Hand Count (Adjustment / Outflow)',
             amount: Math.abs(diff),
             type: diff > 0 ? 'income' : 'expense',
@@ -161,6 +171,7 @@ export async function POST(request: Request) {
 
         db.notifications.unshift({
           id: `notif-cash-${Date.now()}`,
+          userId: user.id,
           title: 'Cash In Hand Updated',
           message: `Your physical wallet cash balance was set to ₹${target.toLocaleString('en-IN')}.`,
           type: 'cash',
@@ -180,11 +191,12 @@ export async function POST(request: Request) {
           throw new Error('Please select which bank account to withdraw from');
         }
 
-        const bankAcc = db.accounts.find(a => a.id === fromAccountId);
+        const bankAcc = db.accounts.find(a => isUserAcc(a) && a.id === fromAccountId);
         if (!bankAcc) throw new Error('Selected bank account not found');
 
         const tx: Transaction = {
           id: `tx-atm-${Date.now()}`,
+          userId: user.id,
           title: `ATM Cash Withdrawal (${bankAcc.name})`,
           amount: withdrawAmount,
           type: 'transfer',
@@ -206,6 +218,7 @@ export async function POST(request: Request) {
 
         db.notifications.unshift({
           id: `notif-atm-${Date.now()}`,
+          userId: user.id,
           title: 'ATM Cash Withdrawal Recorded',
           message: `Withdrew ₹${withdrawAmount.toLocaleString('en-IN')} from ${bankAcc.name} into Cash in Hand.`,
           type: 'transfer',
@@ -229,6 +242,7 @@ export async function POST(request: Request) {
 
         const tx: Transaction = {
           id: `tx-cash-exp-${Date.now()}`,
+          userId: user.id,
           title: title.trim(),
           amount: spendAmount,
           type: 'expense',

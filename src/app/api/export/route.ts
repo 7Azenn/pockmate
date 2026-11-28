@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { readDatabase, executeTransaction } from '@/lib/db';
-import { DatabaseSchema } from '@/lib/db';
+import { executeTransaction } from '@/lib/db';
+import { getScopedUserData } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,13 +9,29 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const format = searchParams.get('format') || 'json';
 
-    const db = readDatabase();
+    const { user, scoped } = getScopedUserData(request);
 
     if (format === 'json') {
-      return new NextResponse(JSON.stringify(db, null, 2), {
+      const userExportData = {
+        exportedAt: new Date().toISOString(),
+        user: {
+          fullName: user.fullName,
+          email: user.email,
+          username: user.username,
+        },
+        accounts: scoped.accounts,
+        transactions: scoped.transactions,
+        repaymentObligations: scoped.repaymentObligations,
+        repaymentRecords: scoped.repaymentRecords,
+        recurringTransactions: scoped.recurringTransactions,
+        budgets: scoped.budgets,
+        categories: scoped.categories,
+      };
+
+      return new NextResponse(JSON.stringify(userExportData, null, 2), {
         headers: {
           'Content-Type': 'application/json',
-          'Content-Disposition': `attachment; filename="vault-backup-${new Date().toISOString().slice(0, 10)}.json"`,
+          'Content-Disposition': `attachment; filename="pockmate-${user.username}-backup-${new Date().toISOString().slice(0, 10)}.json"`,
         },
       });
     }
@@ -23,10 +39,10 @@ export async function GET(request: Request) {
     if (format === 'csv') {
       // Generate CSV of transactions
       const headers = ['ID', 'Date', 'Time', 'Title', 'Type', 'Amount', 'Currency', 'From Account', 'To Account', 'Category', 'Payment Method', 'Notes', 'Reference'];
-      const rows = db.transactions.map(t => {
-        const fromAcc = db.accounts.find(a => a.id === t.fromAccountId)?.name || '';
-        const toAcc = db.accounts.find(a => a.id === t.toAccountId)?.name || '';
-        const curr = (db.accounts.find(a => a.id === (t.fromAccountId || t.toAccountId)))?.currency || 'INR';
+      const rows = scoped.transactions.map(t => {
+        const fromAcc = scoped.accounts.find(a => a.id === t.fromAccountId)?.name || '';
+        const toAcc = scoped.accounts.find(a => a.id === t.toAccountId)?.name || '';
+        const curr = (scoped.accounts.find(a => a.id === (t.fromAccountId || t.toAccountId)))?.currency || 'INR';
 
         return [
           t.id,
@@ -50,7 +66,7 @@ export async function GET(request: Request) {
       return new NextResponse(csvContent, {
         headers: {
           'Content-Type': 'text/csv',
-          'Content-Disposition': `attachment; filename="vault-transactions-${new Date().toISOString().slice(0, 10)}.csv"`,
+          'Content-Disposition': `attachment; filename="pockmate-${user.username}-transactions-${new Date().toISOString().slice(0, 10)}.csv"`,
         },
       });
     }

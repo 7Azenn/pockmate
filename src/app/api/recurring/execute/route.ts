@@ -35,6 +35,7 @@ export async function POST(request: Request) {
 
       const tx: Transaction = {
         id: `tx-rec-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        userId: rec.userId || 'usr-azenn',
         title: rec.title,
         amount: round2(rec.amount),
         type: rec.type,
@@ -61,6 +62,7 @@ export async function POST(request: Request) {
       // Add notification
       db.notifications.unshift({
         id: `notif-${Date.now()}`,
+        userId: rec.userId || 'usr-azenn',
         title: 'Recurring Transaction Recorded',
         message: `${rec.title} of ${rec.amount} was recorded successfully. Next due on ${rec.nextOccurrence}`,
         type: 'recurring',

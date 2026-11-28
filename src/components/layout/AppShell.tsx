@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useAuth } from '@/context/AuthContext';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import { Footer } from './Footer';
@@ -13,9 +15,20 @@ interface AppShellProps {
 }
 
 export function AppShell({ children }: AppShellProps) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { user, loading } = useAuth();
   const [quickActionsOpen, setQuickActionsOpen] = useState(false);
   const [quickActionTab, setQuickActionTab] = useState<'income' | 'expense' | 'transfer' | 'advance' | 'repayment' | 'account'>('expense');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const isAuthPage = pathname === '/login' || pathname === '/register';
+
+  useEffect(() => {
+    if (!loading && !user && !isAuthPage) {
+      router.push('/login');
+    }
+  }, [loading, user, isAuthPage, router]);
 
   const handleOpenQuickActions = (tab: 'income' | 'expense' | 'transfer' | 'advance' | 'repayment' | 'account' = 'expense') => {
     setQuickActionTab(tab);
@@ -26,6 +39,22 @@ export function AppShell({ children }: AppShellProps) {
     sessionStorage.removeItem('vault_unlocked');
     window.location.reload();
   };
+
+  if (isAuthPage) {
+    return <>{children}</>;
+  }
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-vault-bg flex flex-col items-center justify-center p-4">
+        <div className="w-12 h-12 rounded-2xl bg-vault-cream flex items-center justify-center p-2 border border-vault-border shadow-soft animate-pulse">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/pockmate-icon.svg" alt="POCKMATE" className="w-full h-full object-contain" />
+        </div>
+        <p className="mt-4 text-xs font-semibold text-vault-brown animate-pulse">Loading student wallet...</p>
+      </div>
+    );
+  }
 
   return (
     <PinLockScreen>

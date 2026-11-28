@@ -8,15 +8,16 @@
       "accountNumber": "******0602",
       "type": "savings",
       "currency": "INR",
-      "openingBalance": 47.53,
-      "currentBalance": 47.53,
-      "availableBalance": 47.53,
+      "openingBalance": 7150,
+      "currentBalance": 7150,
+      "availableBalance": 7150,
       "status": "active",
       "color": "#87A96B",
       "icon": "Landmark",
       "notes": "Main account where parents transfer monthly pocket money",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T15:31:46.469Z"
+      "updatedAt": "2026-11-28T15:53:12.058Z",
+      "userId": "usr-azenn"
     },
     {
       "id": "acc-sbi",
@@ -26,15 +27,16 @@
       "accountNumber": "******7727",
       "type": "savings",
       "currency": "INR",
-      "openingBalance": 1865,
-      "currentBalance": 1865,
-      "availableBalance": 1865,
+      "openingBalance": 4500,
+      "currentBalance": 4500,
+      "availableBalance": 4500,
       "status": "active",
       "color": "#1E40AF",
       "icon": "Building",
       "notes": "State Bank of India account for college semester fees, scholarship, and official transactions",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T15:31:46.471Z"
+      "updatedAt": "2026-11-28T15:53:12.058Z",
+      "userId": "usr-azenn"
     },
     {
       "id": "acc-aspire",
@@ -44,15 +46,16 @@
       "accountNumber": "******7727",
       "type": "savings",
       "currency": "INR",
-      "openingBalance": 45274.77,
-      "currentBalance": 45274.77,
-      "availableBalance": 45274.77,
+      "openingBalance": 3000,
+      "currentBalance": 3000,
+      "availableBalance": 3000,
       "status": "active",
       "color": "#10B981",
       "icon": "Landmark",
       "notes": "Aspire Canara student account in INR",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T15:31:46.471Z"
+      "updatedAt": "2026-11-28T15:53:12.058Z",
+      "userId": "usr-azenn"
     },
     {
       "id": "acc-canara",
@@ -62,15 +65,16 @@
       "accountNumber": "******7727",
       "type": "savings",
       "currency": "INR",
-      "openingBalance": 1.74,
-      "currentBalance": 1.74,
-      "availableBalance": 1.74,
+      "openingBalance": 2000,
+      "currentBalance": 2000,
+      "availableBalance": 2000,
       "status": "active",
       "color": "#3B82F6",
       "icon": "Building2",
       "notes": "Semester emergency reserve saved from pocket money",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T15:31:46.471Z"
+      "updatedAt": "2026-11-28T15:53:12.058Z",
+      "userId": "usr-azenn"
     },
     {
       "id": "acc-jio",
@@ -80,15 +84,16 @@
       "accountNumber": "******0602",
       "type": "payments_bank",
       "currency": "INR",
-      "openingBalance": 35.2,
-      "currentBalance": 35.2,
-      "availableBalance": 35.2,
+      "openingBalance": 1730,
+      "currentBalance": 1730,
+      "availableBalance": 1730,
       "status": "active",
       "color": "#5A3E2B",
       "icon": "Smartphone",
       "notes": "Daily UPI for college canteen, chai, snacks, and xerox",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T15:31:46.471Z"
+      "updatedAt": "2026-11-28T15:53:12.058Z",
+      "userId": "usr-azenn"
     },
     {
       "id": "acc-airtel",
@@ -98,15 +103,16 @@
       "accountNumber": "******0121",
       "type": "payments_bank",
       "currency": "INR",
-      "openingBalance": 1166.9,
-      "currentBalance": 1166.9,
-      "availableBalance": 1166.9,
+      "openingBalance": 0,
+      "currentBalance": 0,
+      "availableBalance": 0,
       "status": "active",
       "color": "#D5851F",
       "icon": "Radio",
       "notes": "Phone recharge, metro card reload, and utility bills",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T15:31:46.471Z"
+      "updatedAt": "2026-11-28T15:53:12.058Z",
+      "userId": "usr-azenn"
     },
     {
       "id": "acc-cash",
@@ -116,15 +122,16 @@
       "accountNumber": "Physical Cash",
       "type": "cash",
       "currency": "INR",
-      "openingBalance": 4500,
-      "currentBalance": 4500,
-      "availableBalance": 4500,
+      "openingBalance": 1250,
+      "currentBalance": 1250,
+      "availableBalance": 1250,
       "status": "active",
       "color": "#16A34A",
       "icon": "Wallet",
       "notes": "Physical notes & coins in pocket and hostel room for daily auto rickshaw, tea, xerox & emergency [Count: ₹500×8, ₹200×2, ₹100×1]",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T15:24:10.125Z"
+      "updatedAt": "2026-11-28T15:53:12.058Z",
+      "userId": "usr-azenn"
     }
   ],
   "transactions": [],
@@ -285,7 +292,8 @@
       "alertThreshold75": true,
       "alertThreshold90": true,
       "alertThreshold100": true,
-      "createdAt": "2026-11-28T09:30:00.000Z"
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "userId": "usr-azenn"
     },
     {
       "id": "bgt-2",
@@ -295,7 +303,8 @@
       "alertThreshold75": true,
       "alertThreshold90": true,
       "alertThreshold100": true,
-      "createdAt": "2026-11-28T09:30:00.000Z"
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "userId": "usr-azenn"
     },
     {
       "id": "bgt-3",
@@ -305,7 +314,8 @@
       "alertThreshold75": true,
       "alertThreshold90": true,
       "alertThreshold100": true,
-      "createdAt": "2026-11-28T09:30:00.000Z"
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "userId": "usr-azenn"
     },
     {
       "id": "bgt-4",
@@ -315,14 +325,16 @@
       "alertThreshold75": true,
       "alertThreshold90": true,
       "alertThreshold100": true,
-      "createdAt": "2026-11-28T09:30:00.000Z"
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "userId": "usr-azenn"
     }
   ],
   "recurringTransactions": [
     {
       "id": "rec-1",
+      "userId": "usr-azenn",
       "title": "Monthly Pocket Money from Parents",
-      "amount": 0,
+      "amount": 15000,
       "type": "income",
       "fromAccountId": null,
       "toAccountId": "acc-kotak",
@@ -334,12 +346,13 @@
       "status": "active",
       "autoConfirm": false,
       "notes": "Monthly pocket money allowance sent by parents",
-      "createdAt": "2026-11-28T09:30:00.000Z"
+      "createdAt": "2026-11-28T15:38:26.852Z"
     },
     {
       "id": "rec-mess",
+      "userId": "usr-azenn",
       "title": "Monthly Hostel Mess Fee",
-      "amount": 0,
+      "amount": 3300,
       "type": "expense",
       "fromAccountId": "acc-kotak",
       "toAccountId": null,
@@ -351,12 +364,13 @@
       "status": "active",
       "autoConfirm": true,
       "notes": "Monthly campus hostel mess & food auto-pay mandate",
-      "createdAt": "2026-11-28T09:30:00.000Z"
+      "createdAt": "2026-11-28T15:38:26.852Z"
     },
     {
       "id": "rec-recharge-jio",
+      "userId": "usr-azenn",
       "title": "Monthly Mobile Recharge (SIM 1)",
-      "amount": 0,
+      "amount": 349,
       "type": "expense",
       "fromAccountId": "acc-jio",
       "toAccountId": null,
@@ -368,12 +382,13 @@
       "status": "active",
       "autoConfirm": true,
       "notes": "SIM 1 (Jio 28-day 1.5GB/day plan) auto-debit",
-      "createdAt": "2026-11-28T09:30:00.000Z"
+      "createdAt": "2026-11-28T15:38:26.852Z"
     },
     {
       "id": "rec-recharge-airtel",
+      "userId": "usr-azenn",
       "title": "Monthly Mobile Recharge (SIM 2)",
-      "amount": 0,
+      "amount": 349,
       "type": "expense",
       "fromAccountId": "acc-airtel",
       "toAccountId": null,
@@ -385,7 +400,7 @@
       "status": "active",
       "autoConfirm": true,
       "notes": "SIM 2 (Airtel 28-day 1.5GB/day plan) auto-debit",
-      "createdAt": "2026-11-28T09:30:00.000Z"
+      "createdAt": "2026-11-28T15:38:26.852Z"
     }
   ],
   "exchangeRates": [
@@ -424,12 +439,13 @@
   ],
   "notifications": [
     {
-      "id": "notif-1795879802115",
-      "title": "Full Reset Complete",
-      "message": "All account balances set to zero. Ledger cleared and ready for new entries.",
+      "id": "notif-auth-ready",
+      "userId": "usr-azenn",
+      "title": "Multi-User Security Activated",
+      "message": "Your personal student wallet is isolated and secured under your account.",
       "type": "summary",
       "read": false,
-      "createdAt": "2026-11-28T15:30:02.115Z"
+      "createdAt": "2026-11-28T15:38:26.852Z"
     }
   ],
   "settings": {
@@ -447,6 +463,29 @@
       "monthlySummary": true
     },
     "isDemoData": false,
-    "updatedAt": "2026-11-28T09:30:00.000Z"
-  }
+    "updatedAt": "2026-11-28T09:30:00.000Z",
+    "userId": "usr-azenn"
+  },
+  "users": [
+    {
+      "id": "usr-azenn",
+      "email": "azenn@pockmate.app",
+      "username": "azenn",
+      "fullName": "Azenn",
+      "passwordHash": "24db44c0f0f04c0d04571d5ebfa40253af7bbe9d12d01bef070307a085e417108142e08d08fb0b0203e9edc2bb04059eb090f99196bcf04fbe0cb38e2dae07dd",
+      "salt": "28252ed266b7905e180a9c835502013f",
+      "avatar": "/brand/pockmate-icon.svg",
+      "createdAt": "2026-11-28T15:38:26.852Z",
+      "updatedAt": "2026-11-28T15:38:26.852Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "sess-1795881192054-nok7",
+      "userId": "usr-azenn",
+      "token": "c4065264628e372f70ccef66078e006caa4827924c269a50e2715384753572b6",
+      "expiresAt": "2026-12-28T15:53:12.054Z",
+      "createdAt": "2026-11-28T15:53:12.054Z"
+    }
+  ]
 }

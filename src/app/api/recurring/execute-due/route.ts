@@ -46,6 +46,7 @@ export async function POST(request: Request) {
 
         const tx: Transaction = {
           id: `tx-rec-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          userId: rec.userId || 'usr-azenn',
           title: rec.title,
           amount: round2(rec.amount),
           type: rec.type,
@@ -74,6 +75,7 @@ export async function POST(request: Request) {
 
         db.notifications.unshift({
           id: `notif-${Date.now()}-${rec.id}`,
+          userId: rec.userId || 'usr-azenn',
           title: `Auto-Pay Mandate Executed: ${rec.title}`,
           message: `₹${rec.amount} was auto-debited for ${rec.title}. Next scheduled cycle: ${rec.nextOccurrence}`,
           type: 'recurring',

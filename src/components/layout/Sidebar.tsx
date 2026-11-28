@@ -17,8 +17,11 @@ import {
   Settings,
   ShieldCheck,
   ChevronRight,
+  LogOut,
+  User as UserIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/context/AuthContext';
 
 export const NAV_ITEMS = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -36,6 +39,7 @@ export const NAV_ITEMS = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const { user, logout } = useAuth();
 
   return (
     <aside className="hidden lg:flex lg:flex-col w-64 bg-vault-creamLight border-r border-vault-border h-screen sticky top-0 z-30 select-none shrink-0 self-start overflow-hidden">
@@ -102,15 +106,38 @@ export function Sidebar() {
         })}
       </nav>
 
-      {/* Bottom Footer Info */}
-      <div className="p-4 border-t border-vault-border/80 bg-vault-cream/40">
-        <div className="flex items-center justify-between text-xs text-vault-muted">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-vault-green animate-pulse" />
-            <span className="font-medium text-vault-brown">Multi-Bank Ledger</span>
+      {/* Bottom User Profile / Footer Info */}
+      <div className="p-3.5 border-t border-vault-border/80 bg-vault-cream/40">
+        {user ? (
+          <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-white border border-vault-border/80">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-vault-green/20 text-vault-green-700 font-bold flex items-center justify-center text-xs shrink-0">
+                {user.fullName ? user.fullName[0].toUpperCase() : 'U'}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-bold text-vault-brown truncate leading-tight">{user.fullName}</p>
+                <p className="text-[10px] text-vault-subtle font-mono truncate leading-tight">@{user.username}</p>
+              </div>
+            </div>
+            <button
+              onClick={() => logout()}
+              title="Sign Out"
+              className="p-1.5 rounded-lg text-vault-subtle hover:text-red-600 hover:bg-red-50 transition-colors"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+            </button>
           </div>
-          <span className="text-[11px] font-mono text-vault-subtle">Active Accounts</span>
-        </div>
+        ) : (
+          <div className="flex items-center justify-between text-xs text-vault-muted">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-vault-green animate-pulse" />
+              <span className="font-medium text-vault-brown">Multi-Bank Ledger</span>
+            </div>
+            <Link href="/login" className="text-xs font-bold text-vault-green hover:underline">
+              Sign In
+            </Link>
+          </div>
+        )}
       </div>
     </aside>
   );

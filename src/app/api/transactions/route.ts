@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { readDatabase, executeTransaction } from '@/lib/db';
+import { executeTransaction } from '@/lib/db';
+import { getScopedUserData, DEFAULT_USER_ID } from '@/lib/auth';
 import { round2 } from '@/lib/ledger';
 import { Transaction } from '@/lib/types';
 
@@ -16,8 +17,8 @@ export async function GET(request: Request) {
     const endDate = searchParams.get('endDate') || '';
     const sortBy = searchParams.get('sortBy') || 'date_desc';
 
-    const db = readDatabase();
-    let txs = [...db.transactions];
+    const { scoped } = getScopedUserData(request);
+    let txs = [...scoped.transactions];
 
     if (search) {
       txs = txs.filter(t => 
@@ -25,7 +26,7 @@ export async function GET(request: Request) {
         t.categoryName.toLowerCase().includes(search) ||
         (t.notes && t.notes.toLowerCase().includes(search)) ||
         (t.referenceId && t.referenceId.toLowerCase().includes(search)) ||
-        (t.tags && t.tags.some(tag => tag.toLowerCase().includes(search)))
+        (t.tags && t.tags.some((tag: string) => tag.toLowerCase().includes(search)))
       );
     }
 
@@ -76,6 +77,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    const { user } = getScopedUserData(request);
     const body = await request.json();
     const {
       title,
@@ -106,10 +108,12 @@ export async function POST(request: Request) {
       let resolvedFromAccountId = fromAccountId || null;
       let resolvedToAccountId = toAccountId || null;
 
+      const isUserAccount = (a: any) => a.userId === user.id || (!a.userId && user.id === DEFAULT_USER_ID);
+
       // Validate accounts based on type
       if (type === 'income') {
         if (!resolvedToAccountId) {
-          const defaultAcc = db.accounts.find(a => a.status === 'active');
+          const defaultAcc = db.accounts.find(a => isUserAccount(a) && a.status === 'active');
           if (defaultAcc) resolvedToAccountId = defaultAcc.id;
         }
         if (!resolvedToAccountId) throw new Error('Receiving account is required for income');
@@ -117,7 +121,7 @@ export async function POST(request: Request) {
         if (!acc) throw new Error('Receiving account not found');
       } else if (type === 'expense') {
         if (!resolvedFromAccountId) {
-          const defaultAcc = db.accounts.find(a => a.status === 'active');
+          const defaultAcc = db.accounts.find(a => isUserAccount(a) && a.status === 'active');
           if (defaultAcc) resolvedFromAccountId = defaultAcc.id;
         }
         if (!resolvedFromAccountId) throw new Error('Source account is required for expense');
@@ -135,6 +139,7 @@ export async function POST(request: Request) {
       const now = new Date().toISOString();
       const tx: Transaction = {
         id: `tx-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        userId: user.id,
         title: title.trim(),
         amount: amt,
         type,

@@ -10,11 +10,15 @@ import {
   RecurringTransaction, 
   ExchangeRate, 
   Notification, 
-  Settings 
+  Settings,
+  User,
+  Session
 } from './types';
 import { calculateAccountLedger, round2 } from './ledger';
 
 export interface DatabaseSchema {
+  users?: User[];
+  sessions?: Session[];
   accounts: Account[];
   transactions: Transaction[];
   repaymentObligations: RepaymentObligation[];
@@ -361,6 +365,8 @@ export function getInitialData(): DatabaseSchema {
       },
     ],
     settings: initialSettings,
+    users: [],
+    sessions: [],
   };
 }
 
@@ -406,6 +412,16 @@ export function readDatabase(): DatabaseSchema {
 
     const raw = fs.readFileSync(file, 'utf-8');
     const parsed: DatabaseSchema = JSON.parse(raw);
+
+    if (!parsed.users) parsed.users = [];
+    if (!parsed.sessions) parsed.sessions = [];
+    if (!parsed.accounts) parsed.accounts = [];
+    if (!parsed.transactions) parsed.transactions = [];
+    if (!parsed.repaymentObligations) parsed.repaymentObligations = [];
+    if (!parsed.repaymentRecords) parsed.repaymentRecords = [];
+    if (!parsed.budgets) parsed.budgets = [];
+    if (!parsed.recurringTransactions) parsed.recurringTransactions = [];
+    if (!parsed.notifications) parsed.notifications = [];
 
     // Recompute current balances for accounts dynamically based on ledger transactions
     for (const acc of parsed.accounts) {
@@ -499,6 +515,7 @@ export function executeTransaction<T>(callback: (db: DatabaseSchema) => T): T {
  * Helper to record a Transfer (atomic between 2 accounts)
  */
 export function recordTransfer(params: {
+  userId?: string;
   title: string;
   amount: number;
   fromAccountId: string;
@@ -520,12 +537,14 @@ export function recordTransfer(params: {
 
     const now = new Date().toISOString();
     const type = params.isRepayable ? 'advance' : 'transfer';
+    const resolvedUserId = params.userId || fromAcc.userId || 'usr-azenn';
 
     const txId = `tx-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     const obId = params.isRepayable ? `obl-${Date.now()}-${Math.random().toString(36).slice(2, 7)}` : null;
 
     const transaction: Transaction = {
       id: txId,
+      userId: resolvedUserId,
       title: params.title || (params.isRepayable ? `Advance to ${toAcc.name}` : `Transfer to ${toAcc.name}`),
       amount: round2(params.amount),
       type,
@@ -551,6 +570,7 @@ export function recordTransfer(params: {
     if (params.isRepayable && obId) {
       obligation = {
         id: obId,
+        userId: resolvedUserId,
         advanceTransactionId: txId,
         sourceAccountId: fromAcc.id, // Canara (owed back to Canara)
         destinationAccountId: toAcc.id, // Kotak (received advance)
@@ -568,6 +588,7 @@ export function recordTransfer(params: {
       // Add notification
       db.notifications.unshift({
         id: `notif-${Date.now()}`,
+        userId: resolvedUserId,
         title: 'New Repayment Obligation Created',
         message: `${toAcc.name} owes ${fromAcc.name} ${fromAcc.currency} ${params.amount}`,
         type: 'repayment',
@@ -584,6 +605,7 @@ export function recordTransfer(params: {
  * Helper to record a Repayment against an existing Obligation (atomic)
  */
 export function recordRepayment(params: {
+  userId?: string;
   obligationId: string;
   sourceAccountId: string; // Account returning the money (e.g. Kotak)
   destinationAccountId: string; // Account receiving repayment (e.g. Canara)
@@ -612,12 +634,14 @@ export function recordRepayment(params: {
     if (!sourceAcc || !destAcc) throw new Error('Invalid bank accounts selected for repayment');
 
     const now = new Date().toISOString();
+    const resolvedUserId = params.userId || obligation.userId || sourceAcc.userId || 'usr-azenn';
     const txId = `tx-rep-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     const recId = `rep-rec-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
     // 1. Record the repayment transfer transaction
     const transaction: Transaction = {
       id: txId,
+      userId: resolvedUserId,
       title: `Repayment to ${destAcc.name}`,
       amount: repayAmount,
       type: 'repayment',
@@ -640,6 +664,7 @@ export function recordRepayment(params: {
     // 2. Record repayment audit record
     const record: RepaymentRecord = {
       id: recId,
+      userId: resolvedUserId,
       obligationId: obligation.id,
       repaymentTransactionId: txId,
       sourceAccountId: sourceAcc.id,

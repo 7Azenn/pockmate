@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { readDatabase, executeTransaction } from '@/lib/db';
+import { executeTransaction } from '@/lib/db';
+import { getScopedUserData, DEFAULT_USER_ID } from '@/lib/auth';
 import { round2 } from '@/lib/ledger';
 import { Budget } from '@/lib/types';
 
@@ -10,19 +11,19 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const month = searchParams.get('month') || new Date().toISOString().slice(0, 7);
 
-    const db = readDatabase();
-    const monthBudgets = db.budgets.filter(b => b.month === month);
+    const { scoped } = getScopedUserData(request);
+    const monthBudgets = scoped.budgets.filter(b => b.month === month);
 
     // Calculate actual spending per category for this month
     const categorySpending: Record<string, number> = {};
-    for (const t of db.transactions) {
+    for (const t of scoped.transactions) {
       if (t.type === 'expense' && t.status === 'completed' && t.date.startsWith(month)) {
         categorySpending[t.categoryId] = round2((categorySpending[t.categoryId] || 0) + t.amount);
       }
     }
 
     const budgetsWithProgress = monthBudgets.map(b => {
-      const category = db.categories.find(c => c.id === b.categoryId);
+      const category = scoped.categories.find(c => c.id === b.categoryId);
       const spent = categorySpending[b.categoryId] || 0;
       const remaining = round2(Math.max(0, b.budgetLimit - spent));
       const percentage = b.budgetLimit > 0 ? round2((spent / b.budgetLimit) * 100) : 0;
@@ -56,7 +57,7 @@ export async function GET(request: Request) {
         totalBudgetLimit,
         totalSpentInBudgeted,
         overallPercentage,
-        categories: db.categories.filter(c => c.type === 'expense'),
+        categories: scoped.categories.filter(c => c.type === 'expense'),
       },
     });
   } catch (error: any) {
@@ -66,6 +67,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    const { user } = getScopedUserData(request);
     const body = await request.json();
     const { categoryId, budgetLimit, month, accountId, alertThreshold75, alertThreshold90, alertThreshold100 } = body;
 
@@ -77,7 +79,8 @@ export async function POST(request: Request) {
     const limit = round2(Number(budgetLimit));
 
     const result = executeTransaction<Budget>(db => {
-      const existingIdx = db.budgets.findIndex(b => b.categoryId === categoryId && b.month === targetMonth);
+      const isUserBudget = (b: any) => b.userId === user.id || (!b.userId && user.id === DEFAULT_USER_ID);
+      const existingIdx = db.budgets.findIndex(b => isUserBudget(b) && b.categoryId === categoryId && b.month === targetMonth);
       const now = new Date().toISOString();
 
       if (existingIdx !== -1) {
@@ -91,6 +94,7 @@ export async function POST(request: Request) {
 
       const newBudget: Budget = {
         id: `bgt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        userId: user.id,
         month: targetMonth,
         categoryId,
         accountId: accountId || null,
