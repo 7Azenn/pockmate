@@ -7,25 +7,28 @@ import {
   Plus,
   Landmark,
   Building2,
+  Building,
   Smartphone,
   Radio,
   Globe,
   ArrowRight,
   TrendingUp,
   TrendingDown,
-  Archive,
-  Edit,
   Trash2,
-  RefreshCw,
   HandCoins,
+  Columns3,
+  Table as TableIcon,
+  LayoutGrid,
+  CreditCard,
 } from 'lucide-react';
-import { AccountLedgerSummary, Currency } from '@/lib/types';
+import { AccountLedgerSummary } from '@/lib/types';
 import { formatCurrency } from '@/lib/utils';
 import { QuickActionsModal } from '@/components/layout/QuickActionsModal';
 
 const ICON_MAP: Record<string, any> = {
   Landmark,
   Building2,
+  Building,
   Smartphone,
   Radio,
   Globe,
@@ -36,6 +39,7 @@ export default function AccountsPage() {
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingAccount, setEditingAccount] = useState<any>(null);
+  const [viewMode, setViewMode] = useState<'columns' | 'table' | 'grid'>('columns');
 
   useEffect(() => {
     loadAccounts();
@@ -80,6 +84,165 @@ export default function AccountsPage() {
     );
   }
 
+  // Group accounts by accountNumber into separate columns
+  const groupedByAccNumber = accounts.reduce((acc, item) => {
+    const key = item.account.accountNumber || 'Other';
+    if (!acc[key]) acc[key] = [];
+    acc[key].push(item);
+    return acc;
+  }, {} as Record<string, AccountLedgerSummary[]>);
+
+  // Preferred column ordering: (******0602), (******7727), (******0121)
+  const preferredKeys = ['******0602', '******7727', '******0121'];
+  const allKeys = Object.keys(groupedByAccNumber);
+  const sortedKeys = [
+    ...preferredKeys.filter(k => allKeys.includes(k)),
+    ...allKeys.filter(k => !preferredKeys.includes(k)),
+  ];
+
+  const totalFundsAll = accounts.reduce((sum, item) => sum + item.currentBalance, 0);
+
+  const renderCard = (item: AccountLedgerSummary) => {
+    const acc = item.account;
+    const Icon = ICON_MAP[acc.icon] || Landmark;
+    const isForeign = acc.currency !== 'INR';
+
+    return (
+      <div
+        key={acc.id}
+        className="bg-white rounded-3xl p-6 border border-vault-border shadow-soft flex flex-col justify-between hover:shadow-card transition-all"
+      >
+        <div>
+          {/* Header */}
+          <div className="flex items-start justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <div
+                className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-sm shrink-0"
+                style={{ backgroundColor: acc.color || '#5A3E2B' }}
+              >
+                <Icon className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="font-bold text-base text-vault-brown">{acc.name}</h3>
+                <div className="flex items-center gap-1.5 mt-0.5">
+                  {acc.accountNumber && (
+                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-vault-cream border border-vault-border text-vault-brown">
+                      ({acc.accountNumber})
+                    </span>
+                  )}
+                  <p className="text-xs text-vault-muted font-medium">{acc.nickname || acc.bankName}</p>
+                </div>
+              </div>
+            </div>
+
+            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-vault-cream border border-vault-border text-vault-brown font-mono uppercase">
+              {acc.currency}
+            </span>
+          </div>
+
+          {/* Balances */}
+          <div className="p-4 rounded-2xl bg-vault-cream/50 mb-4 border border-vault-border/60">
+            <div className="flex items-baseline justify-between">
+              <div>
+                <span className="text-[11px] font-semibold text-vault-subtle uppercase tracking-wider block">
+                  Available Balance
+                </span>
+                <span className="text-2xl font-bold font-mono text-vault-brown">
+                  {formatCurrency(item.currentBalance, acc.currency)}
+                </span>
+              </div>
+              {isForeign && (
+                <div className="text-right">
+                  <span className="text-[10px] text-vault-subtle block">Converted Base</span>
+                  <span className="text-sm font-bold font-mono text-vault-muted">
+                    ≈ {formatCurrency(item.convertedBalance, 'INR')}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-2 pt-2 border-t border-vault-border/60 flex items-center justify-between text-[11px] text-vault-subtle">
+              <span>Opening: {formatCurrency(item.openingBalance, acc.currency)}</span>
+              <span className="capitalize font-medium">{acc.type} Account</span>
+            </div>
+          </div>
+
+          {/* Account Details & Breakdown */}
+          <div className="space-y-2 text-xs mb-4">
+            <div className="flex items-center justify-between py-1 border-b border-vault-border/40">
+              <span className="text-vault-muted">Money Received (Income):</span>
+              <span className="font-mono font-bold text-vault-green">
+                {formatCurrency(item.totalReceived, acc.currency)}
+              </span>
+            </div>
+            <div className="flex items-center justify-between py-1 border-b border-vault-border/40">
+              <span className="text-vault-muted">Money Spent (Expenses):</span>
+              <span className="font-mono font-bold text-vault-orange">
+                {formatCurrency(item.totalSpent, acc.currency)}
+              </span>
+            </div>
+            <div className="flex items-center justify-between py-1 border-b border-vault-border/40">
+              <span className="text-vault-muted">Inter-Bank In:</span>
+              <span className="font-mono font-bold text-vault-brown">
+                {formatCurrency(item.totalTransferredIn, acc.currency)}
+              </span>
+            </div>
+            <div className="flex items-center justify-between py-1 border-b border-vault-border/40">
+              <span className="text-vault-muted">Inter-Bank Out:</span>
+              <span className="font-mono font-bold text-vault-brown">
+                {formatCurrency(item.totalTransferredOut, acc.currency)}
+              </span>
+            </div>
+
+            {item.owedToThisAccount > 0 && (
+              <div className="flex items-center justify-between py-1 text-emerald-700 font-medium">
+                <span>Owed to this Bank:</span>
+                <span className="font-mono font-bold">
+                  {formatCurrency(item.owedToThisAccount, acc.currency)}
+                </span>
+              </div>
+            )}
+
+            {item.thisAccountOwes > 0 && (
+              <div className="flex items-center justify-between py-1 text-vault-orange font-medium">
+                <span>This Bank Owes Out:</span>
+                <span className="font-mono font-bold">
+                  {formatCurrency(item.thisAccountOwes, acc.currency)}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {acc.notes && (
+            <p className="text-[11px] text-vault-subtle bg-vault-cream/30 p-2.5 rounded-xl border border-vault-border/40 italic mb-4">
+              "{acc.notes}"
+            </p>
+          )}
+        </div>
+
+        {/* Bottom Actions */}
+        <div className="pt-3 border-t border-vault-border flex items-center justify-between">
+          <button
+            onClick={() => handleArchiveAccount(acc.id, acc.name)}
+            className="p-2 text-vault-subtle hover:text-red-600 rounded-xl hover:bg-red-50 transition-colors text-xs flex items-center gap-1"
+            title="Archive or Delete Account"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+            <span>Archive</span>
+          </button>
+
+          <Link
+            href={`/accounts/${acc.id}`}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-vault-brown text-white text-xs font-semibold hover:bg-vault-brown-600 transition-colors"
+          >
+            <span>Statement</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div className="space-y-8">
       {/* Page Header */}
@@ -87,163 +250,233 @@ export default function AccountsPage() {
         <div>
           <h1 className="text-2xl font-bold text-vault-brown">My Bank Accounts</h1>
           <p className="text-xs text-vault-muted mt-1">
-            Manage your personal banking entities, currency allocations, and reserve limits
+            Separated into dedicated columns by account number: (******0602), (******7727), (******0121)
           </p>
         </div>
 
-        <button
-          onClick={() => { setEditingAccount(null); setModalOpen(true); }}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-vault-green hover:bg-vault-green-600 text-white text-xs font-semibold shadow-soft transition-all active:scale-95"
-        >
-          <Plus className="w-4 h-4 stroke-[2.5]" />
-          <span>Add Bank Account</span>
-        </button>
+        <div className="flex items-center gap-3">
+          {/* View Mode Switcher */}
+          <div className="flex items-center bg-vault-cream p-1 rounded-xl border border-vault-border text-xs">
+            <button
+              onClick={() => setViewMode('columns')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all ${
+                viewMode === 'columns'
+                  ? 'bg-vault-brown text-white shadow-xs'
+                  : 'text-vault-muted hover:text-vault-brown'
+              }`}
+              title="Grouped into 3 distinct columns by account number"
+            >
+              <Columns3 className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Columns</span>
+            </button>
+            <button
+              onClick={() => setViewMode('table')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all ${
+                viewMode === 'table'
+                  ? 'bg-vault-brown text-white shadow-xs'
+                  : 'text-vault-muted hover:text-vault-brown'
+              }`}
+              title="Table view with dedicated Account Number column"
+            >
+              <TableIcon className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Table</span>
+            </button>
+            <button
+              onClick={() => setViewMode('grid')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all ${
+                viewMode === 'grid'
+                  ? 'bg-vault-brown text-white shadow-xs'
+                  : 'text-vault-muted hover:text-vault-brown'
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Grid</span>
+            </button>
+          </div>
+
+          <button
+            onClick={() => { setEditingAccount(null); setModalOpen(true); }}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-vault-green hover:bg-vault-green-600 text-white text-xs font-semibold shadow-soft transition-all active:scale-95"
+          >
+            <Plus className="w-4 h-4 stroke-[2.5]" />
+            <span>Add Bank</span>
+          </button>
+        </div>
       </div>
 
-      {/* Account Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {accounts.map(item => {
-          const acc = item.account;
-          const Icon = ICON_MAP[acc.icon] || Landmark;
-          const isForeign = acc.currency !== 'INR';
+      {/* Top 3 Summary Pillars for the 3 Account Numbers */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {sortedKeys.map(accNum => {
+          const items = groupedByAccNumber[accNum] || [];
+          const colTotal = items.reduce((sum, it) => sum + it.currentBalance, 0);
+          const percent = totalFundsAll > 0 ? ((colTotal / totalFundsAll) * 100).toFixed(1) : '0';
 
           return (
             <div
-              key={acc.id}
-              className="bg-white rounded-3xl p-6 border border-vault-border shadow-soft flex flex-col justify-between hover:shadow-card transition-all"
+              key={`summary-${accNum}`}
+              className="p-4 rounded-2xl bg-white border border-vault-border shadow-soft flex items-center justify-between"
             >
-              <div>
-                {/* Header */}
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-sm"
-                      style={{ backgroundColor: acc.color || '#5A3E2B' }}
-                    >
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-base text-vault-brown">{acc.name}</h3>
-                      <div className="flex items-center gap-1.5 mt-0.5">
-                        {acc.accountNumber && (
-                          <span className="text-[10px] font-mono font-medium px-1.5 py-0.2 rounded bg-vault-cream border border-vault-border text-vault-subtle">
-                            {acc.accountNumber}
-                          </span>
-                        )}
-                        <p className="text-xs text-vault-muted font-medium">{acc.nickname || acc.bankName}</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-vault-cream border border-vault-border text-vault-brown font-mono uppercase">
-                    {acc.currency}
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-vault-cream flex items-center justify-center text-vault-brown border border-vault-border">
+                  <CreditCard className="w-5 h-5 text-vault-brown" />
+                </div>
+                <div>
+                  <span className="text-xs font-bold font-mono text-vault-brown block">
+                    Account: ({accNum})
+                  </span>
+                  <span className="text-[10px] text-vault-muted">
+                    {items.map(it => it.account.bankName).join(', ')}
                   </span>
                 </div>
-
-                {/* Balances */}
-                <div className="p-4 rounded-2xl bg-vault-cream/50 mb-4 border border-vault-border/60">
-                  <div className="flex items-baseline justify-between">
-                    <div>
-                      <span className="text-[11px] font-semibold text-vault-subtle uppercase tracking-wider block">
-                        Current Available Balance
-                      </span>
-                      <span className="text-2xl font-bold font-mono text-vault-brown">
-                        {formatCurrency(item.currentBalance, acc.currency)}
-                      </span>
-                    </div>
-                    {isForeign && (
-                      <div className="text-right">
-                        <span className="text-[10px] text-vault-subtle block">Converted Base</span>
-                        <span className="text-sm font-bold font-mono text-vault-muted">
-                          ≈ {formatCurrency(item.convertedBalance, 'INR')}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mt-2 pt-2 border-t border-vault-border/60 flex items-center justify-between text-[11px] text-vault-subtle">
-                    <span>Opening: {formatCurrency(item.openingBalance, acc.currency)}</span>
-                    <span className="capitalize font-medium">{acc.type} Account</span>
-                  </div>
-                </div>
-
-                {/* Account Details & Breakdown */}
-                <div className="space-y-2 text-xs mb-4">
-                  <div className="flex items-center justify-between py-1 border-b border-vault-border/40">
-                    <span className="text-vault-muted">Total Money Received (Income):</span>
-                    <span className="font-mono font-bold text-vault-green">
-                      {formatCurrency(item.totalReceived, acc.currency)}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between py-1 border-b border-vault-border/40">
-                    <span className="text-vault-muted">Total Money Spent (Expenses):</span>
-                    <span className="font-mono font-bold text-vault-orange">
-                      {formatCurrency(item.totalSpent, acc.currency)}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between py-1 border-b border-vault-border/40">
-                    <span className="text-vault-muted">Inter-Bank Transfers In:</span>
-                    <span className="font-mono font-bold text-vault-brown">
-                      {formatCurrency(item.totalTransferredIn, acc.currency)}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between py-1 border-b border-vault-border/40">
-                    <span className="text-vault-muted">Inter-Bank Transfers Out:</span>
-                    <span className="font-mono font-bold text-vault-brown">
-                      {formatCurrency(item.totalTransferredOut, acc.currency)}
-                    </span>
-                  </div>
-
-                  {item.owedToThisAccount > 0 && (
-                    <div className="flex items-center justify-between py-1 text-emerald-700 font-medium">
-                      <span>Owed to this Bank:</span>
-                      <span className="font-mono font-bold">
-                        {formatCurrency(item.owedToThisAccount, acc.currency)}
-                      </span>
-                    </div>
-                  )}
-
-                  {item.thisAccountOwes > 0 && (
-                    <div className="flex items-center justify-between py-1 text-vault-orange font-medium">
-                      <span>This Bank Owes Out:</span>
-                      <span className="font-mono font-bold">
-                        {formatCurrency(item.thisAccountOwes, acc.currency)}
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                {acc.notes && (
-                  <p className="text-[11px] text-vault-subtle bg-vault-cream/30 p-2.5 rounded-xl border border-vault-border/40 italic mb-4">
-                    "{acc.notes}"
-                  </p>
-                )}
               </div>
-
-              {/* Bottom Actions */}
-              <div className="pt-3 border-t border-vault-border flex items-center justify-between">
-                <button
-                  onClick={() => handleArchiveAccount(acc.id, acc.name)}
-                  className="p-2 text-vault-subtle hover:text-red-600 rounded-xl hover:bg-red-50 transition-colors text-xs flex items-center gap-1"
-                  title="Archive or Delete Account"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  <span>Archive</span>
-                </button>
-
-                <Link
-                  href={`/accounts/${acc.id}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-vault-brown text-white text-xs font-semibold hover:bg-vault-brown-600 transition-colors"
-                >
-                  <span>Statement & History</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+              <div className="text-right">
+                <span className="text-sm font-bold font-mono text-vault-brown block">
+                  {formatCurrency(colTotal, 'INR')}
+                </span>
+                <span className="text-[10px] font-mono text-vault-subtle">
+                  {percent}% of funds
+                </span>
               </div>
             </div>
           );
         })}
       </div>
 
+      {/* VIEW 1: Dedicated Columns by Account Number (Requested) */}
+      {viewMode === 'columns' && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          {sortedKeys.map(accNum => {
+            const items = groupedByAccNumber[accNum] || [];
+            const colTotal = items.reduce((sum, it) => sum + it.currentBalance, 0);
+
+            return (
+              <div
+                key={accNum}
+                className="bg-vault-cream/30 rounded-3xl p-5 border border-vault-border space-y-5 flex flex-col"
+              >
+                {/* Column Banner */}
+                <div className="p-4 rounded-2xl bg-white border border-vault-border shadow-xs flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-vault-cream flex items-center justify-center text-vault-brown border border-vault-border font-mono font-bold text-xs">
+                      #{accNum.slice(-4)}
+                    </div>
+                    <div>
+                      <h3 className="text-xs font-bold font-mono text-vault-brown block">
+                        Column: ({accNum})
+                      </h3>
+                      <p className="text-[10px] text-vault-subtle">
+                        {items.length} {items.length === 1 ? 'bank under this number' : 'banks under this number'}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-[9px] uppercase font-bold text-vault-subtle block tracking-wider">Column Total</span>
+                    <span className="text-base font-black font-mono text-vault-green block">
+                      {formatCurrency(colTotal, 'INR')}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Bank Cards Stacked in this Column */}
+                <div className="space-y-4">
+                  {items.map(it => renderCard(it))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* VIEW 2: Structured Table View with Distinct Account Number Column */}
+      {viewMode === 'table' && (
+        <div className="bg-white rounded-3xl border border-vault-border shadow-soft overflow-hidden">
+          <div className="p-5 border-b border-vault-border bg-vault-creamLight flex items-center justify-between">
+            <div>
+              <h2 className="text-sm font-bold text-vault-brown">Accounts Master Ledger</h2>
+              <p className="text-xs text-vault-muted">Dedicated column breakdown for masked account numbers</p>
+            </div>
+            <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-white border border-vault-border text-vault-brown">
+              6 Accounts Connected
+            </span>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-vault-cream/60 border-b border-vault-border text-vault-subtle uppercase text-[10px] font-bold tracking-wider">
+                <tr>
+                  <th className="py-3 px-4">Bank Name</th>
+                  <th className="py-3 px-4 font-mono">Account Number (Column)</th>
+                  <th className="py-3 px-4">Nickname</th>
+                  <th className="py-3 px-4">Type</th>
+                  <th className="py-3 px-4">Currency</th>
+                  <th className="py-3 px-4 text-right">Opening Balance</th>
+                  <th className="py-3 px-4 text-right">Available Balance</th>
+                  <th className="py-3 px-4 text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-vault-border/50">
+                {accounts.map(it => {
+                  const acc = it.account;
+                  const Icon = ICON_MAP[acc.icon] || Landmark;
+                  return (
+                    <tr key={acc.id} className="hover:bg-vault-cream/30 transition-colors">
+                      <td className="py-3.5 px-4 font-semibold text-vault-brown">
+                        <div className="flex items-center gap-2.5">
+                          <div
+                            className="w-7 h-7 rounded-lg flex items-center justify-center text-white shrink-0"
+                            style={{ backgroundColor: acc.color || '#5A3E2B' }}
+                          >
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <span>{acc.name}</span>
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <span className="font-mono font-bold text-xs px-2 py-0.5 rounded-lg bg-vault-cream border border-vault-border text-vault-brown inline-block">
+                          ({acc.accountNumber || '—'})
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 text-vault-muted font-medium">
+                        {acc.nickname || '—'}
+                      </td>
+                      <td className="py-3.5 px-4 capitalize text-vault-subtle">
+                        {acc.type}
+                      </td>
+                      <td className="py-3.5 px-4 font-mono font-bold text-vault-brown">
+                        {acc.currency}
+                      </td>
+                      <td className="py-3.5 px-4 text-right font-mono text-vault-subtle">
+                        {formatCurrency(it.openingBalance, acc.currency)}
+                      </td>
+                      <td className="py-3.5 px-4 text-right font-mono font-bold text-vault-brown text-sm">
+                        {formatCurrency(it.currentBalance, acc.currency)}
+                      </td>
+                      <td className="py-3.5 px-4 text-center">
+                        <Link
+                          href={`/accounts/${acc.id}`}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-vault-brown hover:text-vault-green"
+                        >
+                          <span>Statement</span>
+                          <ArrowRight className="w-3 h-3" />
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* VIEW 3: Standard Flat Grid */}
+      {viewMode === 'grid' && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {accounts.map(item => renderCard(item))}
+        </div>
+      )}
+
+      {/* Account Creation Modal */}
       <QuickActionsModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
