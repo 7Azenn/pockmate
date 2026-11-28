@@ -1,0 +1,651 @@
+{
+  "accounts": [
+    {
+      "id": "acc-kotak",
+      "name": "Kotak Mahindra Bank",
+      "bankName": "Kotak Mahindra Bank",
+      "nickname": "Kotak (Pocket Money)",
+      "type": "savings",
+      "currency": "INR",
+      "openingBalance": 3500,
+      "currentBalance": 7150,
+      "availableBalance": 7150,
+      "status": "active",
+      "color": "#87A96B",
+      "icon": "Landmark",
+      "notes": "Main account where parents transfer monthly pocket money",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:52:56.226Z"
+    },
+    {
+      "id": "acc-jio",
+      "name": "Jio Payments Bank",
+      "bankName": "Jio Payments Bank",
+      "nickname": "Jio Daily UPI",
+      "type": "payments_bank",
+      "currency": "INR",
+      "openingBalance": 850,
+      "currentBalance": 1730,
+      "availableBalance": 1730,
+      "status": "active",
+      "color": "#5A3E2B",
+      "icon": "Smartphone",
+      "notes": "Daily UPI for college canteen, chai, snacks, and xerox",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:52:56.226Z"
+    },
+    {
+      "id": "acc-airtel",
+      "name": "Airtel Payments Bank",
+      "bankName": "Airtel Payments Bank",
+      "nickname": "Airtel Wallet",
+      "type": "payments_bank",
+      "currency": "INR",
+      "openingBalance": 500,
+      "currentBalance": 201,
+      "availableBalance": 201,
+      "status": "active",
+      "color": "#D5851F",
+      "icon": "Radio",
+      "notes": "Phone recharge, metro card reload, and utility bills",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:52:56.226Z"
+    },
+    {
+      "id": "acc-canara",
+      "name": "Canara Bank",
+      "bankName": "Canara Bank",
+      "nickname": "Canara Reserve",
+      "type": "savings",
+      "currency": "INR",
+      "openingBalance": 2000,
+      "currentBalance": 2000,
+      "availableBalance": 2000,
+      "status": "active",
+      "color": "#3B82F6",
+      "icon": "Building2",
+      "notes": "Semester emergency reserve saved from pocket money",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:52:56.226Z"
+    },
+    {
+      "id": "acc-aspire",
+      "name": "Aspire Canana Bank",
+      "bankName": "Aspire Canana Bank",
+      "nickname": "Aspire Savings",
+      "type": "savings",
+      "currency": "INR",
+      "openingBalance": 3000,
+      "currentBalance": 3000,
+      "availableBalance": 3000,
+      "status": "active",
+      "color": "#10B981",
+      "icon": "Landmark",
+      "notes": "Aspire Canana student account in INR",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:52:56.226Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-rep-1795859576226-92gdf",
+      "title": "Repayment to Canara Bank",
+      "amount": 300,
+      "type": "repayment",
+      "fromAccountId": "acc-jio",
+      "toAccountId": "acc-canara",
+      "categoryId": "cat-repayment",
+      "categoryName": "Repayment",
+      "date": "2026-11-28",
+      "time": "12:00",
+      "paymentMethod": "Net Banking",
+      "notes": "Repayment for advance obligation obl-std-1",
+      "tags": [
+        "repayment",
+        "linked"
+      ],
+      "status": "completed",
+      "obligationId": "obl-std-1",
+      "createdAt": "2026-11-28T09:52:56.225Z",
+      "updatedAt": "2026-11-28T09:52:56.225Z"
+    },
+    {
+      "id": "tx-std-1",
+      "title": "November Pocket Money from Parents",
+      "amount": 6000,
+      "type": "income",
+      "fromAccountId": null,
+      "toAccountId": "acc-kotak",
+      "categoryId": "cat-inc-1",
+      "categoryName": "Pocket Money from Parents",
+      "date": "2026-11-01",
+      "time": "10:30",
+      "paymentMethod": "UPI",
+      "notes": "Monthly pocket money sent from parents",
+      "tags": [
+        "pocket-money",
+        "parents"
+      ],
+      "referenceId": "UPI-PM-202611-01",
+      "status": "completed",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "tx-std-2",
+      "title": "Weekly Canteen Allowance Transfer",
+      "amount": 1500,
+      "type": "transfer",
+      "fromAccountId": "acc-kotak",
+      "toAccountId": "acc-jio",
+      "categoryId": "cat-transfer",
+      "categoryName": "Internal Transfer",
+      "date": "2026-11-03",
+      "time": "11:15",
+      "paymentMethod": "UPI",
+      "notes": "Moved weekly UPI canteen & snacks money to Jio",
+      "tags": [
+        "transfer",
+        "canteen"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "tx-std-3",
+      "title": "College Reference Books & Study Notes",
+      "amount": 850,
+      "type": "expense",
+      "fromAccountId": "acc-kotak",
+      "toAccountId": null,
+      "categoryId": "cat-exp-2",
+      "categoryName": "Books & Study Material",
+      "date": "2026-11-05",
+      "time": "14:20",
+      "paymentMethod": "Debit Card",
+      "notes": "Engineering textbook and class notebooks",
+      "tags": [
+        "study",
+        "books"
+      ],
+      "referenceId": "BK-992011",
+      "status": "completed",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "tx-std-4",
+      "title": "Campus Canteen Lunch & Chai",
+      "amount": 340,
+      "type": "expense",
+      "fromAccountId": "acc-jio",
+      "toAccountId": null,
+      "categoryId": "cat-exp-1",
+      "categoryName": "Food & Canteen",
+      "date": "2026-11-10",
+      "time": "13:30",
+      "paymentMethod": "UPI",
+      "notes": "Thali and chai at college canteen",
+      "tags": [
+        "canteen",
+        "food"
+      ],
+      "referenceId": "UPI-882194",
+      "status": "completed",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "tx-std-5",
+      "title": "Monthly Mobile Recharge (28-day pack)",
+      "amount": 299,
+      "type": "expense",
+      "fromAccountId": "acc-airtel",
+      "toAccountId": null,
+      "categoryId": "cat-exp-4",
+      "categoryName": "Mobile Recharge & Wi-Fi",
+      "date": "2026-11-12",
+      "time": "09:45",
+      "paymentMethod": "Net Banking",
+      "notes": "1.5GB/day data and unlimited calls plan",
+      "tags": [
+        "recharge",
+        "phone"
+      ],
+      "referenceId": "AIRTEL-98201",
+      "status": "completed",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "tx-std-6",
+      "title": "Advance for Semester Project Printing",
+      "amount": 500,
+      "type": "advance",
+      "fromAccountId": "acc-canara",
+      "toAccountId": "acc-jio",
+      "categoryId": "cat-advance",
+      "categoryName": "Advance (Repayable)",
+      "date": "2026-11-15",
+      "time": "12:00",
+      "paymentMethod": "UPI",
+      "notes": "Temporary advance from reserve fund to be repaid from next pocket money",
+      "tags": [
+        "advance",
+        "repayable"
+      ],
+      "isRepayable": true,
+      "obligationId": "obl-std-1",
+      "status": "completed",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "tx-std-7",
+      "title": "Repayment of Project Advance to Canara",
+      "amount": 200,
+      "type": "repayment",
+      "fromAccountId": "acc-jio",
+      "toAccountId": "acc-canara",
+      "categoryId": "cat-repayment",
+      "categoryName": "Repayment",
+      "date": "2026-11-20",
+      "time": "16:00",
+      "paymentMethod": "UPI",
+      "notes": "First partial repayment installment of ₹200. ₹300 remaining",
+      "tags": [
+        "repayment",
+        "installment"
+      ],
+      "obligationId": "obl-std-1",
+      "status": "completed",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "tx-std-8",
+      "title": "Evening Chai & Samosa Hangout",
+      "amount": 120,
+      "type": "expense",
+      "fromAccountId": "acc-jio",
+      "toAccountId": null,
+      "categoryId": "cat-exp-5",
+      "categoryName": "Snacks & Chai Hangouts",
+      "date": "2026-11-22",
+      "time": "17:30",
+      "paymentMethod": "UPI",
+      "notes": "Snacks with friends near campus",
+      "tags": [
+        "snacks",
+        "friends"
+      ],
+      "referenceId": "UPI-77192",
+      "status": "completed",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "tx-std-9",
+      "title": "Hostel Stationery & File Folders",
+      "amount": 160,
+      "type": "expense",
+      "fromAccountId": "acc-jio",
+      "toAccountId": null,
+      "categoryId": "cat-exp-7",
+      "categoryName": "College Supplies & Xerox",
+      "date": "2026-11-25",
+      "time": "15:10",
+      "paymentMethod": "UPI",
+      "notes": "Practical assignment folders and pens",
+      "tags": [
+        "xerox",
+        "supplies"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
+    }
+  ],
+  "repaymentObligations": [
+    {
+      "id": "obl-std-1",
+      "advanceTransactionId": "tx-std-6",
+      "sourceAccountId": "acc-canara",
+      "destinationAccountId": "acc-jio",
+      "originalAmount": 500,
+      "totalRepaid": 500,
+      "remainingAmount": 0,
+      "status": "fully_repaid",
+      "advanceDate": "2026-11-15",
+      "notes": "Temporary advance for semester project printing. Outstanding remaining: ₹300",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:52:56.225Z"
+    }
+  ],
+  "repaymentRecords": [
+    {
+      "id": "rep-rec-1795859576226-9xngf",
+      "obligationId": "obl-std-1",
+      "repaymentTransactionId": "tx-rep-1795859576226-92gdf",
+      "sourceAccountId": "acc-jio",
+      "destinationAccountId": "acc-canara",
+      "amount": 300,
+      "repaymentDate": "2026-11-28",
+      "notes": "",
+      "createdAt": "2026-11-28T09:52:56.225Z"
+    },
+    {
+      "id": "rec-std-1",
+      "obligationId": "obl-std-1",
+      "repaymentTransactionId": "tx-std-7",
+      "sourceAccountId": "acc-jio",
+      "destinationAccountId": "acc-canara",
+      "amount": 200,
+      "repaymentDate": "2026-11-20",
+      "notes": "First partial repayment installment of ₹200 paid back",
+      "createdAt": "2026-11-28T09:30:00.000Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-inc-1",
+      "name": "Pocket Money from Parents",
+      "type": "income",
+      "icon": "Gift",
+      "color": "#87A96B",
+      "isCustom": false
+    },
+    {
+      "id": "cat-inc-2",
+      "name": "Parents Support / Allowance",
+      "type": "income",
+      "icon": "Briefcase",
+      "color": "#10B981",
+      "isCustom": false
+    },
+    {
+      "id": "cat-inc-3",
+      "name": "Part-time & Tutoring",
+      "type": "income",
+      "icon": "Laptop",
+      "color": "#06B6D4",
+      "isCustom": false
+    },
+    {
+      "id": "cat-inc-4",
+      "name": "College Grant & Scholarship",
+      "type": "income",
+      "icon": "GraduationCap",
+      "color": "#8B5CF6",
+      "isCustom": false
+    },
+    {
+      "id": "cat-inc-5",
+      "name": "Festive Cash Gift",
+      "type": "income",
+      "icon": "Gift",
+      "color": "#EC4899",
+      "isCustom": false
+    },
+    {
+      "id": "cat-inc-6",
+      "name": "Refund & Cashback",
+      "type": "income",
+      "icon": "RotateCcw",
+      "color": "#F59E0B",
+      "isCustom": false
+    },
+    {
+      "id": "cat-inc-7",
+      "name": "Other Income",
+      "type": "income",
+      "icon": "PlusCircle",
+      "color": "#6B7280",
+      "isCustom": false
+    },
+    {
+      "id": "cat-exp-1",
+      "name": "Food & Canteen",
+      "type": "expense",
+      "icon": "Utensils",
+      "color": "#D5851F",
+      "isCustom": false
+    },
+    {
+      "id": "cat-exp-2",
+      "name": "Books & Study Material",
+      "type": "expense",
+      "icon": "GraduationCap",
+      "color": "#8B5CF6",
+      "isCustom": false
+    },
+    {
+      "id": "cat-exp-3",
+      "name": "Commute & Metro/Bus",
+      "type": "expense",
+      "icon": "Car",
+      "color": "#3B82F6",
+      "isCustom": false
+    },
+    {
+      "id": "cat-exp-4",
+      "name": "Mobile Recharge & Wi-Fi",
+      "type": "expense",
+      "icon": "Smartphone",
+      "color": "#10B981",
+      "isCustom": false
+    },
+    {
+      "id": "cat-exp-5",
+      "name": "Snacks & Chai Hangouts",
+      "type": "expense",
+      "icon": "Utensils",
+      "color": "#F59E0B",
+      "isCustom": false
+    },
+    {
+      "id": "cat-exp-6",
+      "name": "Hostel & Room Living",
+      "type": "expense",
+      "icon": "FileText",
+      "color": "#6366F1",
+      "isCustom": false
+    },
+    {
+      "id": "cat-exp-7",
+      "name": "College Supplies & Xerox",
+      "type": "expense",
+      "icon": "FileText",
+      "color": "#06B6D4",
+      "isCustom": false
+    },
+    {
+      "id": "cat-exp-8",
+      "name": "Entertainment & Outings",
+      "type": "expense",
+      "icon": "Film",
+      "color": "#EC4899",
+      "isCustom": false
+    },
+    {
+      "id": "cat-exp-9",
+      "name": "Online Subscriptions",
+      "type": "expense",
+      "icon": "CreditCard",
+      "color": "#6366F1",
+      "isCustom": false
+    },
+    {
+      "id": "cat-exp-10",
+      "name": "Medicine & Personal Care",
+      "type": "expense",
+      "icon": "HeartPulse",
+      "color": "#DC2626",
+      "isCustom": false
+    },
+    {
+      "id": "cat-exp-11",
+      "name": "Other Expenses",
+      "type": "expense",
+      "icon": "MoreHorizontal",
+      "color": "#6B7280",
+      "isCustom": false
+    }
+  ],
+  "budgets": [
+    {
+      "id": "bgt-1",
+      "month": "2026-11",
+      "categoryId": "cat-exp-1",
+      "budgetLimit": 2500,
+      "alertThreshold75": true,
+      "alertThreshold90": true,
+      "alertThreshold100": true,
+      "createdAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "bgt-2",
+      "month": "2026-11",
+      "categoryId": "cat-exp-2",
+      "budgetLimit": 1200,
+      "alertThreshold75": true,
+      "alertThreshold90": true,
+      "alertThreshold100": true,
+      "createdAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "bgt-3",
+      "month": "2026-11",
+      "categoryId": "cat-exp-4",
+      "budgetLimit": 400,
+      "alertThreshold75": true,
+      "alertThreshold90": true,
+      "alertThreshold100": true,
+      "createdAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "bgt-4",
+      "month": "2026-11",
+      "categoryId": "cat-exp-5",
+      "budgetLimit": 1000,
+      "alertThreshold75": true,
+      "alertThreshold90": true,
+      "alertThreshold100": true,
+      "createdAt": "2026-11-28T09:30:00.000Z"
+    }
+  ],
+  "recurringTransactions": [
+    {
+      "id": "rec-1",
+      "title": "Monthly Pocket Money from Parents",
+      "amount": 6000,
+      "type": "income",
+      "fromAccountId": null,
+      "toAccountId": "acc-kotak",
+      "categoryId": "cat-inc-1",
+      "categoryName": "Pocket Money from Parents",
+      "frequency": "monthly",
+      "startDate": "2026-11-01",
+      "nextOccurrence": "2026-12-01",
+      "status": "active",
+      "autoConfirm": false,
+      "notes": "Monthly pocket money allowance sent by parents",
+      "createdAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "rec-2",
+      "title": "Monthly Mobile Recharge",
+      "amount": 299,
+      "type": "expense",
+      "fromAccountId": "acc-airtel",
+      "toAccountId": null,
+      "categoryId": "cat-exp-4",
+      "categoryName": "Mobile Recharge & Wi-Fi",
+      "frequency": "monthly",
+      "startDate": "2026-11-05",
+      "nextOccurrence": "2026-12-05",
+      "status": "active",
+      "autoConfirm": false,
+      "notes": "Airtel 28-day 1.5GB/day plan",
+      "createdAt": "2026-11-28T09:30:00.000Z"
+    }
+  ],
+  "exchangeRates": [
+    {
+      "id": "rate-cad-inr",
+      "fromCurrency": "CAD",
+      "toCurrency": "INR",
+      "rate": 61.5,
+      "effectiveDate": "2026-11-28",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "rate-usd-inr",
+      "fromCurrency": "USD",
+      "toCurrency": "INR",
+      "rate": 84.5,
+      "effectiveDate": "2026-11-28",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "rate-eur-inr",
+      "fromCurrency": "EUR",
+      "toCurrency": "INR",
+      "rate": 91,
+      "effectiveDate": "2026-11-28",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "rate-gbp-inr",
+      "fromCurrency": "GBP",
+      "toCurrency": "INR",
+      "rate": 108,
+      "effectiveDate": "2026-11-28",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-1795859576226",
+      "title": "Obligation Fully Repaid! 🎉",
+      "message": "Repaid INR 300 to Canara Bank. Remaining: INR 0",
+      "type": "repayment",
+      "read": false,
+      "createdAt": "2026-11-28T09:52:56.225Z"
+    },
+    {
+      "id": "notif-std-1",
+      "title": "Student Wallet Active",
+      "message": "Pocket money allowance and daily student accounts connected.",
+      "type": "summary",
+      "read": true,
+      "createdAt": "2026-11-28T09:30:00.000Z"
+    },
+    {
+      "id": "notif-std-2",
+      "title": "Pending Repayable Advance",
+      "message": "Jio UPI owes Canara Reserve ₹300 for project printing.",
+      "type": "repayment",
+      "read": true,
+      "createdAt": "2026-11-28T09:30:00.000Z"
+    }
+  ],
+  "settings": {
+    "id": "vault-settings",
+    "baseCurrency": "INR",
+    "pinProtection": false,
+    "sessionTimeoutMinutes": 30,
+    "lowBalanceThreshold": 500,
+    "unusualSpendingThreshold": 2500,
+    "notificationPreferences": {
+      "budgetAlerts": true,
+      "recurringReminders": true,
+      "repaymentReminders": true,
+      "lowBalanceAlerts": true,
+      "monthlySummary": true
+    },
+    "isDemoData": false,
+    "updatedAt": "2026-11-28T09:30:00.000Z"
+  }
+}

@@ -1,0 +1,541 @@
+import fs from 'fs';
+import path from 'path';
+import { 
+  Account, 
+  Transaction, 
+  RepaymentObligation, 
+  RepaymentRecord, 
+  Category, 
+  Budget, 
+  RecurringTransaction, 
+  ExchangeRate, 
+  Notification, 
+  Settings 
+} from './types';
+import { calculateAccountLedger, round2 } from './ledger';
+
+export interface DatabaseSchema {
+  accounts: Account[];
+  transactions: Transaction[];
+  repaymentObligations: RepaymentObligation[];
+  repaymentRecords: RepaymentRecord[];
+  categories: Category[];
+  budgets: Budget[];
+  recurringTransactions: RecurringTransaction[];
+  exchangeRates: ExchangeRate[];
+  notifications: Notification[];
+  settings: Settings;
+}
+
+const DB_DIR = path.join(process.cwd(), 'data');
+const DB_FILE = path.join(DB_DIR, 'vault-db.json');
+
+const INITIAL_CATEGORIES: Category[] = [
+  // Income (Student focused)
+  { id: 'cat-inc-1', name: 'Pocket Money from Parents', type: 'income', icon: 'Gift', color: '#87A96B', isCustom: false },
+  { id: 'cat-inc-2', name: 'Parents Support / Allowance', type: 'income', icon: 'Briefcase', color: '#10B981', isCustom: false },
+  { id: 'cat-inc-3', name: 'Part-time & Tutoring', type: 'income', icon: 'Laptop', color: '#06B6D4', isCustom: false },
+  { id: 'cat-inc-4', name: 'College Grant & Scholarship', type: 'income', icon: 'GraduationCap', color: '#8B5CF6', isCustom: false },
+  { id: 'cat-inc-5', name: 'Festive Cash Gift', type: 'income', icon: 'Gift', color: '#EC4899', isCustom: false },
+  { id: 'cat-inc-6', name: 'Refund & Cashback', type: 'income', icon: 'RotateCcw', color: '#F59E0B', isCustom: false },
+  { id: 'cat-inc-7', name: 'Other Income', type: 'income', icon: 'PlusCircle', color: '#6B7280', isCustom: false },
+
+  // Expenses (Student focused)
+  { id: 'cat-exp-1', name: 'Food & Canteen', type: 'expense', icon: 'Utensils', color: '#D5851F', isCustom: false },
+  { id: 'cat-exp-2', name: 'Books & Study Material', type: 'expense', icon: 'GraduationCap', color: '#8B5CF6', isCustom: false },
+  { id: 'cat-exp-3', name: 'Commute & Metro/Bus', type: 'expense', icon: 'Car', color: '#3B82F6', isCustom: false },
+  { id: 'cat-exp-4', name: 'Mobile Recharge & Wi-Fi', type: 'expense', icon: 'Smartphone', color: '#10B981', isCustom: false },
+  { id: 'cat-exp-5', name: 'Snacks & Chai Hangouts', type: 'expense', icon: 'Utensils', color: '#F59E0B', isCustom: false },
+  { id: 'cat-exp-6', name: 'Hostel & Room Living', type: 'expense', icon: 'FileText', color: '#6366F1', isCustom: false },
+  { id: 'cat-exp-7', name: 'College Supplies & Xerox', type: 'expense', icon: 'FileText', color: '#06B6D4', isCustom: false },
+  { id: 'cat-exp-8', name: 'Entertainment & Outings', type: 'expense', icon: 'Film', color: '#EC4899', isCustom: false },
+  { id: 'cat-exp-9', name: 'Online Subscriptions', type: 'expense', icon: 'CreditCard', color: '#6366F1', isCustom: false },
+  { id: 'cat-exp-10', name: 'Medicine & Personal Care', type: 'expense', icon: 'HeartPulse', color: '#DC2626', isCustom: false },
+  { id: 'cat-exp-11', name: 'Other Expenses', type: 'expense', icon: 'MoreHorizontal', color: '#6B7280', isCustom: false },
+];
+
+const INITIAL_EXCHANGE_RATES: ExchangeRate[] = [
+  { id: 'rate-cad-inr', fromCurrency: 'CAD', toCurrency: 'INR', rate: 61.50, effectiveDate: '2026-11-28', updatedAt: new Date().toISOString() },
+  { id: 'rate-usd-inr', fromCurrency: 'USD', toCurrency: 'INR', rate: 84.50, effectiveDate: '2026-11-28', updatedAt: new Date().toISOString() },
+  { id: 'rate-eur-inr', fromCurrency: 'EUR', toCurrency: 'INR', rate: 91.00, effectiveDate: '2026-11-28', updatedAt: new Date().toISOString() },
+  { id: 'rate-gbp-inr', fromCurrency: 'GBP', toCurrency: 'INR', rate: 108.00, effectiveDate: '2026-11-28', updatedAt: new Date().toISOString() },
+];
+
+export function getInitialData(): DatabaseSchema {
+  const now = new Date().toISOString();
+  
+  const initialAccounts: Account[] = [
+    {
+      id: 'acc-kotak',
+      name: 'Kotak Mahindra Bank',
+      bankName: 'Kotak Mahindra Bank',
+      nickname: 'Kotak (Pocket Money)',
+      type: 'savings',
+      currency: 'INR',
+      openingBalance: 3500,
+      currentBalance: 3500,
+      availableBalance: 3500,
+      status: 'active',
+      color: '#87A96B',
+      icon: 'Landmark',
+      notes: 'Main account where parents transfer monthly pocket money',
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'acc-jio',
+      name: 'Jio Payments Bank',
+      bankName: 'Jio Payments Bank',
+      nickname: 'Jio Daily UPI',
+      type: 'payments_bank',
+      currency: 'INR',
+      openingBalance: 850,
+      currentBalance: 850,
+      availableBalance: 850,
+      status: 'active',
+      color: '#5A3E2B',
+      icon: 'Smartphone',
+      notes: 'Daily UPI for college canteen, chai, snacks, and xerox',
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'acc-airtel',
+      name: 'Airtel Payments Bank',
+      bankName: 'Airtel Payments Bank',
+      nickname: 'Airtel Wallet',
+      type: 'payments_bank',
+      currency: 'INR',
+      openingBalance: 500,
+      currentBalance: 500,
+      availableBalance: 500,
+      status: 'active',
+      color: '#D5851F',
+      icon: 'Radio',
+      notes: 'Phone recharge, metro card reload, and utility bills',
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'acc-canara',
+      name: 'Canara Bank',
+      bankName: 'Canara Bank',
+      nickname: 'Canara Reserve',
+      type: 'savings',
+      currency: 'INR',
+      openingBalance: 2000,
+      currentBalance: 2000,
+      availableBalance: 2000,
+      status: 'active',
+      color: '#3B82F6',
+      icon: 'Building2',
+      notes: 'Semester emergency reserve saved from pocket money',
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'acc-aspire',
+      name: 'Aspire Canana Bank',
+      bankName: 'Aspire Canana Bank',
+      nickname: 'Aspire Savings',
+      type: 'savings',
+      currency: 'INR',
+      openingBalance: 3000,
+      currentBalance: 3000,
+      availableBalance: 3000,
+      status: 'active',
+      color: '#10B981',
+      icon: 'Landmark',
+      notes: 'Aspire Canana student account in INR',
+      createdAt: now,
+      updatedAt: now,
+    },
+  ];
+
+  const initialSettings: Settings = {
+    id: 'vault-settings',
+    baseCurrency: 'INR',
+    pinProtection: false,
+    sessionTimeoutMinutes: 30,
+    lowBalanceThreshold: 500,
+    unusualSpendingThreshold: 2500,
+    notificationPreferences: {
+      budgetAlerts: true,
+      recurringReminders: true,
+      repaymentReminders: true,
+      lowBalanceAlerts: true,
+      monthlySummary: true,
+    },
+    isDemoData: false,
+    updatedAt: now,
+  };
+
+  return {
+    accounts: initialAccounts,
+    transactions: [],
+    repaymentObligations: [],
+    repaymentRecords: [],
+    categories: INITIAL_CATEGORIES,
+    budgets: [
+      {
+        id: 'bgt-1',
+        month: now.slice(0, 7),
+        categoryId: 'cat-exp-1', // Food & Canteen
+        budgetLimit: 2500,
+        alertThreshold75: true,
+        alertThreshold90: true,
+        alertThreshold100: true,
+        createdAt: now,
+      },
+      {
+        id: 'bgt-2',
+        month: now.slice(0, 7),
+        categoryId: 'cat-exp-2', // Books & Study
+        budgetLimit: 1200,
+        alertThreshold75: true,
+        alertThreshold90: true,
+        alertThreshold100: true,
+        createdAt: now,
+      },
+      {
+        id: 'bgt-3',
+        month: now.slice(0, 7),
+        categoryId: 'cat-exp-4', // Mobile Recharge
+        budgetLimit: 400,
+        alertThreshold75: true,
+        alertThreshold90: true,
+        alertThreshold100: true,
+        createdAt: now,
+      },
+      {
+        id: 'bgt-4',
+        month: now.slice(0, 7),
+        categoryId: 'cat-exp-5', // Snacks & Chai
+        budgetLimit: 1000,
+        alertThreshold75: true,
+        alertThreshold90: true,
+        alertThreshold100: true,
+        createdAt: now,
+      },
+    ],
+    recurringTransactions: [
+      {
+        id: 'rec-1',
+        title: 'Monthly Pocket Money from Parents',
+        amount: 6000,
+        type: 'income',
+        fromAccountId: null,
+        toAccountId: 'acc-kotak',
+        categoryId: 'cat-inc-1',
+        categoryName: 'Pocket Money from Parents',
+        frequency: 'monthly',
+        startDate: '2026-11-01',
+        nextOccurrence: '2026-12-01',
+        status: 'active',
+        autoConfirm: false,
+        notes: 'Monthly allowance sent by parents to Kotak',
+        createdAt: now,
+      },
+      {
+        id: 'rec-2',
+        title: 'Monthly Mobile Recharge',
+        amount: 299,
+        type: 'expense',
+        fromAccountId: 'acc-airtel',
+        toAccountId: null,
+        categoryId: 'cat-exp-4',
+        categoryName: 'Mobile Recharge & Wi-Fi',
+        frequency: 'monthly',
+        startDate: '2026-11-05',
+        nextOccurrence: '2026-12-05',
+        status: 'active',
+        autoConfirm: false,
+        notes: 'Airtel 28-day 1.5GB/day plan',
+        createdAt: now,
+      },
+    ],
+    exchangeRates: INITIAL_EXCHANGE_RATES,
+    notifications: [
+      {
+        id: 'notif-1',
+        title: 'Student Wallet Activated',
+        message: 'Your personal 5-bank student wallet is active and fully functional.',
+        type: 'summary',
+        read: false,
+        createdAt: now,
+      },
+    ],
+    settings: initialSettings,
+  };
+}
+
+// In-process lock to serialize disk writes
+let isWriting = false;
+
+export function readDatabase(): DatabaseSchema {
+  try {
+    if (!fs.existsSync(DB_DIR)) {
+      fs.mkdirSync(DB_DIR, { recursive: true });
+    }
+
+    if (!fs.existsSync(DB_FILE)) {
+      const initial = getInitialData();
+      writeDatabase(initial);
+      return initial;
+    }
+
+    const raw = fs.readFileSync(DB_FILE, 'utf-8');
+    const parsed: DatabaseSchema = JSON.parse(raw);
+
+    // Recompute current balances for accounts dynamically based on ledger transactions
+    for (const acc of parsed.accounts) {
+      const summary = calculateAccountLedger(
+        acc, 
+        parsed.transactions, 
+        parsed.repaymentObligations, 
+        parsed.settings?.baseCurrency || 'INR', 
+        parsed.exchangeRates
+      );
+      acc.currentBalance = summary.currentBalance;
+      acc.availableBalance = summary.availableBalance;
+    }
+
+    return parsed;
+  } catch (err) {
+    console.error('Error reading database file, returning fallback initial data:', err);
+    return getInitialData();
+  }
+}
+
+export function writeDatabase(data: DatabaseSchema): void {
+  try {
+    if (!fs.existsSync(DB_DIR)) {
+      fs.mkdirSync(DB_DIR, { recursive: true });
+    }
+
+    // Atomic write via temp file
+    const tempFile = `${DB_FILE}.${Date.now()}.tmp`;
+    fs.writeFileSync(tempFile, JSON.stringify(data, null, 2), 'utf-8');
+    fs.renameSync(tempFile, DB_FILE);
+  } catch (err) {
+    console.error('Failed to write database file:', err);
+    throw err;
+  }
+}
+
+/**
+ * Execute an atomic ledger transaction
+ */
+export function executeTransaction<T>(callback: (db: DatabaseSchema) => T): T {
+  while (isWriting) {
+    // wait for lock
+  }
+  isWriting = true;
+  try {
+    const db = readDatabase();
+    // Deep clone state for rollback if error occurs
+    const clone: DatabaseSchema = JSON.parse(JSON.stringify(db));
+    const result = callback(clone);
+
+    // Recalculate account balances before saving
+    for (const acc of clone.accounts) {
+      const summary = calculateAccountLedger(
+        acc, 
+        clone.transactions, 
+        clone.repaymentObligations, 
+        clone.settings?.baseCurrency || 'INR', 
+        clone.exchangeRates
+      );
+      acc.currentBalance = summary.currentBalance;
+      acc.availableBalance = summary.availableBalance;
+      acc.updatedAt = new Date().toISOString();
+    }
+
+    writeDatabase(clone);
+    return result;
+  } finally {
+    isWriting = false;
+  }
+}
+
+/**
+ * Helper to record a Transfer (atomic between 2 accounts)
+ */
+export function recordTransfer(params: {
+  title: string;
+  amount: number;
+  fromAccountId: string;
+  toAccountId: string;
+  date: string;
+  time?: string;
+  paymentMethod?: string;
+  notes?: string;
+  isRepayable?: boolean;
+}): { transaction: Transaction; obligation?: RepaymentObligation } {
+  return executeTransaction(db => {
+    const fromAcc = db.accounts.find(a => a.id === params.fromAccountId);
+    const toAcc = db.accounts.find(a => a.id === params.toAccountId);
+
+    if (!fromAcc) throw new Error('Source bank account not found');
+    if (!toAcc) throw new Error('Destination bank account not found');
+    if (fromAcc.id === toAcc.id) throw new Error('Source and destination accounts must be different');
+    if (params.amount <= 0) throw new Error('Transfer amount must be greater than 0');
+
+    const now = new Date().toISOString();
+    const type = params.isRepayable ? 'advance' : 'transfer';
+
+    const txId = `tx-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const obId = params.isRepayable ? `obl-${Date.now()}-${Math.random().toString(36).slice(2, 7)}` : null;
+
+    const transaction: Transaction = {
+      id: txId,
+      title: params.title || (params.isRepayable ? `Advance to ${toAcc.name}` : `Transfer to ${toAcc.name}`),
+      amount: round2(params.amount),
+      type,
+      fromAccountId: fromAcc.id,
+      toAccountId: toAcc.id,
+      categoryId: params.isRepayable ? 'cat-advance' : 'cat-transfer',
+      categoryName: params.isRepayable ? 'Advance (Repayable)' : 'Internal Transfer',
+      date: params.date,
+      time: params.time || '12:00',
+      paymentMethod: (params.paymentMethod as any) || 'Net Banking',
+      notes: params.notes || '',
+      tags: params.isRepayable ? ['advance', 'repayable'] : ['transfer'],
+      status: 'completed',
+      isRepayable: !!params.isRepayable,
+      obligationId: obId,
+      createdAt: now,
+      updatedAt: now,
+    };
+
+    db.transactions.unshift(transaction);
+
+    let obligation: RepaymentObligation | undefined;
+    if (params.isRepayable && obId) {
+      obligation = {
+        id: obId,
+        advanceTransactionId: txId,
+        sourceAccountId: fromAcc.id, // Canara (owed back to Canara)
+        destinationAccountId: toAcc.id, // Kotak (received advance)
+        originalAmount: round2(params.amount),
+        totalRepaid: 0,
+        remainingAmount: round2(params.amount),
+        status: 'pending',
+        advanceDate: params.date,
+        notes: params.notes || `Advance of ${params.amount} to be repaid to ${fromAcc.name}`,
+        createdAt: now,
+        updatedAt: now,
+      };
+      db.repaymentObligations.unshift(obligation);
+
+      // Add notification
+      db.notifications.unshift({
+        id: `notif-${Date.now()}`,
+        title: 'New Repayment Obligation Created',
+        message: `${toAcc.name} owes ${fromAcc.name} ${fromAcc.currency} ${params.amount}`,
+        type: 'repayment',
+        read: false,
+        createdAt: now,
+      });
+    }
+
+    return { transaction, obligation };
+  });
+}
+
+/**
+ * Helper to record a Repayment against an existing Obligation (atomic)
+ */
+export function recordRepayment(params: {
+  obligationId: string;
+  sourceAccountId: string; // Account returning the money (e.g. Kotak)
+  destinationAccountId: string; // Account receiving repayment (e.g. Canara)
+  amount: number;
+  date: string;
+  time?: string;
+  notes?: string;
+}): { transaction: Transaction; record: RepaymentRecord; obligation: RepaymentObligation } {
+  return executeTransaction(db => {
+    const obligation = db.repaymentObligations.find(o => o.id === params.obligationId);
+    if (!obligation) throw new Error('Repayment obligation not found');
+
+    if (obligation.status === 'fully_repaid') {
+      throw new Error('This obligation has already been fully repaid');
+    }
+
+    const repayAmount = round2(params.amount);
+    if (repayAmount <= 0) throw new Error('Repayment amount must be positive');
+
+    if (repayAmount > obligation.remainingAmount) {
+      throw new Error(`Repayment amount (${repayAmount}) cannot exceed remaining owed amount (${obligation.remainingAmount})`);
+    }
+
+    const sourceAcc = db.accounts.find(a => a.id === params.sourceAccountId);
+    const destAcc = db.accounts.find(a => a.id === params.destinationAccountId);
+    if (!sourceAcc || !destAcc) throw new Error('Invalid bank accounts selected for repayment');
+
+    const now = new Date().toISOString();
+    const txId = `tx-rep-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const recId = `rep-rec-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+    // 1. Record the repayment transfer transaction
+    const transaction: Transaction = {
+      id: txId,
+      title: `Repayment to ${destAcc.name}`,
+      amount: repayAmount,
+      type: 'repayment',
+      fromAccountId: sourceAcc.id,
+      toAccountId: destAcc.id,
+      categoryId: 'cat-repayment',
+      categoryName: 'Repayment',
+      date: params.date,
+      time: params.time || '12:00',
+      paymentMethod: 'Net Banking',
+      notes: params.notes || `Repayment for advance obligation ${obligation.id}`,
+      tags: ['repayment', 'linked'],
+      status: 'completed',
+      obligationId: obligation.id,
+      createdAt: now,
+      updatedAt: now,
+    };
+    db.transactions.unshift(transaction);
+
+    // 2. Record repayment audit record
+    const record: RepaymentRecord = {
+      id: recId,
+      obligationId: obligation.id,
+      repaymentTransactionId: txId,
+      sourceAccountId: sourceAcc.id,
+      destinationAccountId: destAcc.id,
+      amount: repayAmount,
+      repaymentDate: params.date,
+      notes: params.notes || '',
+      createdAt: now,
+    };
+    db.repaymentRecords.unshift(record);
+
+    // 3. Update obligation state atomically
+    obligation.totalRepaid = round2(obligation.totalRepaid + repayAmount);
+    obligation.remainingAmount = round2(obligation.originalAmount - obligation.totalRepaid);
+
+    if (obligation.remainingAmount <= 0) {
+      obligation.remainingAmount = 0;
+      obligation.status = 'fully_repaid';
+    } else {
+      obligation.status = 'partially_repaid';
+    }
+    obligation.updatedAt = now;
+
+    // Add notification
+    db.notifications.unshift({
+      id: `notif-${Date.now()}`,
+      title: obligation.status === 'fully_repaid' ? 'Obligation Fully Repaid! 🎉' : 'Partial Repayment Recorded',
+      message: `Repaid ${destAcc.currency} ${repayAmount} to ${destAcc.name}. Remaining: ${destAcc.currency} ${obligation.remainingAmount}`,
+      type: 'repayment',
+      read: false,
+      createdAt: now,
+    });
+
+    return { transaction, record, obligation };
+  });
+}

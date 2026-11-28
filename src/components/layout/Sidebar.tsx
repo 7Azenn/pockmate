@@ -1,0 +1,117 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+  LayoutDashboard,
+  Wallet,
+  Receipt,
+  ArrowLeftRight,
+  HandCoins,
+  PieChart,
+  Target,
+  BarChart3,
+  CalendarClock,
+  FileSpreadsheet,
+  Settings,
+  ShieldCheck,
+  ChevronRight,
+} from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+export const NAV_ITEMS = [
+  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/accounts', label: 'My Accounts', icon: Wallet },
+  { href: '/transactions', label: 'Transactions', icon: Receipt },
+  { href: '/transfers', label: 'Transfers', icon: ArrowLeftRight },
+  { href: '/repayments', label: 'Repayment Manager', icon: HandCoins, badge: 'Important' },
+  { href: '/income-expense', label: 'Income & Expenses', icon: PieChart },
+  { href: '/budgets', label: 'Budgets', icon: Target },
+  { href: '/analytics', label: 'Analytics', icon: BarChart3 },
+  { href: '/recurring', label: 'Recurring Payments', icon: CalendarClock },
+  { href: '/reports', label: 'Reports', icon: FileSpreadsheet },
+  { href: '/settings', label: 'Settings', icon: Settings },
+];
+
+export function Sidebar() {
+  const pathname = usePathname();
+
+  return (
+    <aside className="hidden lg:flex lg:flex-col w-64 bg-vault-creamLight border-r border-vault-border min-h-screen sticky top-0 z-30 select-none">
+      {/* Brand Header */}
+      <div className="p-5 border-b border-vault-border">
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <div className="w-10 h-10 rounded-2xl bg-vault-cream flex items-center justify-center p-1.5 border border-vault-border shadow-xs group-hover:scale-105 transition-transform shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/pockmate-icon.svg" alt="POCKMATE Icon" className="w-full h-full object-contain" />
+          </div>
+          <div>
+            <div className="flex items-center gap-1.5">
+              <span className="font-black text-lg tracking-tight text-vault-brown">POCK<span className="text-vault-green">MATE</span></span>
+              <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-vault-green/20 text-vault-green-700">Student</span>
+            </div>
+            <p className="text-[10px] text-vault-muted font-medium leading-tight mt-0.5">Your pocket money, in control.</p>
+          </div>
+        </Link>
+      </div>
+
+      {/* Navigation List */}
+      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+        <div className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-vault-subtle">
+          Main Navigation
+        </div>
+        {NAV_ITEMS.map(item => {
+          const Icon = item.icon;
+          const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                'group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150',
+                isActive
+                  ? 'bg-vault-brown text-white shadow-sm'
+                  : 'text-vault-muted hover:text-vault-brown hover:bg-vault-cream'
+              )}
+            >
+              <div className="flex items-center gap-3">
+                <Icon
+                  className={cn(
+                    'w-4 h-4 transition-colors',
+                    isActive ? 'text-vault-green' : 'text-vault-subtle group-hover:text-vault-brown'
+                  )}
+                />
+                <span>{item.label}</span>
+              </div>
+              {item.badge && (
+                <span
+                  className={cn(
+                    'text-[10px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider',
+                    isActive
+                      ? 'bg-vault-orange text-white'
+                      : 'bg-vault-orange/15 text-vault-orange-700'
+                  )}
+                >
+                  {item.badge}
+                </span>
+              )}
+            </Link>
+          );
+        })}
+      </nav>
+
+      {/* Bottom Footer Info */}
+      <div className="p-4 border-t border-vault-border/80 bg-vault-cream/40">
+        <div className="flex items-center justify-between text-xs text-vault-muted">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-vault-green animate-pulse" />
+            <span className="font-medium text-vault-brown">Multi-Bank Ledger</span>
+          </div>
+          <span className="text-[11px] font-mono text-vault-subtle">5 Accounts</span>
+        </div>
+      </div>
+    </aside>
+  );
+}
