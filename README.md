@@ -18,13 +18,13 @@ It connects all your bank accounts, pocket money allowances, campus spending (ca
 ## ✨ Key Features
 
 - **Connected Student Bank Accounts & Physical Cash**:
-  - **Kotak Mahindra Bank** `(******0602)` — ₹7,150
-  - **State Bank of India** `(******7727)` — ₹4,500
-  - **Aspire Canara Bank** `(******7727)` — ₹3,000
-  - **Canara Bank** `(******7727)` — ₹2,000
-  - **Jio Payments Bank** `(******0602)` — ₹1,730
-  - **Airtel Payments Bank** `(******0121)` Airtel Wallet — ₹0
-  - **Physical Cash In Hand** — ₹1,250 (Wallet notes & coins tracker with denomination counter)
+  - **Kotak Mahindra Bank** `(******0602)` — ₹47.53
+  - **State Bank of India** `(******7727)` — ₹1,865
+  - **Aspire Canara Bank** `(******7727)` — ₹45,274.77
+  - **Canara Bank** `(******7727)` — ₹1.74
+  - **Jio Payments Bank** `(******0602)` — ₹35.20
+  - **Airtel Payments Bank** `(******0121)` Airtel Wallet — ₹1,166.90
+  - **Physical Cash In Hand** — ₹4,500 (Wallet notes & coins tracker with denomination counter)
 - **Physical Cash In Hand Section**:
   - Real-time pocket cash tracking with interactive denomination steppers (₹500, ₹200, ₹100, ₹50, ₹20, ₹10, and coins).
   - 1-Click ATM Cash Withdrawals from bank to physical wallet.
