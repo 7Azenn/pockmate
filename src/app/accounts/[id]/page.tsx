@@ -118,7 +118,7 @@ export default function AccountDetailPage() {
               </span>
             </div>
             <p className="text-xs text-vault-muted font-medium mt-0.5">
-              {account.bankName} • {account.type.toUpperCase()} ACCOUNT
+              {account.bankName} {account.accountNumber ? `(${account.accountNumber})` : ''} • {account.type.toUpperCase()} ACCOUNT
             </p>
           </div>
         </div>

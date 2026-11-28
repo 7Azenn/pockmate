@@ -18,12 +18,12 @@ It connects all your bank accounts, pocket money allowances, campus spending (ca
 ## ✨ Key Features
 
 - **Connected Student Bank Accounts**:
-  - **Kotak Mahindra Bank** (Primary account receiving pocket money)
-  - **Jio Payments Bank** (Daily UPI for college canteen, chai, and xerox)
-  - **Airtel Payments Bank** (Recharge & metro wallet)
-  - **Canara Bank** (Semester reserve saved from pocket money)
-  - **Aspire Canana Bank** (Student savings in INR)
-  - **State Bank of India (SBI)** (College semester fees, scholarship & official payments)
+  - **Kotak Mahindra Bank** `(******0602)` — ₹7,150
+  - **State Bank of India** `(******7727)` — ₹4,500
+  - **Aspire Canana Bank** `(******7727)` — ₹3,000
+  - **Canara Bank** `(******7727)` — ₹2,000
+  - **Jio Payments Bank** `(******0602)` — ₹1,730
+  - **Airtel Payments Bank** `(******0121)` Airtel Wallet — ₹201
 - **Advanced Repayment Tracker**:
   - Tracks inter-bank borrowings and repayable advances.
   - Partial and full repayment settlements with real-time obligation status transitions (`pending` $\rightarrow$ `partially_repaid` $\rightarrow$ `fully_repaid`).

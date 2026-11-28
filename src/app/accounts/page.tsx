@@ -124,7 +124,14 @@ export default function AccountsPage() {
                     </div>
                     <div>
                       <h3 className="font-bold text-base text-vault-brown">{acc.name}</h3>
-                      <p className="text-xs text-vault-muted font-medium">{acc.nickname || acc.bankName}</p>
+                      <div className="flex items-center gap-1.5 mt-0.5">
+                        {acc.accountNumber && (
+                          <span className="text-[10px] font-mono font-medium px-1.5 py-0.2 rounded bg-vault-cream border border-vault-border text-vault-subtle">
+                            {acc.accountNumber}
+                          </span>
+                        )}
+                        <p className="text-xs text-vault-muted font-medium">{acc.nickname || acc.bankName}</p>
+                      </div>
                     </div>
                   </div>
 
