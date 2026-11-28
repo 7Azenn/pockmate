@@ -150,6 +150,23 @@ export function getInitialData(): DatabaseSchema {
       createdAt: now,
       updatedAt: now,
     },
+    {
+      id: 'acc-sbi',
+      name: 'State Bank of India',
+      bankName: 'State Bank of India',
+      nickname: 'SBI (College Fees & Official)',
+      type: 'savings',
+      currency: 'INR',
+      openingBalance: 4500,
+      currentBalance: 4500,
+      availableBalance: 4500,
+      status: 'active',
+      color: '#1E40AF',
+      icon: 'Building',
+      notes: 'State Bank of India account for college semester fees, scholarship, and official payments',
+      createdAt: now,
+      updatedAt: now,
+    },
   ];
 
   const initialSettings: Settings = {

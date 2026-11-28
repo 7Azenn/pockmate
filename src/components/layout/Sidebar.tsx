@@ -109,7 +109,7 @@ export function Sidebar() {
             <span className="w-2 h-2 rounded-full bg-vault-green animate-pulse" />
             <span className="font-medium text-vault-brown">Multi-Bank Ledger</span>
           </div>
-          <span className="text-[11px] font-mono text-vault-subtle">5 Accounts</span>
+          <span className="text-[11px] font-mono text-vault-subtle">Active Accounts</span>
         </div>
       </div>
     </aside>

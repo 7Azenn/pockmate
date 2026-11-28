@@ -84,6 +84,23 @@
       "notes": "Aspire Canana student account in INR",
       "createdAt": "2026-11-28T09:30:00.000Z",
       "updatedAt": "2026-11-28T09:52:56.226Z"
+    },
+    {
+      "id": "acc-sbi",
+      "name": "State Bank of India",
+      "bankName": "State Bank of India",
+      "nickname": "SBI (College Fees & Official)",
+      "type": "savings",
+      "currency": "INR",
+      "openingBalance": 4500,
+      "currentBalance": 4500,
+      "availableBalance": 4500,
+      "status": "active",
+      "color": "#1E40AF",
+      "icon": "Building",
+      "notes": "State Bank of India account for college semester fees, scholarship, and official transactions",
+      "createdAt": "2026-11-28T09:30:00.000Z",
+      "updatedAt": "2026-11-28T09:30:00.000Z"
     }
   ],
   "transactions": [

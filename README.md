@@ -17,12 +17,13 @@ It connects all your bank accounts, pocket money allowances, campus spending (ca
 
 ## ✨ Key Features
 
-- **5 Default Student Accounts**:
+- **Connected Student Bank Accounts**:
   - **Kotak Mahindra Bank** (Primary account receiving pocket money)
   - **Jio Payments Bank** (Daily UPI for college canteen, chai, and xerox)
   - **Airtel Payments Bank** (Recharge & metro wallet)
   - **Canara Bank** (Semester reserve saved from pocket money)
   - **Aspire Canana Bank** (Student savings in INR)
+  - **State Bank of India (SBI)** (College semester fees, scholarship & official payments)
 - **Advanced Repayment Tracker**:
   - Tracks inter-bank borrowings and repayable advances.
   - Partial and full repayment settlements with real-time obligation status transitions (`pending` $\rightarrow$ `partially_repaid` $\rightarrow$ `fully_repaid`).

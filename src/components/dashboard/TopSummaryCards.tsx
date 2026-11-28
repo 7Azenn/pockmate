@@ -26,7 +26,7 @@ export function TopSummaryCards({ summary }: TopSummaryCardsProps) {
       icon: ShieldCheck,
       color: 'text-vault-brown',
       bg: 'bg-vault-cream',
-      subtext: 'Combined money across all 5 accounts',
+      subtext: 'Combined money across all accounts',
       highlight: true,
     },
     {
