@@ -79,7 +79,9 @@ export function BankAccountCards({ accounts }: BankAccountCardsProps) {
                           {acc.accountNumber}
                         </span>
                       )}
-                      <p className="text-xs text-vault-muted font-medium">{acc.nickname || acc.bankName}</p>
+                      {acc.nickname && acc.nickname !== acc.name && !acc.nickname.includes(acc.accountNumber || '') && (
+                        <p className="text-xs text-vault-muted font-medium">{acc.nickname}</p>
+                      )}
                     </div>
                   </div>
                 </div>

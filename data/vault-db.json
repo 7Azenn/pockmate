@@ -4,7 +4,7 @@
       "id": "acc-kotak",
       "name": "Kotak Mahindra Bank",
       "bankName": "Kotak Mahindra Bank",
-      "nickname": "Kotak (******0602)",
+      "nickname": "Kotak Mahindra Bank",
       "accountNumber": "******0602",
       "type": "savings",
       "currency": "INR",
@@ -16,13 +16,13 @@
       "icon": "Landmark",
       "notes": "Main account where parents transfer monthly pocket money",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T09:52:56.226Z"
+      "updatedAt": "2026-11-28T11:10:40.230Z"
     },
     {
       "id": "acc-sbi",
       "name": "State Bank of India",
       "bankName": "State Bank of India",
-      "nickname": "SBI (******7727)",
+      "nickname": "State Bank of India",
       "accountNumber": "******7727",
       "type": "savings",
       "currency": "INR",
@@ -34,13 +34,13 @@
       "icon": "Building",
       "notes": "State Bank of India account for college semester fees, scholarship, and official transactions",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T09:30:00.000Z"
+      "updatedAt": "2026-11-28T11:10:40.230Z"
     },
     {
       "id": "acc-aspire",
-      "name": "Aspire Canana Bank",
-      "bankName": "Aspire Canana Bank",
-      "nickname": "Aspire Canana (******7727)",
+      "name": "Aspire Canara Bank",
+      "bankName": "Aspire Canara Bank",
+      "nickname": "Aspire Canara Bank",
       "accountNumber": "******7727",
       "type": "savings",
       "currency": "INR",
@@ -50,15 +50,15 @@
       "status": "active",
       "color": "#10B981",
       "icon": "Landmark",
-      "notes": "Aspire Canana student account in INR",
+      "notes": "Aspire Canara student account in INR",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T09:52:56.226Z"
+      "updatedAt": "2026-11-28T11:10:40.230Z"
     },
     {
       "id": "acc-canara",
       "name": "Canara Bank",
       "bankName": "Canara Bank",
-      "nickname": "Canara (******7727)",
+      "nickname": "Canara Bank",
       "accountNumber": "******7727",
       "type": "savings",
       "currency": "INR",
@@ -70,13 +70,13 @@
       "icon": "Building2",
       "notes": "Semester emergency reserve saved from pocket money",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T09:52:56.226Z"
+      "updatedAt": "2026-11-28T11:10:40.230Z"
     },
     {
       "id": "acc-jio",
       "name": "Jio Payments Bank",
       "bankName": "Jio Payments Bank",
-      "nickname": "Jio (******0602)",
+      "nickname": "Jio Payments Bank",
       "accountNumber": "******0602",
       "type": "payments_bank",
       "currency": "INR",
@@ -88,13 +88,13 @@
       "icon": "Smartphone",
       "notes": "Daily UPI for college canteen, chai, snacks, and xerox",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T09:52:56.226Z"
+      "updatedAt": "2026-11-28T11:10:40.230Z"
     },
     {
       "id": "acc-airtel",
       "name": "Airtel Payments Bank",
       "bankName": "Airtel Payments Bank",
-      "nickname": "Airtel Wallet (******0121)",
+      "nickname": "Airtel Wallet",
       "accountNumber": "******0121",
       "type": "payments_bank",
       "currency": "INR",
@@ -106,7 +106,7 @@
       "icon": "Radio",
       "notes": "Phone recharge, metro card reload, and utility bills",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T09:52:56.226Z"
+      "updatedAt": "2026-11-28T11:10:40.230Z"
     }
   ],
   "transactions": [
@@ -634,7 +634,7 @@
       "title": "Obligation Fully Repaid! 🎉",
       "message": "Repaid INR 300 to Canara Bank. Remaining: INR 0",
       "type": "repayment",
-      "read": false,
+      "read": true,
       "createdAt": "2026-11-28T09:52:56.225Z"
     },
     {

@@ -242,7 +242,7 @@ export default function SettingsPage() {
                 <option value="GBP">GBP (£) — British Pound</option>
               </select>
               <p className="text-[10px] text-vault-subtle mt-1">
-                Aspire Canana Bank balances are converted to this currency using live conversion rates.
+                All connected account balances are consolidated to this currency using live conversion rates.
               </p>
             </div>
 

@@ -20,7 +20,7 @@ It connects all your bank accounts, pocket money allowances, campus spending (ca
 - **Connected Student Bank Accounts**:
   - **Kotak Mahindra Bank** `(******0602)` — ₹7,150
   - **State Bank of India** `(******7727)` — ₹4,500
-  - **Aspire Canana Bank** `(******7727)` — ₹3,000
+  - **Aspire Canara Bank** `(******7727)` — ₹3,000
   - **Canara Bank** `(******7727)` — ₹2,000
   - **Jio Payments Bank** `(******0602)` — ₹1,730
   - **Airtel Payments Bank** `(******0121)` Airtel Wallet — ₹201
