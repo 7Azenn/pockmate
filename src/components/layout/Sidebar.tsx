@@ -38,7 +38,7 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden lg:flex lg:flex-col w-64 bg-vault-creamLight border-r border-vault-border min-h-screen sticky top-0 z-30 select-none">
+    <aside className="hidden lg:flex lg:flex-col w-64 bg-vault-creamLight border-r border-vault-border h-screen sticky top-0 z-30 select-none shrink-0 self-start overflow-hidden">
       {/* Brand Header */}
       <div className="p-5 border-b border-vault-border">
         <Link href="/" className="flex items-center gap-2.5 group">

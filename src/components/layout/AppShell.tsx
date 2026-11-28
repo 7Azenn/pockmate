@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
+import { Footer } from './Footer';
 import { MobileNav } from './MobileNav';
 import { QuickActionsModal } from './QuickActionsModal';
 import { PinLockScreen } from './PinLockScreen';
@@ -50,6 +51,8 @@ export function AppShell({ children }: AppShellProps) {
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto animate-fade-in">
             {children}
           </main>
+
+          <Footer />
         </div>
 
         {/* Global Quick Actions Modal */}

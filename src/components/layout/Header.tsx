@@ -73,7 +73,7 @@ export function Header({ onOpenQuickActions, onToggleMobileMenu, onLockApp }: He
   };
 
   return (
-    <header className="sticky top-0 z-20 bg-vault-creamLight/90 backdrop-blur-md border-b border-vault-border px-4 lg:px-8 py-3.5 transition-all">
+    <header className="sticky top-0 z-40 bg-vault-creamLight/95 backdrop-blur-md border-b border-vault-border px-4 lg:px-8 py-3.5 shadow-xs transition-all">
       <div className="flex items-center justify-between gap-4">
         {/* Mobile menu button & brand on mobile */}
         <div className="flex items-center gap-3 lg:hidden">
