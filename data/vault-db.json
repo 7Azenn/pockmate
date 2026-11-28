@@ -9,14 +9,14 @@
       "type": "savings",
       "currency": "INR",
       "openingBalance": 7150,
-      "currentBalance": 7150,
-      "availableBalance": 7150,
+      "currentBalance": 7104.99,
+      "availableBalance": 7104.99,
       "status": "active",
       "color": "#87A96B",
       "icon": "Landmark",
       "notes": "Main account where parents transfer monthly pocket money",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T11:10:40.230Z"
+      "updatedAt": "2026-11-28T15:24:10.125Z"
     },
     {
       "id": "acc-sbi",
@@ -34,7 +34,7 @@
       "icon": "Building",
       "notes": "State Bank of India account for college semester fees, scholarship, and official transactions",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T11:10:40.230Z"
+      "updatedAt": "2026-11-28T15:24:10.125Z"
     },
     {
       "id": "acc-aspire",
@@ -52,7 +52,7 @@
       "icon": "Landmark",
       "notes": "Aspire Canara student account in INR",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T11:10:40.230Z"
+      "updatedAt": "2026-11-28T15:24:10.125Z"
     },
     {
       "id": "acc-canara",
@@ -70,7 +70,7 @@
       "icon": "Building2",
       "notes": "Semester emergency reserve saved from pocket money",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T11:10:40.230Z"
+      "updatedAt": "2026-11-28T15:24:10.125Z"
     },
     {
       "id": "acc-jio",
@@ -88,7 +88,7 @@
       "icon": "Smartphone",
       "notes": "Daily UPI for college canteen, chai, snacks, and xerox",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T11:10:40.230Z"
+      "updatedAt": "2026-11-28T15:24:10.125Z"
     },
     {
       "id": "acc-airtel",
@@ -106,7 +106,7 @@
       "icon": "Radio",
       "notes": "Phone recharge, metro card reload, and utility bills",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T11:10:40.230Z"
+      "updatedAt": "2026-11-28T15:24:10.125Z"
     },
     {
       "id": "acc-cash",
@@ -124,7 +124,7 @@
       "icon": "Wallet",
       "notes": "Physical notes & coins in pocket and hostel room for daily auto rickshaw, tea, xerox & emergency [Count: ₹500×2, ₹200×1, ₹50×1]",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-28T11:10:40.230Z"
+      "updatedAt": "2026-11-28T15:24:10.125Z"
     }
   ],
   "transactions": [

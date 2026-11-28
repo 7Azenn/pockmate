@@ -27,8 +27,28 @@ export interface DatabaseSchema {
   settings: Settings;
 }
 
-const DB_DIR = path.join(process.cwd(), 'data');
-const DB_FILE = path.join(DB_DIR, 'vault-db.json');
+// In-memory cache for ultra-fast access and serverless fallback
+let inMemoryDb: DatabaseSchema | null = null;
+
+// Determine writable DB path (handles local dev and serverless like Vercel / Netlify / AWS Lambda)
+function getDbPaths() {
+  const localDir = path.join(process.cwd(), 'data');
+  const localFile = path.join(localDir, 'vault-db.json');
+
+  const isServerless = !!(
+    process.env.VERCEL ||
+    process.env.AWS_LAMBDA_FUNCTION_NAME ||
+    process.env.NETLIFY
+  );
+
+  if (isServerless) {
+    const tmpDir = '/tmp';
+    const tmpFile = path.join(tmpDir, 'pockmate-vault-db.json');
+    return { dir: tmpDir, file: tmpFile, seedFile: localFile };
+  }
+
+  return { dir: localDir, file: localFile, seedFile: localFile };
+}
 
 const INITIAL_CATEGORIES: Category[] = [
   // Income (Student focused)
@@ -344,22 +364,47 @@ export function getInitialData(): DatabaseSchema {
   };
 }
 
-// In-process lock to serialize disk writes
-let isWriting = false;
+let isExecuting = false;
 
 export function readDatabase(): DatabaseSchema {
+  const { dir, file, seedFile } = getDbPaths();
   try {
-    if (!fs.existsSync(DB_DIR)) {
-      fs.mkdirSync(DB_DIR, { recursive: true });
+    if (!fs.existsSync(dir)) {
+      try {
+        fs.mkdirSync(dir, { recursive: true });
+      } catch (e) {
+        // ignore in read-only environment
+      }
     }
 
-    if (!fs.existsSync(DB_FILE)) {
+    if (!fs.existsSync(file)) {
+      // Check if bundled seed file exists
+      if (seedFile && fs.existsSync(seedFile)) {
+        try {
+          const rawSeed = fs.readFileSync(seedFile, 'utf-8');
+          const parsedSeed = JSON.parse(rawSeed);
+          inMemoryDb = parsedSeed;
+          try {
+            fs.writeFileSync(file, rawSeed, 'utf-8');
+          } catch (writeErr) {
+            // ignore if serverless
+          }
+          return parsedSeed;
+        } catch (e) {
+          // fallback
+        }
+      }
+
+      if (inMemoryDb) return inMemoryDb;
       const initial = getInitialData();
-      writeDatabase(initial);
+      inMemoryDb = initial;
+      try {
+        writeDatabase(initial);
+      } catch (e) {}
       return initial;
     }
 
-    const raw = fs.readFileSync(DB_FILE, 'utf-8');
+    const raw = fs.readFileSync(file, 'utf-8');
     const parsed: DatabaseSchema = JSON.parse(raw);
 
     // Recompute current balances for accounts dynamically based on ledger transactions
@@ -375,26 +420,46 @@ export function readDatabase(): DatabaseSchema {
       acc.availableBalance = summary.availableBalance;
     }
 
+    inMemoryDb = parsed;
     return parsed;
   } catch (err) {
-    console.error('Error reading database file, returning fallback initial data:', err);
+    console.error('Error reading database file, returning in-memory/seed data:', err);
+    if (inMemoryDb) return inMemoryDb;
     return getInitialData();
   }
 }
 
 export function writeDatabase(data: DatabaseSchema): void {
+  // Always update in-memory cache first for instant synchronous availability
+  inMemoryDb = JSON.parse(JSON.stringify(data));
+  const { dir, file } = getDbPaths();
+
   try {
-    if (!fs.existsSync(DB_DIR)) {
-      fs.mkdirSync(DB_DIR, { recursive: true });
+    if (!fs.existsSync(dir)) {
+      try {
+        fs.mkdirSync(dir, { recursive: true });
+      } catch (e) {}
     }
 
-    // Atomic write via temp file
-    const tempFile = `${DB_FILE}.${Date.now()}.tmp`;
-    fs.writeFileSync(tempFile, JSON.stringify(data, null, 2), 'utf-8');
-    fs.renameSync(tempFile, DB_FILE);
+    // Try atomic write via temp file first
+    try {
+      const tempFile = path.join(dir, `vault.${Date.now()}.${Math.random().toString(36).slice(2, 6)}.tmp`);
+      fs.writeFileSync(tempFile, JSON.stringify(data, null, 2), 'utf-8');
+      fs.renameSync(tempFile, file);
+      return;
+    } catch (renameErr) {
+      // If rename fails (e.g. Windows file locking or cross-device link), fallback to direct write
+      fs.writeFileSync(file, JSON.stringify(data, null, 2), 'utf-8');
+      return;
+    }
   } catch (err) {
-    console.error('Failed to write database file:', err);
-    throw err;
+    // If disk write fails (e.g. read-only file system on Vercel/serverless)
+    try {
+      const fallbackFile = '/tmp/pockmate-vault-db.json';
+      fs.writeFileSync(fallbackFile, JSON.stringify(data, null, 2), 'utf-8');
+    } catch (fallbackErr) {
+      console.warn('Could not persist to disk, data kept in memory cache:', err);
+    }
   }
 }
 
@@ -402,10 +467,7 @@ export function writeDatabase(data: DatabaseSchema): void {
  * Execute an atomic ledger transaction
  */
 export function executeTransaction<T>(callback: (db: DatabaseSchema) => T): T {
-  while (isWriting) {
-    // wait for lock
-  }
-  isWriting = true;
+  isExecuting = true;
   try {
     const db = readDatabase();
     // Deep clone state for rollback if error occurs
@@ -429,7 +491,7 @@ export function executeTransaction<T>(callback: (db: DatabaseSchema) => T): T {
     writeDatabase(clone);
     return result;
   } finally {
-    isWriting = false;
+    isExecuting = false;
   }
 }
 

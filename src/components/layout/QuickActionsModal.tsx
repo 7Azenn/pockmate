@@ -75,26 +75,29 @@ export function QuickActionsModal({
     try {
       const accRes = await fetch('/api/accounts');
       const accData = await accRes.json();
-      if (accData.success) {
-        const active = accData.data.map((d: any) => d.account);
+      if (accData.success && Array.isArray(accData.data)) {
+        const active = accData.data.map((d: any) => d.account).filter((a: any) => a && a.status === 'active');
         setAccounts(active);
         if (active.length > 0) {
-          setFromAccountId(active[0].id);
-          setToAccountId(active.length > 1 ? active[1].id : active[0].id);
+          setFromAccountId(prev => prev || active[0].id);
+          setToAccountId(prev => prev || (active.length > 1 ? active[1].id : active[0].id));
         }
       }
 
       const sumRes = await fetch('/api/summary');
       const sumData = await sumRes.json();
-      if (sumData.success && sumData.data.categories) {
+      if (sumData.success && sumData.data?.categories) {
         setCategories(sumData.data.categories);
-        const expCats = sumData.data.categories.filter((c: any) => c.type === 'expense');
-        if (expCats.length > 0) setCategoryId(expCats[0].id);
+        const targetType = activeTab === 'income' ? 'income' : 'expense';
+        const matching = sumData.data.categories.filter((c: any) => c.type === targetType);
+        if (matching.length > 0) {
+          setCategoryId(prev => prev || matching[0].id);
+        }
       }
 
       const repRes = await fetch('/api/repayments');
       const repData = await repRes.json();
-      if (repData.success && repData.data.obligations) {
+      if (repData.success && repData.data?.obligations) {
         const pending = repData.data.obligations.filter((o: any) => o.status !== 'fully_repaid');
         setObligations(pending);
         if (pending.length > 0) {
@@ -105,7 +108,19 @@ export function QuickActionsModal({
         }
       }
     } catch (e) {
-      // ignore
+      console.error('Failed to load modal data:', e);
+    }
+  };
+
+  const handleTabChange = (tab: 'income' | 'expense' | 'transfer' | 'advance' | 'repayment' | 'account') => {
+    setActiveTab(tab);
+    setError('');
+    setSuccessMsg('');
+    if (tab === 'income' || tab === 'expense') {
+      const matchingCats = categories.filter(c => c.type === tab);
+      if (matchingCats.length > 0) {
+        setCategoryId(matchingCats[0].id);
+      }
     }
   };
 
@@ -136,23 +151,34 @@ export function QuickActionsModal({
 
     try {
       if (activeTab === 'income' || activeTab === 'expense') {
-        if (!title.trim() || !amount || Number(amount) <= 0) {
+        const cleanAmount = Number(String(amount).replace(/[^0-9.]/g, ''));
+        if (!title.trim() || !cleanAmount || cleanAmount <= 0) {
           throw new Error('Please enter a valid title and positive amount');
         }
 
-        const cat = categories.find(c => c.id === categoryId);
+        const effectiveFrom = activeTab === 'expense' ? (fromAccountId || accounts[0]?.id || '') : null;
+        const effectiveTo = activeTab === 'income' ? (toAccountId || accounts[0]?.id || '') : null;
+        
+        // Find matching category or fallback
+        const matchingCats = categories.filter(c => c.type === activeTab);
+        let effectiveCatId = categoryId;
+        if (!effectiveCatId || !matchingCats.some(c => c.id === effectiveCatId)) {
+          effectiveCatId = matchingCats[0]?.id || 'cat-custom';
+        }
+        const cat = categories.find(c => c.id === effectiveCatId);
+
         const payload = {
           title: title.trim(),
-          amount: Number(amount),
+          amount: cleanAmount,
           type: activeTab,
-          fromAccountId: activeTab === 'expense' ? fromAccountId : null,
-          toAccountId: activeTab === 'income' ? toAccountId : null,
-          categoryId: categoryId || 'cat-custom',
-          categoryName: cat?.name || 'General',
-          date,
-          paymentMethod,
-          notes,
-          referenceId,
+          fromAccountId: effectiveFrom,
+          toAccountId: effectiveTo,
+          categoryId: effectiveCatId,
+          categoryName: cat?.name || (activeTab === 'income' ? 'Pocket Money / Income' : 'General Expense'),
+          date: date || new Date().toISOString().slice(0, 10),
+          paymentMethod: paymentMethod || 'UPI',
+          notes: notes.trim(),
+          referenceId: referenceId.trim(),
         };
 
         const res = await fetch('/api/transactions', {
@@ -161,21 +187,24 @@ export function QuickActionsModal({
           body: JSON.stringify(payload),
         });
         const json = await res.json();
-        if (!json.success) throw new Error(json.error);
+        if (!json.success) throw new Error(json.error || 'Failed to save transaction');
 
         setSuccessMsg(`${activeTab === 'income' ? 'Income' : 'Expense'} recorded successfully!`);
       } else if (activeTab === 'transfer' || activeTab === 'advance') {
-        if (!amount || Number(amount) <= 0) throw new Error('Please enter a positive amount');
-        if (fromAccountId === toAccountId) throw new Error('Source and destination accounts must be different');
+        const cleanAmount = Number(String(amount).replace(/[^0-9.]/g, ''));
+        if (!cleanAmount || cleanAmount <= 0) throw new Error('Please enter a positive amount');
+        const effectiveFrom = fromAccountId || accounts[0]?.id;
+        const effectiveTo = toAccountId || (accounts.length > 1 ? accounts[1]?.id : accounts[0]?.id);
+        if (effectiveFrom === effectiveTo) throw new Error('Source and destination accounts must be different');
 
         const payload = {
           title: title.trim() || (activeTab === 'advance' ? 'Advance to Bank' : 'Internal Transfer'),
-          amount: Number(amount),
-          fromAccountId,
-          toAccountId,
-          date,
-          paymentMethod,
-          notes,
+          amount: cleanAmount,
+          fromAccountId: effectiveFrom,
+          toAccountId: effectiveTo,
+          date: date || new Date().toISOString().slice(0, 10),
+          paymentMethod: paymentMethod || 'UPI',
+          notes: notes.trim(),
           isRepayable: activeTab === 'advance',
         };
 
@@ -185,20 +214,21 @@ export function QuickActionsModal({
           body: JSON.stringify(payload),
         });
         const json = await res.json();
-        if (!json.success) throw new Error(json.error);
+        if (!json.success) throw new Error(json.error || 'Transfer failed');
 
         setSuccessMsg(activeTab === 'advance' ? 'Repayable advance recorded with obligation!' : 'Internal transfer completed!');
       } else if (activeTab === 'repayment') {
         if (!selectedObligationId) throw new Error('Please select an active repayment obligation');
-        if (!amount || Number(amount) <= 0) throw new Error('Please enter a valid repayment amount');
+        const cleanAmount = Number(String(amount).replace(/[^0-9.]/g, ''));
+        if (!cleanAmount || cleanAmount <= 0) throw new Error('Please enter a valid repayment amount');
 
         const payload = {
           obligationId: selectedObligationId,
           sourceAccountId: fromAccountId,
           destinationAccountId: toAccountId,
-          amount: Number(amount),
-          date,
-          notes,
+          amount: cleanAmount,
+          date: date || new Date().toISOString().slice(0, 10),
+          notes: notes.trim(),
         };
 
         const res = await fetch('/api/repayments', {
@@ -207,7 +237,7 @@ export function QuickActionsModal({
           body: JSON.stringify(payload),
         });
         const json = await res.json();
-        if (!json.success) throw new Error(json.error);
+        if (!json.success) throw new Error(json.error || 'Repayment failed');
 
         setSuccessMsg('Repayment recorded and obligation balance updated!');
       } else if (activeTab === 'account') {
@@ -221,7 +251,7 @@ export function QuickActionsModal({
           currency: accCurrency,
           openingBalance: Number(accOpeningBal) || 0,
           color: accColor,
-          notes,
+          notes: notes.trim(),
         };
 
         const res = await fetch('/api/accounts', {
@@ -230,16 +260,17 @@ export function QuickActionsModal({
           body: JSON.stringify(payload),
         });
         const json = await res.json();
-        if (!json.success) throw new Error(json.error);
+        if (!json.success) throw new Error(json.error || 'Failed to register account');
 
         setSuccessMsg('New bank account registered successfully!');
       }
 
+      window.dispatchEvent(new Event('vault-data-updated'));
       if (onSuccess) onSuccess();
       setTimeout(() => {
         resetForm();
         onClose();
-      }, 1200);
+      }, 1000);
     } catch (err: any) {
       setError(err.message || 'Operation failed');
     } finally {
@@ -275,7 +306,7 @@ export function QuickActionsModal({
         <div className="flex overflow-x-auto border-b border-vault-border bg-vault-cream/50 px-3 py-2 gap-1.5 scrollbar-none">
           <button
             type="button"
-            onClick={() => { setActiveTab('expense'); setError(''); }}
+            onClick={() => handleTabChange('expense')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all ${
               activeTab === 'expense'
                 ? 'bg-vault-brown text-white shadow-sm'
@@ -288,7 +319,7 @@ export function QuickActionsModal({
 
           <button
             type="button"
-            onClick={() => { setActiveTab('income'); setError(''); }}
+            onClick={() => handleTabChange('income')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all ${
               activeTab === 'income'
                 ? 'bg-vault-brown text-white shadow-sm'
@@ -301,7 +332,7 @@ export function QuickActionsModal({
 
           <button
             type="button"
-            onClick={() => { setActiveTab('transfer'); setError(''); }}
+            onClick={() => handleTabChange('transfer')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all ${
               activeTab === 'transfer'
                 ? 'bg-vault-brown text-white shadow-sm'
@@ -314,7 +345,7 @@ export function QuickActionsModal({
 
           <button
             type="button"
-            onClick={() => { setActiveTab('advance'); setError(''); }}
+            onClick={() => handleTabChange('advance')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all ${
               activeTab === 'advance'
                 ? 'bg-vault-brown text-white shadow-sm'
@@ -327,7 +358,7 @@ export function QuickActionsModal({
 
           <button
             type="button"
-            onClick={() => { setActiveTab('repayment'); setError(''); }}
+            onClick={() => handleTabChange('repayment')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all ${
               activeTab === 'repayment'
                 ? 'bg-vault-brown text-white shadow-sm'
@@ -340,7 +371,7 @@ export function QuickActionsModal({
 
           <button
             type="button"
-            onClick={() => { setActiveTab('account'); setError(''); }}
+            onClick={() => handleTabChange('account')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all ${
               activeTab === 'account'
                 ? 'bg-vault-brown text-white shadow-sm'

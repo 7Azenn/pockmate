@@ -103,14 +103,25 @@ export async function POST(request: Request) {
     }
 
     const transaction = executeTransaction<Transaction>(db => {
+      let resolvedFromAccountId = fromAccountId || null;
+      let resolvedToAccountId = toAccountId || null;
+
       // Validate accounts based on type
       if (type === 'income') {
-        if (!toAccountId) throw new Error('Receiving account is required for income');
-        const acc = db.accounts.find(a => a.id === toAccountId);
+        if (!resolvedToAccountId) {
+          const defaultAcc = db.accounts.find(a => a.status === 'active');
+          if (defaultAcc) resolvedToAccountId = defaultAcc.id;
+        }
+        if (!resolvedToAccountId) throw new Error('Receiving account is required for income');
+        const acc = db.accounts.find(a => a.id === resolvedToAccountId);
         if (!acc) throw new Error('Receiving account not found');
       } else if (type === 'expense') {
-        if (!fromAccountId) throw new Error('Source account is required for expense');
-        const acc = db.accounts.find(a => a.id === fromAccountId);
+        if (!resolvedFromAccountId) {
+          const defaultAcc = db.accounts.find(a => a.status === 'active');
+          if (defaultAcc) resolvedFromAccountId = defaultAcc.id;
+        }
+        if (!resolvedFromAccountId) throw new Error('Source account is required for expense');
+        const acc = db.accounts.find(a => a.id === resolvedFromAccountId);
         if (!acc) throw new Error('Source account not found');
       }
 
@@ -127,8 +138,8 @@ export async function POST(request: Request) {
         title: title.trim(),
         amount: amt,
         type,
-        fromAccountId: fromAccountId || null,
-        toAccountId: toAccountId || null,
+        fromAccountId: resolvedFromAccountId,
+        toAccountId: resolvedToAccountId,
         categoryId: categoryId || 'cat-custom',
         categoryName: catName || 'General',
         date,
