@@ -29,7 +29,7 @@ export const NAV_ITEMS = [
   { href: '/income-expense', label: 'Income & Expenses', icon: PieChart },
   { href: '/budgets', label: 'Budgets', icon: Target },
   { href: '/analytics', label: 'Analytics', icon: BarChart3 },
-  { href: '/recurring', label: 'Recurring Payments', icon: CalendarClock },
+  { href: '/recurring', label: 'Auto-Pay & EMI', icon: CalendarClock, badge: 'Auto' },
   { href: '/reports', label: 'Reports', icon: FileSpreadsheet },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];

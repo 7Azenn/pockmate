@@ -56,7 +56,7 @@ export async function POST(request: Request) {
 export async function PUT(request: Request) {
   try {
     const body = await request.json();
-    const { id, status, title, amount, frequency } = body;
+    const { id, status, title, amount, frequency, autoConfirm } = body;
 
     if (!id) return NextResponse.json({ success: false, error: 'ID required' }, { status: 400 });
 
@@ -68,6 +68,7 @@ export async function PUT(request: Request) {
       if (title) rec.title = title;
       if (amount) rec.amount = round2(Number(amount));
       if (frequency) rec.frequency = frequency;
+      if (typeof autoConfirm === 'boolean') rec.autoConfirm = autoConfirm;
 
       return rec;
     });

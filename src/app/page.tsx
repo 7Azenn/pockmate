@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { TopSummaryCards } from '@/components/dashboard/TopSummaryCards';
 import { BankAccountCards } from '@/components/dashboard/BankAccountCards';
+import { AutoPayWidget } from '@/components/dashboard/AutoPayWidget';
 import { FinancialCharts } from '@/components/dashboard/FinancialCharts';
 import { RecentActivity } from '@/components/dashboard/RecentActivity';
 import {
@@ -134,6 +135,12 @@ export default function DashboardPage() {
 
       {/* 2. Bank Account Overview Cards */}
       <BankAccountCards accounts={accounts} />
+
+      {/* 2.5 Monthly Auto-Pay & Mandates Widget */}
+      <AutoPayWidget
+        baseCurrency={summary.currency}
+        onRefresh={() => loadDashboardData()}
+      />
 
       {/* 3. Financial Charts & Trends */}
       {analyticsData && (

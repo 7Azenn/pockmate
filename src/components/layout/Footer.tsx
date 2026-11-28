@@ -50,6 +50,9 @@ export function Footer() {
             <Link href="/budgets" className="hover:text-vault-green transition-colors">
               Budgets
             </Link>
+            <Link href="/recurring" className="hover:text-vault-green transition-colors">
+              Auto-Pay & EMI
+            </Link>
             <Link href="/reports" className="hover:text-vault-green transition-colors">
               Reports
             </Link>
