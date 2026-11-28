@@ -10,6 +10,9 @@ import {
   Smartphone,
   Radio,
   Globe,
+  Wallet,
+  Banknote,
+  Coins,
   TrendingUp,
   TrendingDown,
   ArrowLeftRight,
@@ -40,6 +43,9 @@ const ICON_MAP: Record<string, any> = {
   Smartphone,
   Radio,
   Globe,
+  Wallet,
+  Banknote,
+  Coins,
 };
 
 export default function AccountDetailPage() {

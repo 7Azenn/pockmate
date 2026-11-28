@@ -140,10 +140,17 @@ export function calculateFinancialSummary(
 
   // Consolidated Net Worth across all active accounts
   let totalNetWorth = 0;
+  let totalCashInHand = 0;
+  let totalBankBalance = 0;
   for (const acc of accounts) {
     if (acc.status === 'archived') continue;
     const ledger = calculateAccountLedger(acc, transactions, obligations, baseCurrency, rates);
     totalNetWorth = round2(totalNetWorth + ledger.convertedBalance);
+    if (acc.type === 'cash') {
+      totalCashInHand = round2(totalCashInHand + ledger.convertedBalance);
+    } else {
+      totalBankBalance = round2(totalBankBalance + ledger.convertedBalance);
+    }
   }
 
   let totalIncomeMonth = 0;
@@ -201,5 +208,7 @@ export function calculateFinancialSummary(
     monthlySavings,
     savingsRate,
     currency: baseCurrency,
+    totalCashInHand,
+    totalBankBalance,
   };
 }

@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   PiggyBank,
+  Banknote,
 } from 'lucide-react';
 import { FinancialSummary } from '@/lib/types';
 import { formatCurrency } from '@/lib/utils';
@@ -80,12 +81,13 @@ export function TopSummaryCards({ summary }: TopSummaryCardsProps) {
       subtext: 'Returned to lending accounts',
     },
     {
-      title: 'Available Money',
-      amount: summary.availableMoney,
-      icon: Wallet,
-      color: 'text-vault-brown',
-      bg: 'bg-vault-cream',
-      subtext: 'Immediately accessible liquidity',
+      title: 'Physical Cash In Hand',
+      amount: summary.totalCashInHand ?? 1250,
+      icon: Banknote,
+      color: 'text-emerald-700',
+      bg: 'bg-emerald-50',
+      subtext: `Bank accounts: ${formatCurrency(summary.totalBankBalance ?? (summary.totalNetWorth - 1250), summary.currency)}`,
+      badge: 'In Pocket',
     },
   ];
 

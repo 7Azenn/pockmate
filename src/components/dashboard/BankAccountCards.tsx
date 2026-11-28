@@ -8,6 +8,9 @@ import {
   Smartphone,
   Radio,
   Globe,
+  Wallet,
+  Banknote,
+  Coins,
   ArrowUpRight,
   ArrowDownLeft,
   ArrowRight,
@@ -29,6 +32,9 @@ const ICON_MAP: Record<string, any> = {
   Smartphone,
   Radio,
   Globe,
+  Wallet,
+  Banknote,
+  Coins,
 };
 
 export function BankAccountCards({ accounts }: BankAccountCardsProps) {
@@ -86,8 +92,14 @@ export function BankAccountCards({ accounts }: BankAccountCardsProps) {
                   </div>
                 </div>
 
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-vault-cream border border-vault-border text-vault-brown font-mono uppercase">
-                  {acc.currency}
+                <span
+                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full font-mono uppercase ${
+                    acc.type === 'cash'
+                      ? 'bg-emerald-100 border border-emerald-200 text-emerald-800'
+                      : 'bg-vault-cream border border-vault-border text-vault-brown'
+                  }`}
+                >
+                  {acc.type === 'cash' ? 'Cash' : acc.currency}
                 </span>
               </div>
 

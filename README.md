@@ -17,13 +17,22 @@ It connects all your bank accounts, pocket money allowances, campus spending (ca
 
 ## ✨ Key Features
 
-- **Connected Student Bank Accounts**:
+- **Connected Student Bank Accounts & Physical Cash**:
   - **Kotak Mahindra Bank** `(******0602)` — ₹7,150
   - **State Bank of India** `(******7727)` — ₹4,500
   - **Aspire Canara Bank** `(******7727)` — ₹3,000
   - **Canara Bank** `(******7727)` — ₹2,000
   - **Jio Payments Bank** `(******0602)` — ₹1,730
-  - **Airtel Payments Bank** `(******0121)` Airtel Wallet — ₹201
+  - **Airtel Payments Bank** `(******0121)` Airtel Wallet — ₹0
+  - **Physical Cash In Hand** — ₹1,250 (Wallet notes & coins tracker with denomination counter)
+- **Physical Cash In Hand Section**:
+  - Real-time pocket cash tracking with interactive denomination steppers (₹500, ₹200, ₹100, ₹50, ₹20, ₹10, and coins).
+  - 1-Click ATM Cash Withdrawals from bank to physical wallet.
+  - Quick Cash Expense logging for auto rickshaws, canteen tea/snacks, and photocopy Xerox.
+- **Auto-Pay & Monthly Mandates**:
+  - Campus Hostel Mess Fee: ₹3,300/mo auto-pay mandate from Kotak.
+  - Dual SIM Mobile Recharges: ₹349 (Jio) + ₹349 (Airtel)/mo auto-pay mandates.
+  - 1-Click Batch Execution directly from dashboard and `/recurring`.
 - **Advanced Repayment Tracker**:
   - Tracks inter-bank borrowings and repayable advances.
   - Partial and full repayment settlements with real-time obligation status transitions (`pending` $\rightarrow$ `partially_repaid` $\rightarrow$ `fully_repaid`).

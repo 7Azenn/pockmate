@@ -152,7 +152,10 @@ export type NotificationType =
   | 'recurring' 
   | 'unusual_spending' 
   | 'low_balance' 
-  | 'summary';
+  | 'summary'
+  | 'cash'
+  | 'transfer'
+  | 'general';
 
 export interface Notification {
   id: string;
@@ -197,6 +200,8 @@ export interface FinancialSummary {
   monthlySavings: number;
   savingsRate: number;
   currency: Currency;
+  totalCashInHand?: number;
+  totalBankBalance?: number;
 }
 
 export interface AccountLedgerSummary {
