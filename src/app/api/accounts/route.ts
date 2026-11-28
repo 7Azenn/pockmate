@@ -26,7 +26,7 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, bankName, nickname, accountNumber, type, currency, openingBalance, color, icon, notes } = body;
+    const { name, bankName, nickname, accountNumber, phoneNumber, type, currency, openingBalance, color, icon, notes } = body;
 
     if (!name || !bankName) {
       return NextResponse.json({ success: false, error: 'Account name and bank name are required' }, { status: 400 });
@@ -43,6 +43,7 @@ export async function POST(request: Request) {
         bankName: bankName.trim(),
         nickname: nickname?.trim() || name.trim(),
         accountNumber: accountNumber?.trim() || undefined,
+        phoneNumber: phoneNumber?.trim() || undefined,
         type: type || 'savings',
         currency: currency || 'INR',
         openingBalance: opBal,
@@ -69,7 +70,7 @@ export async function POST(request: Request) {
 export async function PUT(request: Request) {
   try {
     const body = await request.json();
-    const { id, name, bankName, nickname, accountNumber, type, currency, openingBalance, color, icon, notes, status } = body;
+    const { id, name, bankName, nickname, accountNumber, phoneNumber, type, currency, openingBalance, color, icon, notes, status } = body;
 
     if (!id) {
       return NextResponse.json({ success: false, error: 'Account ID is required' }, { status: 400 });
@@ -83,6 +84,7 @@ export async function PUT(request: Request) {
       if (bankName) acc.bankName = bankName.trim();
       if (nickname) acc.nickname = nickname.trim();
       if (accountNumber !== undefined) acc.accountNumber = accountNumber?.trim() || undefined;
+      if (phoneNumber !== undefined) acc.phoneNumber = phoneNumber?.trim() || undefined;
       if (type) acc.type = type;
       if (currency) acc.currency = currency;
       if (openingBalance !== undefined) acc.openingBalance = round2(Number(openingBalance));

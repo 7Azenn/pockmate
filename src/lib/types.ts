@@ -17,6 +17,7 @@ export interface Account {
   bankName: string;
   nickname: string;
   accountNumber?: string;
+  phoneNumber?: string;
   type: AccountType;
   currency: Currency;
   openingBalance: number;

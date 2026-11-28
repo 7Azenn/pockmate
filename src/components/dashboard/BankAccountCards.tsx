@@ -11,13 +11,13 @@ import {
   Globe,
   ArrowUpRight,
   ArrowDownLeft,
-  ArrowRight,
   HandCoins,
   ChevronRight,
   TrendingUp,
   TrendingDown,
-  Columns3,
+  Rows3,
   LayoutGrid,
+  Phone,
 } from 'lucide-react';
 import { AccountLedgerSummary } from '@/lib/types';
 import { formatCurrency } from '@/lib/utils';
@@ -36,19 +36,19 @@ const ICON_MAP: Record<string, any> = {
 };
 
 export function BankAccountCards({ accounts }: BankAccountCardsProps) {
-  const [viewMode, setViewMode] = useState<'columns' | 'grid'>('columns');
+  const [viewMode, setViewMode] = useState<'rows' | 'grid'>('rows');
 
-  // Group accounts by accountNumber into separate columns
-  const groupedByAccNumber = accounts.reduce((acc, item) => {
-    const key = item.account.accountNumber || 'Other';
+  // Group accounts by registered phone number into separate rows
+  const groupedByPhone = accounts.reduce((acc, item) => {
+    const key = item.account.phoneNumber || item.account.accountNumber || 'Other';
     if (!acc[key]) acc[key] = [];
     acc[key].push(item);
     return acc;
   }, {} as Record<string, AccountLedgerSummary[]>);
 
-  // Preferred column ordering: (******0602), (******7727), (******0121)
+  // Preferred phone number row ordering: (******0602), (******7727), (******0121)
   const preferredKeys = ['******0602', '******7727', '******0121'];
-  const allKeys = Object.keys(groupedByAccNumber);
+  const allKeys = Object.keys(groupedByPhone);
   const sortedKeys = [
     ...preferredKeys.filter(k => allKeys.includes(k)),
     ...allKeys.filter(k => !preferredKeys.includes(k)),
@@ -58,6 +58,7 @@ export function BankAccountCards({ accounts }: BankAccountCardsProps) {
     const acc = item.account;
     const Icon = ICON_MAP[acc.icon] || Landmark;
     const isForeign = acc.currency !== 'INR';
+    const phoneNo = acc.phoneNumber || acc.accountNumber;
 
     return (
       <Link
@@ -79,9 +80,10 @@ export function BankAccountCards({ accounts }: BankAccountCardsProps) {
                 {acc.name}
               </h3>
               <div className="flex items-center gap-1.5 mt-0.5">
-                {acc.accountNumber && (
-                  <span className="text-[10px] font-mono font-semibold px-1.5 py-0.2 rounded bg-vault-cream border border-vault-border text-vault-brown">
-                    ({acc.accountNumber})
+                {phoneNo && (
+                  <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-vault-cream border border-vault-border text-vault-brown flex items-center gap-1">
+                    <Smartphone className="w-3 h-3 text-vault-green shrink-0" />
+                    <span>{phoneNo}</span>
                   </span>
                 )}
                 <p className="text-xs text-vault-muted font-medium truncate max-w-[120px]">
@@ -184,28 +186,33 @@ export function BankAccountCards({ accounts }: BankAccountCardsProps) {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {/* Header with View Toggle */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-vault-brown">Connected Bank Accounts</h2>
-          <p className="text-xs text-vault-muted">
-            Organized into dedicated columns by account number: (******0602), (******7727), (******0121)
+          <h2 className="text-lg font-bold text-vault-brown flex items-center gap-2">
+            <span>Connected Bank Accounts</span>
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-vault-green/20 text-vault-green-700">
+              Grouped by Phone Number
+            </span>
+          </h2>
+          <p className="text-xs text-vault-muted mt-0.5">
+            Separated into dedicated rows by registered mobile phone number: (******0602), (******7727), (******0121)
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="flex items-center bg-vault-cream p-1 rounded-xl border border-vault-border text-xs">
             <button
-              onClick={() => setViewMode('columns')}
+              onClick={() => setViewMode('rows')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                viewMode === 'columns'
+                viewMode === 'rows'
                   ? 'bg-vault-brown text-white shadow-xs'
                   : 'text-vault-muted hover:text-vault-brown'
               }`}
             >
-              <Columns3 className="w-3.5 h-3.5" />
-              <span>By Account No.</span>
+              <Rows3 className="w-3.5 h-3.5" />
+              <span>Rows by Phone</span>
             </button>
             <button
               onClick={() => setViewMode('grid')}
@@ -216,7 +223,7 @@ export function BankAccountCards({ accounts }: BankAccountCardsProps) {
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
-              <span>Grid View</span>
+              <span>Flat Grid</span>
             </button>
           </div>
 
@@ -230,43 +237,49 @@ export function BankAccountCards({ accounts }: BankAccountCardsProps) {
         </div>
       </div>
 
-      {/* VIEW 1: Columns by Account Number */}
-      {viewMode === 'columns' ? (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-          {sortedKeys.map(accNum => {
-            const items = groupedByAccNumber[accNum] || [];
-            const colTotal = items.reduce((sum, it) => sum + it.currentBalance, 0);
+      {/* VIEW 1: Dedicated Horizontal Rows by Phone Number */}
+      {viewMode === 'rows' ? (
+        <div className="space-y-6">
+          {sortedKeys.map((phoneNum, idx) => {
+            const items = groupedByPhone[phoneNum] || [];
+            const rowTotal = items.reduce((sum, it) => sum + it.currentBalance, 0);
 
             return (
               <div
-                key={accNum}
-                className="bg-vault-cream/30 rounded-3xl p-4 border border-vault-border space-y-4 flex flex-col"
+                key={phoneNum}
+                className="bg-vault-cream/30 rounded-3xl p-5 border border-vault-border space-y-4"
               >
-                {/* Dedicated Column Header */}
-                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-vault-border shadow-xs">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-vault-cream flex items-center justify-center text-vault-brown border border-vault-border font-mono font-bold text-xs">
-                      #{accNum.slice(-4)}
+                {/* Horizontal Row Header Banner */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-vault-border shadow-xs">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-2xl bg-vault-cream flex items-center justify-center text-vault-brown border border-vault-border shrink-0">
+                      <Smartphone className="w-5 h-5 text-vault-green" />
                     </div>
                     <div>
-                      <span className="text-xs font-bold font-mono text-vault-brown block">
-                        Account ({accNum})
-                      </span>
-                      <span className="text-[10px] text-vault-subtle">
-                        {items.length} {items.length === 1 ? 'bank connected' : 'banks connected'}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold uppercase tracking-wider text-vault-subtle">
+                          Row {idx + 1} • Registered Phone
+                        </span>
+                        <span className="font-mono font-black text-sm px-2 py-0.5 rounded-lg bg-vault-cream border border-vault-border text-vault-brown">
+                          {phoneNum}
+                        </span>
+                      </div>
+                      <p className="text-xs text-vault-muted font-medium mt-0.5">
+                        Linked Accounts: {items.map(it => it.account.name).join(', ')} ({items.length} {items.length === 1 ? 'bank' : 'banks'})
+                      </p>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <span className="text-[9px] uppercase font-bold text-vault-subtle block tracking-wider">Column Total</span>
-                    <span className="text-sm font-black font-mono text-vault-green block">
-                      {formatCurrency(colTotal, 'INR')}
+
+                  <div className="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-2 sm:pt-0 border-vault-border/50">
+                    <span className="text-[10px] uppercase font-bold text-vault-subtle tracking-wider">Row Funds Total</span>
+                    <span className="text-lg font-black font-mono text-vault-green">
+                      {formatCurrency(rowTotal, 'INR')}
                     </span>
                   </div>
                 </div>
 
-                {/* Account Cards inside this specific column */}
-                <div className="space-y-4">
+                {/* Bank Cards Grid Inside This Specific Row */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {items.map(it => renderCard(it))}
                 </div>
               </div>

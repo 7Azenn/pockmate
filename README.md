@@ -17,13 +17,16 @@ It connects all your bank accounts, pocket money allowances, campus spending (ca
 
 ## ✨ Key Features
 
-- **Connected Student Bank Accounts**:
-  - **Kotak Mahindra Bank** `(******0602)` — ₹7,150
-  - **State Bank of India** `(******7727)` — ₹4,500
-  - **Aspire Canana Bank** `(******7727)` — ₹3,000
-  - **Canara Bank** `(******7727)` — ₹2,000
-  - **Jio Payments Bank** `(******0602)` — ₹1,730
-  - **Airtel Payments Bank** `(******0121)` Airtel Wallet — ₹201
+- **Connected Accounts Grouped by Registered Phone Number**:
+  - **Phone `******0602`** (Row 1):
+    - Kotak Mahindra Bank — ₹7,150
+    - Jio Payments Bank — ₹1,730
+  - **Phone `******7727`** (Row 2):
+    - State Bank of India — ₹4,500
+    - Aspire Canana Bank — ₹3,000
+    - Canara Bank — ₹2,000
+  - **Phone `******0121`** (Row 3):
+    - Airtel Payments Bank (Airtel Wallet) — ₹201
 - **Advanced Repayment Tracker**:
   - Tracks inter-bank borrowings and repayable advances.
   - Partial and full repayment settlements with real-time obligation status transitions (`pending` $\rightarrow$ `partially_repaid` $\rightarrow$ `fully_repaid`).
