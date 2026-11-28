@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { TopSummaryCards } from '@/components/dashboard/TopSummaryCards';
-import { CashSection } from '@/components/dashboard/CashSection';
 import { BankAccountCards } from '@/components/dashboard/BankAccountCards';
 import { AutoPayWidget } from '@/components/dashboard/AutoPayWidget';
 import { FinancialCharts } from '@/components/dashboard/FinancialCharts';
@@ -134,13 +133,7 @@ export default function DashboardPage() {
       {/* 1. Top Financial Summary Cards */}
       <TopSummaryCards summary={summary} />
 
-      {/* 2. Physical Cash In Hand Section */}
-      <CashSection
-        baseCurrency={summary.currency}
-        onRefresh={() => loadDashboardData()}
-      />
-
-      {/* 3. Bank Account Overview Cards */}
+      {/* 2. Bank Account Overview Cards */}
       <BankAccountCards accounts={accounts} />
 
       {/* 2.5 Monthly Auto-Pay & Mandates Widget */}
