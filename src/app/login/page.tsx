@@ -25,6 +25,7 @@ export default function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
+    document.title = 'Sign In | POCKMATE';
     if (user) {
       router.push('/');
     }

@@ -7,13 +7,28 @@ import {
   seedStarterDataForUser, 
   ensureDefaultUser 
 } from '@/lib/auth';
+import { rateLimit, getClientIp } from '@/lib/rate-limit';
 import { User } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const ip = getClientIp(request);
+    const { allowed, resetInMs } = rateLimit(`register:${ip}`, 4, 60 * 1000);
+
+    if (!allowed) {
+      const waitSeconds = Math.ceil(resetInMs / 1000);
+      return NextResponse.json(
+        { 
+          success: false, 
+          error: `Too many registration attempts. Please wait ${waitSeconds} seconds before trying again.` 
+        },
+        { status: 429 }
+      );
+    }
+
+    const body = await request.json().catch(() => ({}));
     const fullName = (body.fullName || '').trim();
     const email = (body.email || '').trim().toLowerCase();
     const username = (body.username || '').trim().toLowerCase();

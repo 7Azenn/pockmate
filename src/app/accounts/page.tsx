@@ -43,6 +43,7 @@ export default function AccountsPage() {
   const [editingAccount, setEditingAccount] = useState<any>(null);
 
   useEffect(() => {
+    document.title = 'My Accounts | POCKMATE';
     loadAccounts();
     window.addEventListener('vault-data-updated', loadAccounts);
     return () => window.removeEventListener('vault-data-updated', loadAccounts);

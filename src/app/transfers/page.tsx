@@ -23,6 +23,7 @@ export default function TransfersPage() {
   const [defaultTab, setDefaultTab] = useState<'transfer' | 'advance'>('transfer');
 
   useEffect(() => {
+    document.title = 'Transfers & Advances | POCKMATE';
     loadData();
     window.addEventListener('vault-data-updated', loadData);
     return () => window.removeEventListener('vault-data-updated', loadData);

@@ -50,6 +50,7 @@ export default function ReportsPage() {
   const [restoreStatus, setRestoreStatus] = useState('');
 
   useEffect(() => {
+    document.title = 'Financial Reports & Exports | POCKMATE';
     loadAccounts();
     loadStatement();
   }, [selectedMonth, selectedAccountId]);

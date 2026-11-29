@@ -81,10 +81,10 @@ export function Header({ onOpenQuickActions, onToggleMobileMenu, onLockApp }: He
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-vault-creamLight/95 backdrop-blur-md border-b border-vault-border px-4 lg:px-8 py-3.5 shadow-xs transition-all">
-      <div className="flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 bg-vault-creamLight/95 backdrop-blur-md border-b border-vault-border px-3 sm:px-6 lg:px-8 py-3.5 shadow-xs transition-all">
+      <div className="flex items-center justify-between gap-2 sm:gap-4">
         {/* Mobile menu button & brand on mobile */}
-        <div className="flex items-center gap-3 lg:hidden">
+        <div className="flex items-center gap-2 sm:gap-3 lg:hidden">
           <button
             onClick={onToggleMobileMenu}
             className="p-2 rounded-xl text-vault-brown hover:bg-vault-cream transition-colors"
@@ -116,17 +116,17 @@ export function Header({ onOpenQuickActions, onToggleMobileMenu, onLockApp }: He
         </form>
 
         {/* Right Action Icons & Buttons */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3">
           {/* Base currency tag */}
           <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-vault-cream border border-vault-border text-xs text-vault-muted">
             <Globe className="w-3.5 h-3.5 text-vault-brown" />
             <span className="font-mono font-medium text-vault-brown">Currency: INR (₹)</span>
           </div>
 
-          {/* Quick Actions Dropdown / Modal Trigger */}
+          {/* Quick Actions Dropdown / Modal Trigger (Desktop / Tablet) */}
           <button
             onClick={() => onOpenQuickActions()}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-vault-green hover:bg-vault-green-600 text-white font-medium text-xs sm:text-sm shadow-soft transition-all active:scale-95"
+            className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-vault-green hover:bg-vault-green-600 text-white font-medium text-xs sm:text-sm shadow-soft transition-all active:scale-95"
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />
             <span className="hidden sm:inline">New Entry</span>
@@ -219,7 +219,7 @@ export function Header({ onOpenQuickActions, onToggleMobileMenu, onLockApp }: He
             <button
               onClick={onLockApp}
               title="Lock Vault"
-              className="p-2 rounded-xl text-vault-muted hover:text-vault-brown hover:bg-vault-cream border border-transparent hover:border-vault-border transition-all"
+              className="hidden sm:flex p-2 rounded-xl text-vault-muted hover:text-vault-brown hover:bg-vault-cream border border-transparent hover:border-vault-border transition-all"
             >
               <Lock className="w-4 h-4" />
             </button>

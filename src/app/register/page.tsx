@@ -27,6 +27,7 @@ export default function RegisterPage() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
+    document.title = 'Create Student Account | POCKMATE';
     if (user) {
       router.push('/');
     }

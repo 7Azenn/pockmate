@@ -27,6 +27,7 @@ export default function BudgetsPage() {
   const [modalError, setModalError] = useState('');
 
   useEffect(() => {
+    document.title = 'Monthly Budgets | POCKMATE';
     loadBudgets();
   }, [month]);
 

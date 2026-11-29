@@ -1,40 +1,35 @@
 import { NextResponse } from 'next/server';
 import { executeTransaction, getInitialData } from '@/lib/db';
+import { getScopedUserData, DEFAULT_USER_ID } from '@/lib/auth';
 import { Transaction, RepaymentObligation, RepaymentRecord } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
   try {
+    const { user } = getScopedUserData(request);
     const body = await request.json().catch(() => ({}));
     const mode = body.mode || 'clean'; // 'clean' or 'demo'
+    const isUserItem = (item: any) => item.userId === user.id || (!item.userId && user.id === DEFAULT_USER_ID);
 
     executeTransaction(db => {
-      const initial = getInitialData();
       const now = new Date().toISOString();
       const currentMonth = now.slice(0, 7);
 
-      db.accounts = initial.accounts;
-      db.categories = initial.categories;
-      db.budgets = initial.budgets;
-      db.recurringTransactions = initial.recurringTransactions;
-      db.exchangeRates = initial.exchangeRates;
-
       if (mode === 'clean') {
-        db.transactions = [];
-        db.repaymentObligations = [];
-        db.repaymentRecords = [];
-        db.notifications = [
-          {
-            id: `notif-${Date.now()}`,
-            title: 'Workspace Reset',
-            message: 'All transactions cleared. Initial student accounts ready for your live ledger.',
-            type: 'summary',
-            read: false,
-            createdAt: now,
-          },
-        ];
-        db.settings.isDemoData = false;
+        db.transactions = db.transactions.filter(t => !isUserItem(t));
+        db.repaymentObligations = db.repaymentObligations.filter(o => !isUserItem(o));
+        db.repaymentRecords = db.repaymentRecords.filter(r => !isUserItem(r));
+        db.notifications = db.notifications.filter(n => !isUserItem(n));
+        db.notifications.unshift({
+          id: `notif-${Date.now()}`,
+          userId: user.id,
+          title: 'Workspace Reset',
+          message: 'All your personal transactions have been cleared.',
+          type: 'summary',
+          read: false,
+          createdAt: now,
+        });
       } else {
         // Mode === 'student' or 'sample': Populate student financial data
         const studentTransactions: Transaction[] = [

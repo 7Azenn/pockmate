@@ -24,8 +24,14 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
-.env*.local
 .env
+.env.*
+.env*.local
+*.pem
+*.key
+*.cert
+*.tmp
+*.log
 
 # vercel
 .vercel

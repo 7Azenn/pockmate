@@ -4,8 +4,15 @@ import { AppShell } from '@/components/layout/AppShell';
 import { AuthProvider } from '@/context/AuthContext';
 
 export const metadata: Metadata = {
-  title: 'POCKMATE — Your pocket money, in control.',
+  title: {
+    default: 'POCKMATE — Your pocket money, in control.',
+    template: '%s | POCKMATE',
+  },
   description: 'Friendly · Smart · Student-first · Minimal. Centralized multi-bank student wallet manager for pocket money, campus expenses, UPI, and repayments.',
+  applicationName: 'POCKMATE',
+  authors: [{ name: 'POCKMATE Team' }],
+  keywords: ['student wallet', 'pocket money tracker', 'campus expense manager', 'UPI tracker', 'multi-bank manager', 'hostel expenses'],
+  creator: 'POCKMATE',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

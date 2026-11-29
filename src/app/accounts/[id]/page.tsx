@@ -67,6 +67,9 @@ export default function AccountDetailPage() {
       const json = await res.json();
       if (json.success && json.data) {
         setData(json.data);
+        if (json.data.account?.name) {
+          document.title = `${json.data.account.name} | POCKMATE`;
+        }
       }
     } catch (e) {
       console.error(e);

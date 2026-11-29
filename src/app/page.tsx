@@ -28,6 +28,7 @@ export default function DashboardPage() {
   const [isDemo, setIsDemo] = useState(false);
 
   useEffect(() => {
+    document.title = 'Dashboard | POCKMATE';
     loadDashboardData();
 
     const handleUpdate = () => {

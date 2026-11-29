@@ -92,7 +92,7 @@ export function MobileNav({ isOpen, onClose, onOpenQuickActions }: MobileNavProp
         </nav>
 
         {/* User Card & Logout in Drawer */}
-        <div className="p-3 border-t border-vault-border bg-vault-cream/40">
+        <div className="p-3 border-t border-vault-border bg-vault-cream/40 space-y-2">
           {user ? (
             <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-white border border-vault-border">
               <div className="flex items-center gap-2 min-w-0">
@@ -124,6 +124,33 @@ export function MobileNav({ isOpen, onClose, onOpenQuickActions }: MobileNavProp
               Sign In
             </Link>
           )}
+
+          {/* Quick Contact & WhatsApp for Students */}
+          <div className="pt-2 border-t border-vault-border/60 flex items-center justify-between gap-1 text-[11px] font-medium text-vault-muted">
+            <a
+              href="https://wa.me/919876543210?text=Hi%20POCKMATE%20Team"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 text-center py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold"
+            >
+              WhatsApp
+            </a>
+            <a
+              href="tel:+919876543210"
+              className="flex-1 text-center py-1.5 rounded-lg bg-white border border-vault-border text-vault-brown"
+            >
+              Call Help
+            </a>
+            <button
+              onClick={() => {
+                onClose();
+                window.dispatchEvent(new Event('open-contact-modal'));
+              }}
+              className="flex-1 text-center py-1.5 rounded-lg bg-vault-cream border border-vault-border text-vault-brown font-semibold cursor-pointer"
+            >
+              Help Form
+            </button>
+          </div>
         </div>
       </div>
 

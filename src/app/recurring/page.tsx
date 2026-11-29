@@ -52,6 +52,7 @@ export default function RecurringPage() {
   const [actionMessage, setActionMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
   useEffect(() => {
+    document.title = 'Auto-Pay & Recurring | POCKMATE';
     loadRecurring();
     loadMeta();
   }, []);

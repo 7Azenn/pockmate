@@ -52,6 +52,7 @@ export default function TransactionsPage() {
   const [editLoading, setEditLoading] = useState(false);
 
   useEffect(() => {
+    document.title = 'Transactions & Ledger | POCKMATE';
     loadTransactions();
     loadMeta();
     window.addEventListener('vault-data-updated', loadTransactions);

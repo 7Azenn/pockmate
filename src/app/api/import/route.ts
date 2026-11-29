@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { readDatabase, executeTransaction } from '@/lib/db';
+import { executeTransaction } from '@/lib/db';
+import { getScopedUserData, DEFAULT_USER_ID } from '@/lib/auth';
 import { round2 } from '@/lib/ledger';
 import { Transaction } from '@/lib/types';
 
@@ -7,11 +8,10 @@ export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
   try {
+    const { user, scoped } = getScopedUserData(request);
     const body = await request.json();
     const { action, rawRows, mapping, rowsToImport } = body;
     // action: 'preview' or 'commit'
-
-    const db = readDatabase();
 
     if (action === 'preview') {
       if (!Array.isArray(rawRows) || !mapping) {
@@ -28,13 +28,13 @@ export async function POST(request: Request) {
         else if (rawType.includes('transfer')) type = 'transfer';
 
         const accountName = row[mapping.account] || '';
-        const matchedAccount = db.accounts.find(a => 
+        const matchedAccount = scoped.accounts.find(a => 
           a.name.toLowerCase().includes(accountName.toLowerCase()) || 
           accountName.toLowerCase().includes(a.bankName.toLowerCase())
         );
 
-        // Duplicate detection: match existing transaction with same date, title, amount
-        const isDuplicate = db.transactions.some(t => 
+        // Duplicate detection: match existing scoped transaction with same date, title, amount
+        const isDuplicate = scoped.transactions.some(t => 
           t.date === date && 
           Math.abs(t.amount - amount) < 0.01 && 
           t.title.toLowerCase() === title.toLowerCase()
@@ -46,8 +46,8 @@ export async function POST(request: Request) {
           amount,
           date,
           type,
-          matchedAccountId: matchedAccount?.id || db.accounts[0]?.id,
-          matchedAccountName: matchedAccount?.name || db.accounts[0]?.name,
+          matchedAccountId: matchedAccount?.id || scoped.accounts[0]?.id,
+          matchedAccountName: matchedAccount?.name || scoped.accounts[0]?.name,
           categoryName: row[mapping.category] || 'General',
           isDuplicate,
         };
@@ -69,10 +69,11 @@ export async function POST(request: Request) {
       const imported = executeTransaction<number>(db => {
         let count = 0;
         const now = new Date().toISOString();
+        const userTransactions = db.transactions.filter(t => t.userId === user.id || (!t.userId && user.id === DEFAULT_USER_ID));
 
         for (const item of rowsToImport) {
           // Double check duplicate prevention
-          const isDuplicate = db.transactions.some(t => 
+          const isDuplicate = userTransactions.some(t => 
             t.date === item.date && 
             Math.abs(t.amount - item.amount) < 0.01 && 
             t.title.toLowerCase() === item.title.toLowerCase()
@@ -82,6 +83,7 @@ export async function POST(request: Request) {
 
           const tx: Transaction = {
             id: `tx-imp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            userId: user.id,
             title: item.title,
             amount: round2(item.amount),
             type: item.type || 'expense',
@@ -105,6 +107,7 @@ export async function POST(request: Request) {
 
         db.notifications.unshift({
           id: `notif-${Date.now()}`,
+          userId: user.id,
           title: 'CSV Import Completed',
           message: `Successfully imported ${count} transactions without duplicates.`,
           type: 'summary',
@@ -120,6 +123,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: false, error: 'Invalid action' }, { status: 400 });
   } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Import failed: ' + (error?.message || 'Server error') }, { status: 500 });
   }
 }

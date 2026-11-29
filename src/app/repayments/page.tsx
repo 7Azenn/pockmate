@@ -47,6 +47,7 @@ export default function RepaymentsPage() {
   const [historyObligation, setHistoryObligation] = useState<any | null>(null);
 
   useEffect(() => {
+    document.title = 'Repayment Manager | POCKMATE';
     loadRepayments();
     window.addEventListener('vault-data-updated', loadRepayments);
     return () => window.removeEventListener('vault-data-updated', loadRepayments);

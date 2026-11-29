@@ -36,6 +36,7 @@ export default function AnalyticsPage() {
   const [range, setRange] = useState('last6m');
 
   useEffect(() => {
+    document.title = 'Analytics & Trends | POCKMATE';
     loadAnalytics();
   }, [range]);
 

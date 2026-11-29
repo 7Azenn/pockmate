@@ -50,6 +50,7 @@ export default function SettingsPage() {
   const [testing, setTesting] = useState(false);
 
   useEffect(() => {
+    document.title = 'Settings & Security | POCKMATE';
     loadSettings();
   }, []);
 

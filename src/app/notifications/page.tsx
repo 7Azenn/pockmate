@@ -19,6 +19,7 @@ export default function NotificationsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    document.title = 'Notifications | POCKMATE';
     loadNotifications();
   }, []);
 

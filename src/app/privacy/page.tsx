@@ -1,6 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck, ArrowLeft } from 'lucide-react';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description: 'Learn how POCKMATE protects your student wallet data with zero external data sharing and private encrypted isolation.',
+};
 
 export default function PrivacyPolicyPage() {
   return (
@@ -17,19 +23,19 @@ export default function PrivacyPolicyPage() {
           </div>
           <div>
             <h1 className="text-xl font-bold text-vault-brown">Privacy Policy</h1>
-            <p className="text-xs text-vault-muted">Last updated: 28 November 2026</p>
+            <p className="text-xs text-vault-muted">Last updated: 29 November 2026</p>
           </div>
         </div>
 
         <section className="space-y-3 text-sm text-vault-muted leading-relaxed">
           <h2 className="text-base font-bold text-vault-brown">1. Zero External Data Sharing</h2>
           <p>
-            VAULT is designed as a private, self-hosted personal finance command center. Your banking information, balances, transactions, and repayment obligations remain solely on your local persistent database. No telemetry, third-party analytics, or external ad trackers are embedded in the application.
+            POCKMATE is designed as a private, secure personal finance command center for students. Your banking information, balances, transactions, and repayment obligations remain solely on your isolated database. No third-party ad trackers or data brokers are embedded in the application.
           </p>
 
           <h2 className="text-base font-bold text-vault-brown">2. No Real Bank Credentials Stored</h2>
           <p>
-            In strict compliance with financial security standards, VAULT does not ask for, process, or store your real bank login passwords, PINs, CVVs, OTPs, or net-banking credentials. Ledger data is maintained via manual transaction recording and validated statement file imports.
+            In strict compliance with financial security standards, POCKMATE does not ask for, process, or store your real bank login passwords, PINs, CVVs, OTPs, or net-banking credentials. Ledger data is maintained via manual transaction recording and validated statement file imports.
           </p>
 
           <h2 className="text-base font-bold text-vault-brown">3. Data Ownership & Exportability</h2>
@@ -37,9 +43,9 @@ export default function PrivacyPolicyPage() {
             You maintain 100% ownership of your data at all times. You can export complete machine-readable JSON backups, Excel reports, or CSV spreadsheets directly from the Reports section at any time.
           </p>
 
-          <h2 className="text-base font-bold text-vault-brown">4. Local Device Encryption & PIN Lock</h2>
+          <h2 className="text-base font-bold text-vault-brown">4. Local Device Encryption & Multi-Tenant Isolation</h2>
           <p>
-            Optional client-side PIN protection restricts physical access to your ledger screen on shared computers.
+            Your account is password-protected with salted SHA-512 hashes. Each student has their own private ledger that cannot be accessed by other users.
           </p>
         </section>
       </div>

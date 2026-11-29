@@ -32,6 +32,7 @@ export default function IncomeExpensePage() {
   const [range, setRange] = useState('last6m');
 
   useEffect(() => {
+    document.title = 'Income & Expenses | POCKMATE';
     loadAnalytics();
   }, [range]);
 

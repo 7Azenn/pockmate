@@ -1,12 +1,27 @@
 import { NextResponse } from 'next/server';
 import { readDatabase } from '@/lib/db';
 import { verifyPassword, createSession, ensureDefaultUser } from '@/lib/auth';
+import { rateLimit, getClientIp } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const ip = getClientIp(request);
+    const { allowed, resetInMs } = rateLimit(`login:${ip}`, 6, 60 * 1000);
+
+    if (!allowed) {
+      const waitSeconds = Math.ceil(resetInMs / 1000);
+      return NextResponse.json(
+        { 
+          success: false, 
+          error: `Too many login attempts from this network. Please wait ${waitSeconds} seconds before trying again.` 
+        },
+        { status: 429 }
+      );
+    }
+
+    const body = await request.json().catch(() => ({}));
     const identifier = (body.identifier || body.email || body.username || '').trim().toLowerCase();
     const password = body.password || '';
 

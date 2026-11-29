@@ -9,6 +9,7 @@ import { Footer } from './Footer';
 import { MobileNav } from './MobileNav';
 import { QuickActionsModal } from './QuickActionsModal';
 import { PinLockScreen } from './PinLockScreen';
+import { ContactModal } from './ContactModal';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -21,8 +22,15 @@ export function AppShell({ children }: AppShellProps) {
   const [quickActionsOpen, setQuickActionsOpen] = useState(false);
   const [quickActionTab, setQuickActionTab] = useState<'income' | 'expense' | 'transfer' | 'advance' | 'repayment' | 'account'>('expense');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [contactModalOpen, setContactModalOpen] = useState(false);
 
   const isAuthPage = pathname === '/login' || pathname === '/register';
+
+  useEffect(() => {
+    const handleOpenContact = () => setContactModalOpen(true);
+    window.addEventListener('open-contact-modal', handleOpenContact);
+    return () => window.removeEventListener('open-contact-modal', handleOpenContact);
+  }, []);
 
   useEffect(() => {
     if (!loading && !user && !isAuthPage) {
@@ -58,7 +66,7 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <PinLockScreen>
-      <div className="min-h-screen flex bg-vault-bg text-vault-text">
+      <div className="min-h-screen flex bg-vault-bg text-vault-text overflow-x-hidden">
         {/* Desktop Sidebar */}
         <Sidebar />
 
@@ -70,7 +78,7 @@ export function AppShell({ children }: AppShellProps) {
         />
 
         {/* Main Content Area */}
-        <div className="flex-1 flex flex-col min-w-0 pb-16 lg:pb-0">
+        <div className="flex-1 flex flex-col min-w-0 pb-16 lg:pb-0 overflow-x-hidden">
           <Header
             onOpenQuickActions={handleOpenQuickActions}
             onToggleMobileMenu={() => setMobileMenuOpen(true)}
@@ -93,6 +101,12 @@ export function AppShell({ children }: AppShellProps) {
             // Trigger custom event or page refresh to reload ledger data
             window.dispatchEvent(new Event('vault-data-updated'));
           }}
+        />
+
+        {/* Global Contact & Support Modal */}
+        <ContactModal
+          isOpen={contactModalOpen}
+          onClose={() => setContactModalOpen(false)}
         />
       </div>
     </PinLockScreen>
