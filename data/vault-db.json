@@ -16,7 +16,7 @@
       "icon": "Landmark",
       "notes": "Main account where parents transfer monthly pocket money",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T08:11:06.192Z",
+      "updatedAt": "2026-11-29T10:49:59.758Z",
       "userId": "usr-azenn"
     },
     {
@@ -35,7 +35,7 @@
       "icon": "Building",
       "notes": "State Bank of India account for college semester fees, scholarship, and official transactions",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T08:11:06.192Z",
+      "updatedAt": "2026-11-29T10:49:59.758Z",
       "userId": "usr-azenn"
     },
     {
@@ -54,7 +54,7 @@
       "icon": "Landmark",
       "notes": "Aspire Canara student account in INR",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T08:11:06.192Z",
+      "updatedAt": "2026-11-29T10:49:59.758Z",
       "userId": "usr-azenn"
     },
     {
@@ -73,7 +73,7 @@
       "icon": "Building2",
       "notes": "Semester emergency reserve saved from pocket money",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T08:11:06.192Z",
+      "updatedAt": "2026-11-29T10:49:59.758Z",
       "userId": "usr-azenn"
     },
     {
@@ -92,7 +92,7 @@
       "icon": "Smartphone",
       "notes": "Daily UPI for college canteen, chai, snacks, and xerox",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T08:11:06.192Z",
+      "updatedAt": "2026-11-29T10:49:59.758Z",
       "userId": "usr-azenn"
     },
     {
@@ -111,7 +111,7 @@
       "icon": "Radio",
       "notes": "Phone recharge, metro card reload, and utility bills",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T08:11:06.192Z",
+      "updatedAt": "2026-11-29T10:49:59.758Z",
       "userId": "usr-azenn"
     },
     {
@@ -130,13 +130,465 @@
       "icon": "Wallet",
       "notes": "Physical notes & coins in pocket and hostel room for daily auto rickshaw, tea, xerox & emergency [Count: ₹500×8, ₹200×2, ₹100×1]",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T08:11:06.192Z",
+      "updatedAt": "2026-11-29T10:49:59.758Z",
       "userId": "usr-azenn"
+    },
+    {
+      "id": "acc-kotak-ankit",
+      "userId": "usr-ankit",
+      "name": "Kotak Mahindra Bank",
+      "bankName": "Kotak Mahindra Bank",
+      "nickname": "Kotak Pocket Account",
+      "accountNumber": "******0602",
+      "type": "savings",
+      "currency": "INR",
+      "openingBalance": 6800,
+      "currentBalance": 7250,
+      "availableBalance": 7250,
+      "status": "active",
+      "color": "#87A96B",
+      "icon": "Landmark",
+      "notes": "Primary pocket money & parental allowance account",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:59.758Z"
+    },
+    {
+      "id": "acc-sbi-ankit",
+      "userId": "usr-ankit",
+      "name": "State Bank of India",
+      "bankName": "State Bank of India",
+      "nickname": "SBI College Reserve",
+      "accountNumber": "******7727",
+      "type": "savings",
+      "currency": "INR",
+      "openingBalance": 4500,
+      "currentBalance": 7000,
+      "availableBalance": 7000,
+      "status": "active",
+      "color": "#1E40AF",
+      "icon": "Building",
+      "notes": "Semester college fees, security deposit and merit scholarship",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:59.758Z"
+    },
+    {
+      "id": "acc-canara-ankit",
+      "userId": "usr-ankit",
+      "name": "Aspire Canara Bank",
+      "bankName": "Canara Bank",
+      "nickname": "Canara Emergency Reserve",
+      "accountNumber": "******8841",
+      "type": "savings",
+      "currency": "INR",
+      "openingBalance": 3000,
+      "currentBalance": 2051,
+      "availableBalance": 2051,
+      "status": "active",
+      "color": "#5A3E2B",
+      "icon": "Landmark",
+      "notes": "Hostel emergency reserve & medical backup fund",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:59.758Z"
+    },
+    {
+      "id": "acc-pnb-ankit",
+      "userId": "usr-ankit",
+      "name": "Punjab National Bank",
+      "bankName": "Punjab National Bank",
+      "nickname": "PNB Study & Exam Fund",
+      "accountNumber": "******3419",
+      "type": "savings",
+      "currency": "INR",
+      "openingBalance": 2200,
+      "currentBalance": 1750,
+      "availableBalance": 1750,
+      "status": "active",
+      "color": "#A16207",
+      "icon": "Building2",
+      "notes": "Dedicated fund for engineering certifications, project kits & exam fees",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:59.758Z"
+    },
+    {
+      "id": "acc-jio-ankit",
+      "userId": "usr-ankit",
+      "name": "Jio Payments Bank",
+      "bankName": "Jio Payments Bank",
+      "nickname": "Campus UPI Wallet",
+      "accountNumber": "******1940",
+      "type": "payments_bank",
+      "currency": "INR",
+      "openingBalance": 1650,
+      "currentBalance": 4901,
+      "availableBalance": 4901,
+      "status": "active",
+      "color": "#0284C7",
+      "icon": "Smartphone",
+      "notes": "Daily campus tea, canteen, metro and xerox UPI spending",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:59.758Z"
+    },
+    {
+      "id": "acc-cash-ankit",
+      "userId": "usr-ankit",
+      "name": "Physical Cash In Hand",
+      "bankName": "Physical Wallet",
+      "nickname": "Hostel Pocket Cash",
+      "accountNumber": "Physical Cash",
+      "type": "cash",
+      "currency": "INR",
+      "openingBalance": 1150,
+      "currentBalance": 1850,
+      "availableBalance": 1850,
+      "status": "active",
+      "color": "#16A34A",
+      "icon": "Wallet",
+      "notes": "Physical currency notes & coins in hostel room and wallet for local auto & tea",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:59.758Z"
     }
   ],
-  "transactions": [],
-  "repaymentObligations": [],
-  "repaymentRecords": [],
+  "transactions": [
+    {
+      "id": "tx-ankit-1",
+      "userId": "usr-ankit",
+      "title": "Monthly Pocket Money from Parents",
+      "amount": 6000,
+      "type": "income",
+      "fromAccountId": null,
+      "toAccountId": "acc-kotak-ankit",
+      "categoryId": "cat-inc-1",
+      "categoryName": "Pocket Money from Parents",
+      "date": "2026-11-01",
+      "time": "10:00",
+      "paymentMethod": "UPI",
+      "notes": "Monthly student allowance sent by parents",
+      "tags": [
+        "pocket-money",
+        "parents"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "tx-ankit-2",
+      "userId": "usr-ankit",
+      "title": "Weekly Campus UPI Transfer",
+      "amount": 1500,
+      "type": "transfer",
+      "fromAccountId": "acc-kotak-ankit",
+      "toAccountId": "acc-jio-ankit",
+      "categoryId": "cat-transfer",
+      "categoryName": "Internal Transfer",
+      "date": "2026-11-02",
+      "time": "11:30",
+      "paymentMethod": "UPI",
+      "notes": "Transferred spending budget to Jio UPI",
+      "tags": [
+        "transfer",
+        "canteen"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "tx-ankit-3",
+      "userId": "usr-ankit",
+      "title": "Monthly Hostel Mess Fee",
+      "amount": 3300,
+      "type": "expense",
+      "fromAccountId": "acc-kotak-ankit",
+      "toAccountId": null,
+      "categoryId": "cat-exp-1",
+      "categoryName": "Food & Canteen",
+      "date": "2026-11-05",
+      "time": "12:00",
+      "paymentMethod": "UPI",
+      "notes": "November hostel mess subscription auto-debit",
+      "tags": [
+        "auto-pay",
+        "mess"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "tx-ankit-4",
+      "userId": "usr-ankit",
+      "title": "College Merit Scholarship Grant",
+      "amount": 3500,
+      "type": "income",
+      "fromAccountId": null,
+      "toAccountId": "acc-sbi-ankit",
+      "categoryId": "cat-inc-2",
+      "categoryName": "Scholarships & Grants",
+      "date": "2026-11-06",
+      "time": "14:15",
+      "paymentMethod": "Net Banking",
+      "notes": "Semester academic merit scholarship credit",
+      "tags": [
+        "scholarship",
+        "sbi"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "tx-ankit-5",
+      "userId": "usr-ankit",
+      "title": "Monthly Mobile Recharge (Jio SIM 1)",
+      "amount": 349,
+      "type": "expense",
+      "fromAccountId": "acc-jio-ankit",
+      "toAccountId": null,
+      "categoryId": "cat-exp-4",
+      "categoryName": "Mobile Recharge & Wi-Fi",
+      "date": "2026-11-07",
+      "time": "09:00",
+      "paymentMethod": "UPI",
+      "notes": "28-day 2GB/day student data pack",
+      "tags": [
+        "auto-pay",
+        "recharge"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "tx-ankit-6",
+      "userId": "usr-ankit",
+      "title": "Monthly Mobile Recharge (Airtel SIM 2)",
+      "amount": 349,
+      "type": "expense",
+      "fromAccountId": "acc-canara-ankit",
+      "toAccountId": null,
+      "categoryId": "cat-exp-4",
+      "categoryName": "Mobile Recharge & Wi-Fi",
+      "date": "2026-11-07",
+      "time": "09:05",
+      "paymentMethod": "UPI",
+      "notes": "Secondary SIM talktime and emergency data validity",
+      "tags": [
+        "auto-pay",
+        "recharge"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "tx-ankit-7",
+      "userId": "usr-ankit",
+      "title": "ATM Cash Withdrawal for Pocket Notes",
+      "amount": 1000,
+      "type": "transfer",
+      "fromAccountId": "acc-sbi-ankit",
+      "toAccountId": "acc-cash-ankit",
+      "categoryId": "cat-transfer",
+      "categoryName": "Internal Transfer",
+      "date": "2026-11-08",
+      "time": "16:45",
+      "paymentMethod": "Debit Card",
+      "notes": "Cash withdrawn for hostel pocket & auto rickshaw",
+      "tags": [
+        "atm",
+        "cash"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "tx-ankit-8",
+      "userId": "usr-ankit",
+      "title": "Engineering Reference Textbooks & Notes",
+      "amount": 750,
+      "type": "expense",
+      "fromAccountId": "acc-kotak-ankit",
+      "toAccountId": null,
+      "categoryId": "cat-exp-2",
+      "categoryName": "Books & Study Material",
+      "date": "2026-11-10",
+      "time": "15:20",
+      "paymentMethod": "Debit Card",
+      "notes": "Semester textbooks and spiral class registers",
+      "tags": [
+        "study",
+        "books"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "tx-ankit-9",
+      "userId": "usr-ankit",
+      "title": "Campus Canteen Chai & Samosa Treat",
+      "amount": 140,
+      "type": "expense",
+      "fromAccountId": "acc-cash-ankit",
+      "toAccountId": null,
+      "categoryId": "cat-exp-5",
+      "categoryName": "Snacks & Chai Hangouts",
+      "date": "2026-11-11",
+      "time": "17:30",
+      "paymentMethod": "Cash",
+      "notes": "Evening tea with college project teammates",
+      "tags": [
+        "canteen",
+        "tea"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "tx-ankit-10",
+      "userId": "usr-ankit",
+      "title": "Peer Tutoring & Lab Project Guidance",
+      "amount": 1500,
+      "type": "income",
+      "fromAccountId": null,
+      "toAccountId": "acc-jio-ankit",
+      "categoryId": "cat-inc-3",
+      "categoryName": "Part-time & Freelance",
+      "date": "2026-11-12",
+      "time": "18:00",
+      "paymentMethod": "UPI",
+      "notes": "Junior batch Python and DSA tutoring payment",
+      "tags": [
+        "freelance",
+        "stipend"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "tx-ankit-11",
+      "userId": "usr-ankit",
+      "title": "Repayable Fest Advance: Canara -> Jio UPI",
+      "amount": 1200,
+      "type": "advance",
+      "fromAccountId": "acc-canara-ankit",
+      "toAccountId": "acc-jio-ankit",
+      "categoryId": "cat-transfer",
+      "categoryName": "Advance Loan",
+      "date": "2026-11-13",
+      "time": "13:00",
+      "paymentMethod": "UPI",
+      "notes": "Temporary advance from emergency savings for fest equipment",
+      "tags": [
+        "advance",
+        "fest"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "tx-ankit-12",
+      "userId": "usr-ankit",
+      "title": "Repayment Installment 1: Jio -> Canara",
+      "amount": 600,
+      "type": "repayment",
+      "fromAccountId": "acc-jio-ankit",
+      "toAccountId": "acc-canara-ankit",
+      "categoryId": "cat-transfer",
+      "categoryName": "Debt Repayment",
+      "date": "2026-11-15",
+      "time": "19:10",
+      "paymentMethod": "UPI",
+      "notes": "Returned 50% of the fest advance back to Canara emergency reserve",
+      "tags": [
+        "repayment"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "tx-ankit-13",
+      "userId": "usr-ankit",
+      "title": "Mid-term Exam Form Fee & Printouts",
+      "amount": 450,
+      "type": "expense",
+      "fromAccountId": "acc-pnb-ankit",
+      "toAccountId": null,
+      "categoryId": "cat-exp-3",
+      "categoryName": "College Fees & Dues",
+      "date": "2026-11-16",
+      "time": "11:00",
+      "paymentMethod": "Net Banking",
+      "notes": "Official semester exam fee portal payment",
+      "tags": [
+        "exam",
+        "college"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "tx-ankit-14",
+      "userId": "usr-ankit",
+      "title": "Hostel Pharmacy & First Aid Supplies",
+      "amount": 160,
+      "type": "expense",
+      "fromAccountId": "acc-cash-ankit",
+      "toAccountId": null,
+      "categoryId": "cat-exp-8",
+      "categoryName": "Medical & Health",
+      "date": "2026-11-18",
+      "time": "20:15",
+      "paymentMethod": "Cash",
+      "notes": "Cough syrup and Band-Aids from campus dispensary",
+      "tags": [
+        "medical",
+        "pharmacy"
+      ],
+      "status": "completed",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    }
+  ],
+  "repaymentObligations": [
+    {
+      "id": "obl-ankit-1",
+      "userId": "usr-ankit",
+      "advanceTransactionId": "tx-ankit-11",
+      "sourceAccountId": "acc-canara-ankit",
+      "destinationAccountId": "acc-jio-ankit",
+      "originalAmount": 1200,
+      "totalRepaid": 600,
+      "remainingAmount": 600,
+      "status": "partially_repaid",
+      "advanceDate": "2026-11-13",
+      "dueDate": "2026-11-28",
+      "notes": "Fest committee equipment advance from emergency reserve to UPI",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
+    }
+  ],
+  "repaymentRecords": [
+    {
+      "id": "rr-ankit-1",
+      "userId": "usr-ankit",
+      "obligationId": "obl-ankit-1",
+      "repaymentTransactionId": "tx-ankit-12",
+      "sourceAccountId": "acc-jio-ankit",
+      "destinationAccountId": "acc-canara-ankit",
+      "amount": 600,
+      "repaymentDate": "2026-11-15",
+      "notes": "First 50% installment returned to Canara reserve",
+      "createdAt": "2026-11-29T10:49:15.131Z"
+    }
+  ],
   "categories": [
     {
       "id": "cat-inc-1",
@@ -327,6 +779,50 @@
       "alertThreshold100": true,
       "createdAt": "2026-11-28T09:30:00.000Z",
       "userId": "usr-azenn"
+    },
+    {
+      "id": "bgt-food-ankit",
+      "userId": "usr-ankit",
+      "month": "2026-11",
+      "categoryId": "cat-exp-1",
+      "budgetLimit": 3600,
+      "alertThreshold75": true,
+      "alertThreshold90": true,
+      "alertThreshold100": true,
+      "createdAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "bgt-books-ankit",
+      "userId": "usr-ankit",
+      "month": "2026-11",
+      "categoryId": "cat-exp-2",
+      "budgetLimit": 1200,
+      "alertThreshold75": true,
+      "alertThreshold90": true,
+      "alertThreshold100": true,
+      "createdAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "bgt-phone-ankit",
+      "userId": "usr-ankit",
+      "month": "2026-11",
+      "categoryId": "cat-exp-4",
+      "budgetLimit": 800,
+      "alertThreshold75": true,
+      "alertThreshold90": true,
+      "alertThreshold100": true,
+      "createdAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "bgt-snacks-ankit",
+      "userId": "usr-ankit",
+      "month": "2026-11",
+      "categoryId": "cat-exp-5",
+      "budgetLimit": 500,
+      "alertThreshold75": true,
+      "alertThreshold90": true,
+      "alertThreshold100": true,
+      "createdAt": "2026-11-29T10:49:15.131Z"
     }
   ],
   "recurringTransactions": [
@@ -401,6 +897,60 @@
       "autoConfirm": true,
       "notes": "SIM 2 (Airtel 28-day 1.5GB/day plan) auto-debit",
       "createdAt": "2026-11-28T15:38:26.852Z"
+    },
+    {
+      "id": "rec-mess-ankit",
+      "userId": "usr-ankit",
+      "title": "Hostel Mess Fee (Monthly Auto-Pay)",
+      "amount": 3300,
+      "type": "expense",
+      "fromAccountId": "acc-kotak-ankit",
+      "toAccountId": null,
+      "categoryId": "cat-exp-1",
+      "categoryName": "Food & Canteen",
+      "frequency": "monthly",
+      "startDate": "2026-11-01",
+      "nextOccurrence": "2026-11-05",
+      "status": "active",
+      "autoConfirm": true,
+      "notes": "Hostel mess fee automatically deducted from Kotak pocket money",
+      "createdAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "rec-sim1-ankit",
+      "userId": "usr-ankit",
+      "title": "Jio SIM 1 (28-day 2GB/day Recharge)",
+      "amount": 349,
+      "type": "expense",
+      "fromAccountId": "acc-jio-ankit",
+      "toAccountId": null,
+      "categoryId": "cat-exp-4",
+      "categoryName": "Mobile Recharge & Wi-Fi",
+      "frequency": "monthly",
+      "startDate": "2026-11-07",
+      "nextOccurrence": "2026-11-07",
+      "status": "active",
+      "autoConfirm": true,
+      "notes": "Campus primary data SIM recharge mandate",
+      "createdAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "rec-sim2-ankit",
+      "userId": "usr-ankit",
+      "title": "Airtel SIM 2 (Emergency Secondary SIM)",
+      "amount": 349,
+      "type": "expense",
+      "fromAccountId": "acc-canara-ankit",
+      "toAccountId": null,
+      "categoryId": "cat-exp-4",
+      "categoryName": "Mobile Recharge & Wi-Fi",
+      "frequency": "monthly",
+      "startDate": "2026-11-07",
+      "nextOccurrence": "2026-11-07",
+      "status": "active",
+      "autoConfirm": true,
+      "notes": "Backup SIM recharge from emergency reserve",
+      "createdAt": "2026-11-29T10:49:15.131Z"
     }
   ],
   "exchangeRates": [
@@ -455,6 +1005,33 @@
       "type": "summary",
       "read": false,
       "createdAt": "2026-11-28T15:38:26.852Z"
+    },
+    {
+      "id": "notif-welcome-ankit",
+      "userId": "usr-ankit",
+      "title": "Welcome to POCKMATE Demo, Ankit!",
+      "message": "Your 6 student accounts, hostel auto-pay mandates, and sample campus transactions are fully active.",
+      "type": "summary",
+      "read": false,
+      "createdAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "notif-autopay-ankit",
+      "userId": "usr-ankit",
+      "title": "Auto-Pay Scheduled: Mess Fee ₹3,300",
+      "message": "Hostel mess fee auto-debit scheduled from Kotak Mahindra Bank on 5th of each month.",
+      "type": "recurring",
+      "read": false,
+      "createdAt": "2026-11-29T10:49:15.131Z"
+    },
+    {
+      "id": "notif-repay-ankit",
+      "userId": "usr-ankit",
+      "title": "Repayment Received: Fest Advance",
+      "message": "Jio Payments Bank returned ₹600 (50%) to Canara emergency reserve. ₹600 remaining.",
+      "type": "repayment",
+      "read": false,
+      "createdAt": "2026-11-29T10:49:15.131Z"
     }
   ],
   "settings": {
@@ -486,15 +1063,40 @@
       "avatar": "/brand/pockmate-icon.svg",
       "createdAt": "2026-11-28T15:38:26.852Z",
       "updatedAt": "2026-11-28T15:38:26.852Z"
+    },
+    {
+      "id": "usr-ankit",
+      "email": "ankit.kumar@pockmate.app",
+      "username": "ankit",
+      "fullName": "Ankit Kumar",
+      "passwordHash": "ea4778a46c1641fc78c6289423baa0671cca009e4326388e078edaa5516ccd3c0678cb7a19eb59dd3f6c3c806da99f4c0500cfec69fd2944bfe124f343800f86",
+      "salt": "515520b7abcffac45b6f4c5ff31b8526",
+      "avatar": "/brand/pockmate-icon.svg",
+      "createdAt": "2026-11-29T10:49:15.131Z",
+      "updatedAt": "2026-11-29T10:49:15.131Z"
     }
   ],
   "sessions": [
     {
-      "id": "sess-1795939866190-poau",
+      "id": "sess-1795946537185-704p",
       "userId": "usr-azenn",
-      "token": "a438a0d9021d9d9cafd554e84d9f2daca80c3feaa71f08132352f9fb661124bc",
-      "expiresAt": "2026-12-29T08:11:06.190Z",
-      "createdAt": "2026-11-29T08:11:06.190Z"
+      "token": "c4d686e54a1586a5f3d3be1ab4cb8c480644a3dddf433b8bad093aa29fec9270",
+      "expiresAt": "2026-12-29T10:02:17.185Z",
+      "createdAt": "2026-11-29T10:02:17.185Z"
+    },
+    {
+      "id": "sess-1795949355137-0u7i",
+      "userId": "usr-ankit",
+      "token": "18de0e3e9fab0212210b3bd9164ae44d37a69fbbb1c6ac1fea74f169450ca9f3",
+      "expiresAt": "2026-12-29T10:49:15.137Z",
+      "createdAt": "2026-11-29T10:49:15.137Z"
+    },
+    {
+      "id": "sess-1795949399756-6f1i",
+      "userId": "usr-ankit",
+      "token": "3580704bed4a6b49d8d937395224ee3316a7626e7adb54e0c907200bf6130517",
+      "expiresAt": "2026-12-29T10:49:59.756Z",
+      "createdAt": "2026-11-29T10:49:59.756Z"
     }
   ]
 }

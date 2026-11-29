@@ -57,6 +57,24 @@ export default function LoginPage() {
     setError('');
   };
 
+  const handleSignInAsAnkit = async () => {
+    setError('');
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/auth/demo', { method: 'POST' });
+      const json = await res.json();
+      if (json.success) {
+        window.location.href = '/';
+      } else {
+        setError(json.error || 'Failed to start demo.');
+      }
+    } catch (err: any) {
+      setError(err.message || 'Demo initialization error.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-vault-bg flex flex-col justify-center items-center px-4 py-12">
       {/* Container */}
@@ -145,33 +163,64 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Quick Demo Login Option for Azenn */}
-          <div className="mt-6 pt-5 border-t border-vault-border">
-            <div className="flex items-center justify-between text-xs text-vault-muted mb-2.5">
-              <span className="font-semibold text-vault-brown flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-vault-orange" />
-                Primary Student Account
-              </span>
-              <span className="text-[11px] text-vault-subtle">Saved profile</span>
-            </div>
-            <button
-              type="button"
-              onClick={handleQuickFillAzenn}
-              className="w-full p-2.5 rounded-2xl bg-vault-cream/80 hover:bg-vault-cream border border-vault-border/80 text-left flex items-center justify-between group transition-all"
-            >
-              <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-xl bg-vault-green/20 text-vault-green-700 flex items-center justify-center font-bold text-xs">
-                  A
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-vault-brown leading-tight">Azenn</p>
-                  <p className="text-[10px] text-vault-muted leading-tight">azenn@pockmate.app</p>
-                </div>
+          {/* Demo & Quick Profiles */}
+          <div className="mt-6 pt-5 border-t border-vault-border space-y-3">
+            {/* 1-Click Ankit Kumar Demo */}
+            <div>
+              <div className="flex items-center justify-between text-xs text-vault-muted mb-2">
+                <span className="font-semibold text-vault-brown flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-vault-orange" />
+                  Instant Live Demo
+                </span>
+                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 uppercase tracking-wider">
+                  6 Accounts & Tour
+                </span>
               </div>
-              <span className="text-[11px] font-medium text-vault-green group-hover:underline">
-                Quick Fill
-              </span>
-            </button>
+              <button
+                type="button"
+                onClick={handleSignInAsAnkit}
+                className="w-full p-3 rounded-2xl bg-gradient-to-r from-vault-cream to-vault-creamLight hover:from-vault-cream/80 hover:to-white border border-vault-green/30 text-left flex items-center justify-between group transition-all shadow-xs active:scale-[0.99]"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-vault-brown text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
+                    AK
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <p className="text-xs font-bold text-vault-brown leading-tight">Ankit Kumar</p>
+                      <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-vault-green/20 text-vault-green-700">Demo User</span>
+                    </div>
+                    <p className="text-[10px] text-vault-muted leading-tight mt-0.5">6 bank accounts • expenditures • animated guide</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1 text-[11px] font-bold text-vault-green group-hover:underline">
+                  <span>Explore Demo</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </div>
+              </button>
+            </div>
+
+            {/* Quick Fill for Azenn */}
+            <div>
+              <button
+                type="button"
+                onClick={handleQuickFillAzenn}
+                className="w-full p-2.5 rounded-2xl bg-white hover:bg-vault-cream/60 border border-vault-border/80 text-left flex items-center justify-between group transition-all"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-7 h-7 rounded-xl bg-vault-green/20 text-vault-green-700 flex items-center justify-center font-bold text-xs shrink-0">
+                    A
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-vault-brown leading-tight">Azenn</p>
+                    <p className="text-[10px] text-vault-muted leading-tight">azenn@pockmate.app</p>
+                  </div>
+                </div>
+                <span className="text-[11px] font-medium text-vault-subtle group-hover:text-vault-brown">
+                  Auto-fill Form
+                </span>
+              </button>
+            </div>
           </div>
         </div>
 

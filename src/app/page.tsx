@@ -13,12 +13,16 @@ import {
   ArrowRight,
   TrendingUp,
   AlertTriangle,
+  Sparkles,
 } from 'lucide-react';
 import { FinancialSummary, AccountLedgerSummary, Transaction, RepaymentObligation } from '@/lib/types';
 import { motion } from 'framer-motion';
 import { fadeInUp } from '@/lib/animations';
+import { useAuth } from '@/context/AuthContext';
+import { DemoGuidedTourSlides } from '@/components/dashboard/DemoGuidedTourSlides';
 
 export default function DashboardPage() {
+  const { user } = useAuth();
   const [summary, setSummary] = useState<FinancialSummary | null>(null);
   const [accounts, setAccounts] = useState<AccountLedgerSummary[]>([]);
   const [recentTransactions, setRecentTransactions] = useState<Transaction[]>([]);
@@ -28,6 +32,7 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [isDemo, setIsDemo] = useState(false);
+  const [showTour, setShowTour] = useState(true);
 
   useEffect(() => {
     document.title = 'Dashboard | POCKMATE';
@@ -106,6 +111,16 @@ export default function DashboardPage() {
         </div>
 
         <div className="flex items-center gap-2">
+          {(!showTour || (user?.username !== 'ankit' && user?.id !== 'usr-ankit')) && (
+            <button
+              onClick={() => setShowTour(true)}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-vault-cream hover:bg-vault-cream/80 border border-vault-border text-xs font-semibold text-vault-brown shadow-soft transition-all active:scale-95"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-vault-orange" />
+              <span>How to Use? (Tour)</span>
+            </button>
+          )}
+
           <button
             onClick={() => loadDashboardData()}
             disabled={refreshing}
@@ -117,8 +132,16 @@ export default function DashboardPage() {
         </div>
       </motion.div>
 
+      {/* Animated Student Walkthrough Tour Slides (for Demo User Ankit) */}
+      {showTour && (user?.username === 'ankit' || user?.id === 'usr-ankit' || isDemo) && (
+        <DemoGuidedTourSlides
+          userName={user?.fullName || 'Ankit Kumar'}
+          onDismiss={() => setShowTour(false)}
+        />
+      )}
+
       {/* Demo Warning Banner if active */}
-      {isDemo && (
+      {isDemo && !showTour && (
         <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />

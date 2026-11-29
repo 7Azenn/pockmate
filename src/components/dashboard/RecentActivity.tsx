@@ -183,7 +183,9 @@ export function RecentActivity({
                     className="p-3.5 rounded-2xl bg-vault-cream/50 border border-vault-border"
                   >
                     <div className="flex items-center justify-between text-xs mb-1.5">
-                      <span className="font-bold text-vault-brown">Owed to Lender</span>
+                      <span className="font-bold text-vault-brown truncate max-w-[160px]" title={obl.notes || 'Inter-Bank Advance'}>
+                        {obl.notes || 'Inter-Bank Advance'}
+                      </span>
                       <span className="font-mono font-bold text-vault-orange">
                         {formatCurrency(obl.remainingAmount, baseCurrency)} left
                       </span>
