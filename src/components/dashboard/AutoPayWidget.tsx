@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { RecurringTransaction, Currency } from '@/lib/types';
 import { formatCurrency, formatDate } from '@/lib/utils';
+import { motion } from 'framer-motion';
+import { staggerContainer, fadeInUp, subtleCardHover } from '@/lib/animations';
 
 interface AutoPayWidgetProps {
   baseCurrency?: Currency;
@@ -157,16 +159,23 @@ export function AutoPayWidget({ baseCurrency = 'INR', onRefresh }: AutoPayWidget
       </div>
 
       {/* Items List */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <motion.div
+        variants={staggerContainer(0.06)}
+        initial="hidden"
+        animate="visible"
+        className="grid grid-cols-1 md:grid-cols-3 gap-4"
+      >
         {autoPayDebits.map(item => {
           const isMess = item.id.includes('mess') || item.title.toLowerCase().includes('mess');
           const isSIM1 = item.id.includes('jio') || item.title.includes('SIM 1');
           const isSIM2 = item.id.includes('airtel') || item.title.includes('SIM 2');
 
           return (
-            <div
+            <motion.div
               key={item.id}
-              className="p-4 rounded-2xl bg-vault-cream/40 border border-vault-border/80 flex flex-col justify-between hover:border-vault-green/40 transition-all"
+              variants={fadeInUp}
+              whileHover={subtleCardHover}
+              className="p-4 rounded-2xl bg-vault-cream/40 border border-vault-border/80 flex flex-col justify-between hover:border-vault-green/40 transition-colors"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
@@ -216,10 +225,10 @@ export function AutoPayWidget({ baseCurrency = 'INR', onRefresh }: AutoPayWidget
                   {executingId === item.id ? 'Debiting...' : 'Debit Now'}
                 </button>
               </div>
-            </div>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
 
       {/* Footer Summary Strip */}
       <div className="mt-4 pt-3.5 border-t border-vault-border/70 flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2">

@@ -15,6 +15,8 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { FinancialSummary, AccountLedgerSummary, Transaction, RepaymentObligation } from '@/lib/types';
+import { motion } from 'framer-motion';
+import { fadeInUp } from '@/lib/animations';
 
 export default function DashboardPage() {
   const [summary, setSummary] = useState<FinancialSummary | null>(null);
@@ -83,7 +85,12 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8">
       {/* Dashboard Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <motion.div
+        variants={fadeInUp}
+        initial="hidden"
+        animate="visible"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold tracking-tight text-vault-brown">Student Financial Command</h1>
@@ -108,7 +115,7 @@ export default function DashboardPage() {
             <span>{refreshing ? 'Syncing...' : 'Sync Ledger'}</span>
           </button>
         </div>
-      </div>
+      </motion.div>
 
       {/* Demo Warning Banner if active */}
       {isDemo && (

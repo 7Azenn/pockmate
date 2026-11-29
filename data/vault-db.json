@@ -16,7 +16,7 @@
       "icon": "Landmark",
       "notes": "Main account where parents transfer monthly pocket money",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T06:43:25.851Z",
+      "updatedAt": "2026-11-29T08:11:06.192Z",
       "userId": "usr-azenn"
     },
     {
@@ -35,7 +35,7 @@
       "icon": "Building",
       "notes": "State Bank of India account for college semester fees, scholarship, and official transactions",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T06:43:25.851Z",
+      "updatedAt": "2026-11-29T08:11:06.192Z",
       "userId": "usr-azenn"
     },
     {
@@ -54,7 +54,7 @@
       "icon": "Landmark",
       "notes": "Aspire Canara student account in INR",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T06:43:25.851Z",
+      "updatedAt": "2026-11-29T08:11:06.192Z",
       "userId": "usr-azenn"
     },
     {
@@ -73,7 +73,7 @@
       "icon": "Building2",
       "notes": "Semester emergency reserve saved from pocket money",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T06:43:25.851Z",
+      "updatedAt": "2026-11-29T08:11:06.192Z",
       "userId": "usr-azenn"
     },
     {
@@ -92,7 +92,7 @@
       "icon": "Smartphone",
       "notes": "Daily UPI for college canteen, chai, snacks, and xerox",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T06:43:25.851Z",
+      "updatedAt": "2026-11-29T08:11:06.192Z",
       "userId": "usr-azenn"
     },
     {
@@ -111,7 +111,7 @@
       "icon": "Radio",
       "notes": "Phone recharge, metro card reload, and utility bills",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T06:43:25.851Z",
+      "updatedAt": "2026-11-29T08:11:06.192Z",
       "userId": "usr-azenn"
     },
     {
@@ -130,7 +130,7 @@
       "icon": "Wallet",
       "notes": "Physical notes & coins in pocket and hostel room for daily auto rickshaw, tea, xerox & emergency [Count: ₹500×8, ₹200×2, ₹100×1]",
       "createdAt": "2026-11-28T09:30:00.000Z",
-      "updatedAt": "2026-11-29T06:43:25.851Z",
+      "updatedAt": "2026-11-29T08:11:06.192Z",
       "userId": "usr-azenn"
     }
   ],
@@ -490,11 +490,11 @@
   ],
   "sessions": [
     {
-      "id": "sess-1795881192054-nok7",
+      "id": "sess-1795939866190-poau",
       "userId": "usr-azenn",
-      "token": "c4065264628e372f70ccef66078e006caa4827924c269a50e2715384753572b6",
-      "expiresAt": "2026-12-28T15:53:12.054Z",
-      "createdAt": "2026-11-28T15:53:12.054Z"
+      "token": "a438a0d9021d9d9cafd554e84d9f2daca80c3feaa71f08132352f9fb661124bc",
+      "expiresAt": "2026-12-29T08:11:06.190Z",
+      "createdAt": "2026-11-29T08:11:06.190Z"
     }
   ]
 }

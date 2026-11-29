@@ -25,6 +25,9 @@ import {
   Cell,
 } from 'recharts';
 import { formatCurrency } from '@/lib/utils';
+import { motion } from 'framer-motion';
+import { staggerContainer, fadeInUp, subtleCardHover } from '@/lib/animations';
+import { AnimatedProgressBar } from '@/components/common/AnimatedProgressBar';
 
 export default function IncomeExpensePage() {
   const [data, setData] = useState<any>(null);
@@ -96,8 +99,13 @@ export default function IncomeExpensePage() {
       </div>
 
       {/* Top 4 Metrics Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
+      <motion.div
+        variants={staggerContainer(0.05)}
+        initial="hidden"
+        animate="visible"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+      >
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-vault-subtle">Total Income</span>
             <div className="w-8 h-8 rounded-xl bg-vault-green/20 text-vault-green flex items-center justify-center">
@@ -108,9 +116,9 @@ export default function IncomeExpensePage() {
             {formatCurrency(totalIncome, 'INR')}
           </span>
           <span className="text-[10px] text-vault-muted block mt-1">Selected period salary & deposits</span>
-        </div>
+        </motion.div>
 
-        <div className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-vault-subtle">Total Expenditure</span>
             <div className="w-8 h-8 rounded-xl bg-vault-orange/15 text-vault-orange flex items-center justify-center">
@@ -121,9 +129,9 @@ export default function IncomeExpensePage() {
             {formatCurrency(totalExpenses, 'INR')}
           </span>
           <span className="text-[10px] text-vault-muted block mt-1">Real spending across all banks</span>
-        </div>
+        </motion.div>
 
-        <div className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-vault-subtle">Net Savings</span>
             <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
@@ -134,22 +142,25 @@ export default function IncomeExpensePage() {
             {formatCurrency(totalSavings, 'INR')}
           </span>
           <span className="text-[10px] text-vault-muted block mt-1">Income minus Expenses</span>
-        </div>
+        </motion.div>
 
-        <div className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-vault-subtle">Savings Rate</span>
             <span className="text-xs font-bold font-mono text-vault-brown">{overallSavingsRate}%</span>
           </div>
-          <div className="w-full bg-vault-border rounded-full h-2.5 my-2 overflow-hidden">
-            <div
-              className="bg-vault-green h-2.5 rounded-full transition-all duration-300"
-              style={{ width: `${Math.min(100, Math.max(0, overallSavingsRate))}%` }}
+          <div className="my-2">
+            <AnimatedProgressBar
+              value={overallSavingsRate}
+              barClassName="bg-vault-green"
+              heightClass="h-2.5"
+              bgClass="bg-vault-border/60"
+              delay={0.2}
             />
           </div>
           <span className="text-[10px] text-vault-muted block">Percent of income preserved</span>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       {/* Monthly Income vs Expenditure Chart */}
       <div className="bg-white rounded-3xl p-6 border border-vault-border shadow-soft space-y-4">
@@ -189,18 +200,31 @@ export default function IncomeExpensePage() {
             {spendingByCategory.length === 0 ? (
               <p className="text-xs text-vault-subtle py-8 text-center">No expenditure recorded in this period.</p>
             ) : (
-              spendingByCategory.map((c: any) => (
-                <div key={c.name} className="py-2.5 flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
-                    <span className="font-semibold text-vault-brown">{c.name}</span>
-                    <span className="text-[10px] text-vault-subtle font-mono">({c.count} transactions)</span>
+              spendingByCategory.map((c: any) => {
+                const pct = totalExpenses > 0 ? Math.round((c.amount / totalExpenses) * 100) : 0;
+                return (
+                  <div key={c.name} className="py-2.5 text-xs space-y-1">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
+                        <span className="font-semibold text-vault-brown">{c.name}</span>
+                        <span className="text-[10px] text-vault-subtle font-mono">({c.count} txns • {pct}%)</span>
+                      </div>
+                      <span className="font-bold font-mono text-vault-orange">
+                        {formatCurrency(c.amount, 'INR')}
+                      </span>
+                    </div>
+                    <AnimatedProgressBar
+                      value={pct}
+                      barClassName="bg-vault-orange"
+                      heightClass="h-1"
+                      bgClass="bg-vault-cream"
+                      delay={0.1}
+                      duration={0.6}
+                    />
                   </div>
-                  <span className="font-bold font-mono text-vault-orange">
-                    {formatCurrency(c.amount, 'INR')}
-                  </span>
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         </div>
@@ -216,18 +240,31 @@ export default function IncomeExpensePage() {
             {incomeByCategory.length === 0 ? (
               <p className="text-xs text-vault-subtle py-8 text-center">No income recorded in this period.</p>
             ) : (
-              incomeByCategory.map((c: any) => (
-                <div key={c.name} className="py-2.5 flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
-                    <span className="font-semibold text-vault-brown">{c.name}</span>
-                    <span className="text-[10px] text-vault-subtle font-mono">({c.count} credits)</span>
+              incomeByCategory.map((c: any) => {
+                const pct = totalIncome > 0 ? Math.round((c.amount / totalIncome) * 100) : 0;
+                return (
+                  <div key={c.name} className="py-2.5 text-xs space-y-1">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
+                        <span className="font-semibold text-vault-brown">{c.name}</span>
+                        <span className="text-[10px] text-vault-subtle font-mono">({c.count} credits • {pct}%)</span>
+                      </div>
+                      <span className="font-bold font-mono text-vault-green">
+                        {formatCurrency(c.amount, 'INR')}
+                      </span>
+                    </div>
+                    <AnimatedProgressBar
+                      value={pct}
+                      barClassName="bg-vault-green"
+                      heightClass="h-1"
+                      bgClass="bg-vault-cream"
+                      delay={0.1}
+                      duration={0.6}
+                    />
                   </div>
-                  <span className="font-bold font-mono text-vault-green">
-                    {formatCurrency(c.amount, 'INR')}
-                  </span>
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         </div>

@@ -14,6 +14,9 @@ import {
 } from 'lucide-react';
 import { Transaction, RepaymentObligation, Currency } from '@/lib/types';
 import { formatCurrency, formatDateTime } from '@/lib/utils';
+import { motion } from 'framer-motion';
+import { staggerContainer, fadeInUp, subtleCardHover } from '@/lib/animations';
+import { AnimatedProgressBar } from '@/components/common/AnimatedProgressBar';
 
 interface RecentActivityProps {
   transactions: Transaction[];
@@ -51,7 +54,12 @@ export function RecentActivity({
             No transactions recorded yet. Use the Quick Action button to record your first transaction.
           </div>
         ) : (
-          <div className="divide-y divide-vault-border/60">
+          <motion.div
+            variants={staggerContainer(0.04)}
+            initial="hidden"
+            animate="visible"
+            className="divide-y divide-vault-border/60"
+          >
             {transactions.slice(0, 7).map(tx => {
               const isIncome = tx.type === 'income';
               const isExpense = tx.type === 'expense';
@@ -60,7 +68,11 @@ export function RecentActivity({
               const isRepayment = tx.type === 'repayment';
 
               return (
-                <div key={tx.id} className="py-3 flex items-center justify-between gap-4 hover:bg-vault-cream/30 px-2 rounded-xl transition-colors">
+                <motion.div
+                  key={tx.id}
+                  variants={fadeInUp}
+                  className="py-3 flex items-center justify-between gap-4 hover:bg-vault-cream/30 px-2 rounded-xl transition-colors"
+                >
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
@@ -117,10 +129,10 @@ export function RecentActivity({
                     </span>
                     <span className="text-[10px] text-vault-subtle font-medium">{tx.paymentMethod}</span>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         )}
       </div>
 
@@ -154,12 +166,22 @@ export function RecentActivity({
               </p>
             </div>
           ) : (
-            <div className="space-y-3">
+            <motion.div
+              variants={staggerContainer(0.08)}
+              initial="hidden"
+              animate="visible"
+              className="space-y-3"
+            >
               {activeObligations.slice(0, 3).map(obl => {
                 const percent = Math.min(100, Math.round((obl.totalRepaid / obl.originalAmount) * 100));
 
                 return (
-                  <div key={obl.id} className="p-3.5 rounded-2xl bg-vault-cream/50 border border-vault-border">
+                  <motion.div
+                    key={obl.id}
+                    variants={fadeInUp}
+                    whileHover={subtleCardHover}
+                    className="p-3.5 rounded-2xl bg-vault-cream/50 border border-vault-border"
+                  >
                     <div className="flex items-center justify-between text-xs mb-1.5">
                       <span className="font-bold text-vault-brown">Owed to Lender</span>
                       <span className="font-mono font-bold text-vault-orange">
@@ -167,11 +189,14 @@ export function RecentActivity({
                       </span>
                     </div>
 
-                    {/* Progress bar */}
-                    <div className="w-full bg-vault-border rounded-full h-2 mb-2 overflow-hidden">
-                      <div
-                        className="bg-vault-green h-2 rounded-full transition-all duration-300"
-                        style={{ width: `${percent}%` }}
+                    {/* Animated Progress bar */}
+                    <div className="mb-2">
+                      <AnimatedProgressBar
+                        value={percent}
+                        barClassName="bg-vault-green"
+                        heightClass="h-2"
+                        bgClass="bg-vault-border/60"
+                        delay={0.2}
                       />
                     </div>
 
@@ -185,10 +210,10 @@ export function RecentActivity({
                         <ChevronRight className="w-3 h-3" />
                       </Link>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
-            </div>
+            </motion.div>
           )}
         </div>
 

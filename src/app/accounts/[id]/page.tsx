@@ -35,6 +35,8 @@ import {
   CartesianGrid,
 } from 'recharts';
 import { formatCurrency, formatDateTime } from '@/lib/utils';
+import { motion } from 'framer-motion';
+import { staggerContainer, fadeInUp, subtleCardHover } from '@/lib/animations';
 import { Account, AccountLedgerSummary, Transaction, RepaymentObligation } from '@/lib/types';
 
 const ICON_MAP: Record<string, any> = {
@@ -154,61 +156,66 @@ export default function AccountDetailPage() {
       </div>
 
       {/* Mandatory Account Ledger Statistics Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="p-4 rounded-2xl bg-white border border-vault-border shadow-soft">
+      <motion.div
+        variants={staggerContainer(0.04)}
+        initial="hidden"
+        animate="visible"
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"
+      >
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="p-4 rounded-2xl bg-white border border-vault-border shadow-soft">
           <span className="text-[10px] font-bold uppercase text-vault-subtle block mb-1">
             Total Incoming (Income)
           </span>
           <span className="text-base font-bold font-mono text-vault-green block">
             {formatCurrency(ledger.totalReceived, account.currency)}
           </span>
-        </div>
+        </motion.div>
 
-        <div className="p-4 rounded-2xl bg-white border border-vault-border shadow-soft">
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="p-4 rounded-2xl bg-white border border-vault-border shadow-soft">
           <span className="text-[10px] font-bold uppercase text-vault-subtle block mb-1">
             Total Expenses
           </span>
           <span className="text-base font-bold font-mono text-vault-orange block">
             {formatCurrency(ledger.totalSpent, account.currency)}
           </span>
-        </div>
+        </motion.div>
 
-        <div className="p-4 rounded-2xl bg-white border border-vault-border shadow-soft">
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="p-4 rounded-2xl bg-white border border-vault-border shadow-soft">
           <span className="text-[10px] font-bold uppercase text-vault-subtle block mb-1">
             Transfers Received
           </span>
           <span className="text-base font-bold font-mono text-vault-brown block">
             {formatCurrency(ledger.totalTransferredIn, account.currency)}
           </span>
-        </div>
+        </motion.div>
 
-        <div className="p-4 rounded-2xl bg-white border border-vault-border shadow-soft">
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="p-4 rounded-2xl bg-white border border-vault-border shadow-soft">
           <span className="text-[10px] font-bold uppercase text-vault-subtle block mb-1">
             Transfers Sent
           </span>
           <span className="text-base font-bold font-mono text-vault-brown block">
             {formatCurrency(ledger.totalTransferredOut, account.currency)}
           </span>
-        </div>
+        </motion.div>
 
-        <div className="p-4 rounded-2xl bg-white border border-vault-border shadow-soft">
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="p-4 rounded-2xl bg-white border border-vault-border shadow-soft">
           <span className="text-[10px] font-bold uppercase text-vault-subtle block mb-1">
             Owed to this Account
           </span>
           <span className="text-base font-bold font-mono text-emerald-700 block">
             {formatCurrency(ledger.owedToThisAccount, account.currency)}
           </span>
-        </div>
+        </motion.div>
 
-        <div className="p-4 rounded-2xl bg-white border border-vault-border shadow-soft">
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="p-4 rounded-2xl bg-white border border-vault-border shadow-soft">
           <span className="text-[10px] font-bold uppercase text-vault-subtle block mb-1">
             This Account Owes
           </span>
           <span className="text-base font-bold font-mono text-vault-orange block">
             {formatCurrency(ledger.thisAccountOwes, account.currency)}
           </span>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       {/* Monthly Activity Chart for this Account */}
       {monthlyActivity && monthlyActivity.length > 0 && (

@@ -13,6 +13,9 @@ import {
 } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
 import { Budget, Category } from '@/lib/types';
+import { motion } from 'framer-motion';
+import { staggerContainer, fadeInUp, subtleCardHover } from '@/lib/animations';
+import { AnimatedProgressBar } from '@/components/common/AnimatedProgressBar';
 
 export default function BudgetsPage() {
   const [data, setData] = useState<any>(null);
@@ -139,21 +142,23 @@ export default function BudgetsPage() {
           <span className="text-xl font-bold font-mono text-vault-brown">{overallPercentage}%</span>
         </div>
 
-        {/* Big Progress Bar */}
-        <div className="w-full bg-vault-cream rounded-full h-3.5 overflow-hidden border border-vault-border">
-          <div
-            className={`h-3.5 rounded-full transition-all duration-300 ${
-              overallPercentage >= 100
-                ? 'bg-red-500'
-                : overallPercentage >= 90
-                ? 'bg-vault-orange'
-                : overallPercentage >= 75
-                ? 'bg-amber-500'
-                : 'bg-vault-green'
-            }`}
-            style={{ width: `${Math.min(100, overallPercentage)}%` }}
-          />
-        </div>
+        {/* Big Animated Progress Bar */}
+        <AnimatedProgressBar
+          value={overallPercentage}
+          barClassName={
+            overallPercentage >= 100
+              ? 'bg-red-500'
+              : overallPercentage >= 90
+              ? 'bg-vault-orange'
+              : overallPercentage >= 75
+              ? 'bg-amber-500'
+              : 'bg-vault-green'
+          }
+          heightClass="h-3.5"
+          bgClass="bg-vault-cream"
+          delay={0.15}
+          duration={0.9}
+        />
 
         <div className="flex items-center justify-between text-xs text-vault-subtle pt-1">
           <span>Remaining: {formatCurrency(Math.max(0, totalBudgetLimit - totalSpentInBudgeted), 'INR')}</span>
@@ -167,16 +172,23 @@ export default function BudgetsPage() {
       </div>
 
       {/* Category Budgets Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <motion.div
+        variants={staggerContainer(0.05)}
+        initial="hidden"
+        animate="visible"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      >
         {budgets.map((b: any) => {
           const isExceeded = b.status === 'exceeded';
           const isAlert = b.status === 'alert90';
           const isWarning = b.status === 'warning75';
 
           return (
-            <div
+            <motion.div
               key={b.id}
-              className={`bg-white rounded-3xl p-6 border shadow-soft flex flex-col justify-between transition-all ${
+              variants={fadeInUp}
+              whileHover={subtleCardHover}
+              className={`bg-white rounded-3xl p-6 border shadow-soft flex flex-col justify-between transition-colors ${
                 isExceeded
                   ? 'border-red-300 bg-red-50/20'
                   : isAlert
@@ -216,20 +228,23 @@ export default function BudgetsPage() {
                     </span>
                   </div>
 
-                  <div className="w-full bg-vault-cream rounded-full h-2 overflow-hidden border border-vault-border/60">
-                    <div
-                      className={`h-2 rounded-full transition-all duration-300 ${
-                        isExceeded
-                          ? 'bg-red-500'
-                          : isAlert
-                          ? 'bg-vault-orange'
-                          : isWarning
-                          ? 'bg-amber-500'
-                          : 'bg-vault-green'
-                      }`}
-                      style={{ width: `${Math.min(100, b.percentage)}%` }}
-                    />
-                  </div>
+                  {/* Category Animated Progress Bar */}
+                  <AnimatedProgressBar
+                    value={b.percentage}
+                    barClassName={
+                      isExceeded
+                        ? 'bg-red-500'
+                        : isAlert
+                        ? 'bg-vault-orange'
+                        : isWarning
+                        ? 'bg-amber-500'
+                        : 'bg-vault-green'
+                    }
+                    heightClass="h-2"
+                    bgClass="bg-vault-cream"
+                    delay={0.25}
+                    duration={0.8}
+                  />
                 </div>
 
                 <div className="flex items-center justify-between text-xs text-vault-muted pt-2 border-t border-vault-border/60">
@@ -251,10 +266,10 @@ export default function BudgetsPage() {
                   <span>Adjust Cap</span>
                 </button>
               </div>
-            </div>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
 
       {/* Set Budget Modal */}
       {modalOpen && (

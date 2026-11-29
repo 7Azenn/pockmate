@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import {
   Landmark,
   Building2,
@@ -21,6 +22,7 @@ import {
 } from 'lucide-react';
 import { AccountLedgerSummary } from '@/lib/types';
 import { formatCurrency } from '@/lib/utils';
+import { staggerContainer, fadeInUp, subtleCardHover } from '@/lib/animations';
 
 interface BankAccountCardsProps {
   accounts: AccountLedgerSummary[];
@@ -54,18 +56,27 @@ export function BankAccountCards({ accounts }: BankAccountCardsProps) {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <motion.div
+        variants={staggerContainer(0.06)}
+        initial="hidden"
+        animate="visible"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+      >
         {accounts.map(item => {
           const acc = item.account;
           const Icon = ICON_MAP[acc.icon] || Landmark;
           const isForeign = acc.currency !== 'INR';
 
           return (
-            <Link
+            <motion.div
               key={acc.id}
-              href={`/accounts/${acc.id}`}
-              className="group block bg-white rounded-3xl p-5 border border-vault-border shadow-soft hover:shadow-card hover:-translate-y-0.5 transition-all duration-200"
+              variants={fadeInUp}
+              whileHover={subtleCardHover}
             >
+              <Link
+                href={`/accounts/${acc.id}`}
+                className="group block bg-white rounded-3xl p-5 border border-vault-border shadow-soft hover:shadow-card transition-shadow duration-200 h-full flex flex-col justify-between"
+              >
               {/* Account Card Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
@@ -187,9 +198,10 @@ export function BankAccountCards({ accounts }: BankAccountCardsProps) {
                 </div>
               )}
             </Link>
-          );
-        })}
-      </div>
-    </div>
-  );
+          </motion.div>
+        );
+      })}
+    </motion.div>
+  </div>
+);
 }

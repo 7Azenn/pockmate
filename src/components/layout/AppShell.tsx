@@ -10,6 +10,8 @@ import { MobileNav } from './MobileNav';
 import { QuickActionsModal } from './QuickActionsModal';
 import { PinLockScreen } from './PinLockScreen';
 import { ContactModal } from './ContactModal';
+import { motion, AnimatePresence } from 'framer-motion';
+import { gentleEase } from '@/lib/animations';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -85,9 +87,15 @@ export function AppShell({ children }: AppShellProps) {
             onLockApp={handleLockApp}
           />
 
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto animate-fade-in">
+          <motion.main
+            key={pathname}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: gentleEase }}
+            className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto"
+          >
             {children}
-          </main>
+          </motion.main>
 
           <Footer />
         </div>

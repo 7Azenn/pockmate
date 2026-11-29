@@ -17,6 +17,9 @@ import {
 import { formatCurrency, formatDateTime } from '@/lib/utils';
 import { RepaymentObligation, RepaymentRecord } from '@/lib/types';
 import { QuickActionsModal } from '@/components/layout/QuickActionsModal';
+import { motion } from 'framer-motion';
+import { staggerContainer, fadeInUp, subtleCardHover } from '@/lib/animations';
+import { AnimatedProgressBar } from '@/components/common/AnimatedProgressBar';
 
 export default function RepaymentsPage() {
   const [data, setData] = useState<{
@@ -162,8 +165,13 @@ export default function RepaymentsPage() {
       </div>
 
       {/* Mandatory Top Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
+      <motion.div
+        variants={staggerContainer(0.04)}
+        initial="hidden"
+        animate="visible"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"
+      >
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
           <span className="text-[10px] font-bold uppercase tracking-wider text-vault-subtle block mb-1">
             Total Borrowed / Advanced
           </span>
@@ -173,9 +181,9 @@ export default function RepaymentsPage() {
           <span className="text-[10px] text-vault-muted block mt-2">
             Across {obligations.length} total advances
           </span>
-        </div>
+        </motion.div>
 
-        <div className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
           <span className="text-[10px] font-bold uppercase tracking-wider text-vault-subtle block mb-1">
             Total Already Repaid
           </span>
@@ -185,9 +193,9 @@ export default function RepaymentsPage() {
           <span className="text-[10px] text-vault-muted block mt-2">
             Successfully returned to lenders
           </span>
-        </div>
+        </motion.div>
 
-        <div className="bg-vault-orange/10 rounded-3xl p-5 border border-vault-orange/30 shadow-soft">
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="bg-vault-orange/10 rounded-3xl p-5 border border-vault-orange/30 shadow-soft">
           <span className="text-[10px] font-bold uppercase tracking-wider text-vault-orange block mb-1">
             Total Outstanding
           </span>
@@ -197,9 +205,9 @@ export default function RepaymentsPage() {
           <span className="text-[10px] text-vault-muted block mt-2">
             Remaining inter-bank obligations
           </span>
-        </div>
+        </motion.div>
 
-        <div className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
           <span className="text-[10px] font-bold uppercase tracking-wider text-vault-subtle block mb-1">
             Active Repayments
           </span>
@@ -209,9 +217,9 @@ export default function RepaymentsPage() {
           <span className="text-[10px] text-vault-muted block mt-2">
             Pending / Partially Repaid
           </span>
-        </div>
+        </motion.div>
 
-        <div className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
+        <motion.div variants={fadeInUp} whileHover={subtleCardHover} className="bg-white rounded-3xl p-5 border border-vault-border shadow-soft">
           <span className="text-[10px] font-bold uppercase tracking-wider text-vault-subtle block mb-1">
             Fully Repaid Obligations
           </span>
@@ -221,8 +229,8 @@ export default function RepaymentsPage() {
           <span className="text-[10px] text-vault-muted block mt-2">
             100% settled and closed
           </span>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       {/* Mandatory Detailed Table */}
       <div className="bg-white rounded-3xl border border-vault-border shadow-soft overflow-hidden">
@@ -303,14 +311,14 @@ export default function RepaymentsPage() {
                           </span>
                           <span className="font-mono text-vault-subtle">{obl.repaymentPercentage}%</span>
                         </div>
-                        <div className="w-full bg-vault-border rounded-full h-1.5 overflow-hidden">
-                          <div
-                            className={`h-1.5 rounded-full transition-all duration-300 ${
-                              isFullyRepaid ? 'bg-vault-green' : 'bg-vault-orange'
-                            }`}
-                            style={{ width: `${obl.repaymentPercentage}%` }}
-                          />
-                        </div>
+                        <AnimatedProgressBar
+                          value={obl.repaymentPercentage}
+                          barClassName={isFullyRepaid ? 'bg-vault-green' : 'bg-vault-orange'}
+                          heightClass="h-1.5"
+                          bgClass="bg-vault-border/60"
+                          delay={0.15}
+                          duration={0.75}
+                        />
                       </td>
 
                       <td className="py-4 px-4 text-right whitespace-nowrap">

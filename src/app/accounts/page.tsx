@@ -24,6 +24,8 @@ import {
 import { AccountLedgerSummary, Currency } from '@/lib/types';
 import { formatCurrency } from '@/lib/utils';
 import { QuickActionsModal } from '@/components/layout/QuickActionsModal';
+import { motion } from 'framer-motion';
+import { staggerContainer, fadeInUp, subtleCardHover } from '@/lib/animations';
 
 const ICON_MAP: Record<string, any> = {
   Landmark,
@@ -107,16 +109,23 @@ export default function AccountsPage() {
       </div>
 
       {/* Account Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <motion.div
+        variants={staggerContainer(0.06)}
+        initial="hidden"
+        animate="visible"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      >
         {accounts.map(item => {
           const acc = item.account;
           const Icon = ICON_MAP[acc.icon] || Landmark;
           const isForeign = acc.currency !== 'INR';
 
           return (
-            <div
+            <motion.div
               key={acc.id}
-              className="bg-white rounded-3xl p-6 border border-vault-border shadow-soft flex flex-col justify-between hover:shadow-card transition-all"
+              variants={fadeInUp}
+              whileHover={subtleCardHover}
+              className="bg-white rounded-3xl p-6 border border-vault-border shadow-soft flex flex-col justify-between hover:shadow-card transition-shadow"
             >
               <div>
                 {/* Header */}
@@ -253,10 +262,10 @@ export default function AccountsPage() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </div>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
 
       <QuickActionsModal
         isOpen={modalOpen}

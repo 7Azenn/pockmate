@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { motion } from 'framer-motion';
 import {
   Wallet,
   TrendingUp,
@@ -14,6 +15,7 @@ import {
 } from 'lucide-react';
 import { FinancialSummary } from '@/lib/types';
 import { formatCurrency } from '@/lib/utils';
+import { staggerContainer, fadeInUp, subtleCardHover } from '@/lib/animations';
 
 interface TopSummaryCardsProps {
   summary: FinancialSummary;
@@ -92,13 +94,20 @@ export function TopSummaryCards({ summary }: TopSummaryCardsProps) {
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <motion.div
+      variants={staggerContainer(0.04)}
+      initial="hidden"
+      animate="visible"
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+    >
       {cards.map((c, i) => {
         const Icon = c.icon;
         return (
-          <div
+          <motion.div
             key={i}
-            className={`rounded-3xl p-5 border transition-all duration-200 hover:shadow-card hover:-translate-y-0.5 ${
+            variants={fadeInUp}
+            whileHover={subtleCardHover}
+            className={`rounded-3xl p-5 border transition-shadow duration-200 hover:shadow-card ${
               c.highlight
                 ? 'bg-vault-brown text-white border-vault-brown shadow-soft'
                 : 'bg-white border-vault-border shadow-soft'
@@ -133,9 +142,9 @@ export function TopSummaryCards({ summary }: TopSummaryCardsProps) {
             <p className={`text-[11px] mt-2 font-medium ${c.highlight ? 'text-vault-cream/60' : 'text-vault-subtle'}`}>
               {c.subtext}
             </p>
-          </div>
+          </motion.div>
         );
       })}
-    </div>
+    </motion.div>
   );
 }
